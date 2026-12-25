@@ -3,35 +3,38 @@
 // Cosmetics: the key is also the picture name in img/
 const COSMETICS = {
   Orbit: { solar: 'Solar System', void: 'Black Holes', blades: 'Katana Ring', crystals: 'Amethyst Shards', wisps: 'Spirit Comets', sakura: 'Sakura Storm', butterflies: 'Hell Butterflies', storm: 'Storm Orbs', gyro: 'Golden Gyro' },
-  Back: { cape: 'Moonlit Cape', wings: 'Feathered Wings', dragon: 'Dragon Wings', twin: 'Twin Katanas', energy: 'Energy Wings', jetpack: 'Jetpack' },
-  Head: { china: 'China Hat', straw: 'Straw Hat', wizard: 'Wizard Hat', headphones: 'Headphones', halo: 'Molten Halo', crown: 'Royal Crown', horns: 'Demon Horns', ears: 'Fox Ears' },
-  Face: { oni: 'Oni Mask', shades: 'Sunglasses' },
-  Pet: { dragon_pet: 'Baby Dragon', ghost_pet: 'Little Ghost' },
-  Ground: { runes: 'Rune Circle', waves: 'Reiatsu Waves', flowers: 'Flower Circle' },
-  Aura: { flames: 'Dark Flames', snow: 'Snow Cloud', electric: 'Electric Aura', fireflies: 'Fireflies' },
+  Back: { cape: 'Moonlit Cape', wings: 'Feathered Wings', dragon: 'Dragon Wings', twin: 'Twin Katanas', energy: 'Energy Wings', jetpack: 'Jetpack', fly_wings: 'Butterfly Wings' },
+  Head: { santa: 'Santa Hat', china: 'China Hat', straw: 'Straw Hat', wizard: 'Wizard Hat', headphones: 'Headphones', halo: 'Molten Halo', crown: 'Royal Crown', horns: 'Demon Horns', ears: 'Fox Ears' },
+  Face: { oni: 'Oni Mask', shades: 'Sunglasses', glasses: 'Clear Glasses' },
+  Pet: { bat_pet: 'Little Bat', dragon_pet: 'Baby Dragon', ghost_pet: 'Little Ghost' },
+  Ground: { runes: 'Rune Circle', waves: 'Reiatsu Waves', flowers: 'Flower Circle', hexes: 'Hex Grid' },
+  Aura: { pressure: 'Spirit Pressure', mirror: 'Mirror Shatter', soul_orb: 'Soul Orb', coffin: 'Dark Box', echo: 'Illusion Echo', black_bolt: 'Black Lightning', flames: 'Dark Flames', snow: 'Snow Cloud', electric: 'Electric Aura', fireflies: 'Fireflies' },
 };
 
+// Cosmetics that arrived in this version get a "New" mark
+const FRESH = 'fly_wings santa glasses bat_pet hexes pressure mirror soul_orb coffin echo black_bolt'.split(' ');
+
+// Ideas on the website only. The mod itself has no full sets since 1.6.
 const OUTFITS = {
-  Reiatsu: 'flames twin horns void waves',
-  Royal: 'crown cape crystals runes',
-  Dragon: 'dragon horns storm waves',
-  Angel: 'wings halo wisps runes',
-  Sakura: 'sakura cape halo',
-  Winter: 'snow crown butterflies',
-  Fox: 'ears fireflies wisps flowers',
-  Thunder: 'energy electric storm waves',
-  Emperor: 'crown gyro cape runes',
-  Samurai: 'twin blades flowers horns',
-  Wanderer: 'straw twin sakura ghost_pet',
-  Pilot: 'jetpack headphones shades dragon_pet',
-  Oni: 'oni flames blades waves',
-  Wizard: 'wizard cape runes crystals dragon_pet',
+  'Storm': 'black_bolt fly_wings hexes bat_pet',
+  'Pressure': 'pressure horns twin void',
+  'Winter': 'santa snow glasses butterflies',
+  'Mirror': 'mirror crown cape crystals',
+  'Orb': 'soul_orb wings halo runes',
+  'Samurai': 'twin blades flowers horns',
+  'Wanderer': 'straw twin sakura ghost_pet flowers',
+  'Pilot': 'jetpack china shades dragon_pet waves',
+  'Oni': 'oni flames blades waves',
+  'Wizard': 'wizard cape runes crystals dragon_pet',
 };
 
 // Outfits that have a turning picture: img/set-<key>.webp, 30 frames in 6 columns
-const TURNING = { oni: 'Oni', pilot: 'Sky Pilot', wanderer: 'Wanderer', wizard: 'Wizard' };
+const TURNING = { bolt: 'Storm', pressure: 'Pressure', oni: 'Oni', pilot: 'Pilot', wanderer: 'Wanderer', wizard: 'Wizard' };
 
-const COLORS = { Purple: '#9b5cff', Crimson: '#ff3b5c', Ice: '#6fd6ff', Emerald: '#3ddc84', Gold: '#ffc94d', White: '#f4efff', Pink: '#ff86c8', Orange: '#ff8a3c' };
+const COLORS = { Purple: '#9b5cff', Crimson: '#ff3b5c', Ice: '#6fd6ff', Emerald: '#3ddc84', Gold: '#ffc94d', White: '#f4efff', Pink: '#ff86c8', Orange: '#ff8a3c', Cyan: '#4fe8f0', Lime: '#b4f04a', Lavender: '#c9a8ff' };
+const GLOWS = { Purple: '#a66bff', White: '#ffffff', Crimson: '#ff3b5c', Ice: '#8adcff', Gold: '#ffc94d', Emerald: '#3ddc84', Pink: '#ff86c8', Rainbow: '' };
+const AMOUNT = ['Few', 'Normal', 'Many'];
+const SIZE = ['Small', 'Normal', 'Big'];
 const LEVEL = ['Off', 'Light', 'Thick'];
 const FAST = ['Fast', 'Normal', 'Sharp'];
 
@@ -56,7 +59,20 @@ const TABS = [
     ['Memory', 'How much memory the game uses.', false],
     ['Edit HUD Positions', 'Drag every box to where you want it.', 'Open', 'done'],
   ]],
-  ['Z', 'Aizen Sosuke', 'Full outfits. One tap puts on the whole set.', 'outfits'],
+  ['Z', 'Aizen Sosuke', "Effect auras in Aizen's style. One at a time.", [
+    // { aura } rows put the aura on in the wardrobe
+    { aura: 'pressure', about: 'A column of power with stones lifting off the ground.' },
+    { aura: 'mirror', about: 'Glass shards that burst apart and come back.' },
+    { aura: 'soul_orb', about: 'A glowing orb in turning rings above you.' },
+    { aura: 'coffin', about: 'Black corners rise around you and close.' },
+    { aura: 'echo', about: 'See-through copies of you drift away.' },
+    { aura: 'black_bolt', about: 'Black lightning with colored edges.' },
+    { aura: 'flames', about: 'Dark flames around your body.' },
+    { aura: 'electric', about: 'Bright electricity around your body.' },
+    ['Aura color', 'Color of the first six auras.', 'Purple', Object.keys(GLOWS)],
+    ['Glow strength', 'How strong auras and cosmetics shine.', 'Normal', ['Soft', 'Normal', 'Strong']],
+    ['See in first person', 'Shows your aura through your own eyes.', true],
+  ]],
   ['K', 'Sosuke', 'How this menu looks.', [
     ['Menu fog', 'How much fog drifts through this menu.', 'Light', LEVEL],
     ['Menu color', 'The color of this menu.', 'Purple', Object.keys(COLORS)],
@@ -68,35 +84,58 @@ const TABS = [
     ['Main menu logo', 'The big 3D logo on the first screen.', true],
     ['Main menu sparks', 'Sparks that float up on the first screen.', true],
     ['Main menu motion', 'The picture of Aizen drifts slowly.', true],
+    ['Main menu lights', 'The slanted lights on the first screen.', true],
+    ['Main menu dim', 'Darkens the picture on the first screen.', 'Off', ['Off', 'Dim', 'Dark']],
+    ['Spark amount', 'Sparks on the first screen.', 'Normal', AMOUNT],
+    ['Name and clock', 'Your name and time on the first screen.', true],
+    ['Button slide', 'Buttons slide in when the menu opens.', true],
   ]],
   ['A', 'Atmosphere', 'Sky and weather. Only on your screen.', [
     ['Sky time', 'Keeps the sky at one time of day.', 'Sunset', ['Normal', 'Morning', 'Noon', 'Sunset', 'Night', 'Midnight', 'Sunrise', 'Fast cycle']],
     ['Weather', 'Changes rain and storms.', 'Normal', ['Normal', 'Clear', 'Rain', 'Thunder']],
-    ['Air particles', 'Snow, petals, embers and more in the air around you.', 'Sakura', ['Off', 'Snow', 'Sakura', 'Embers', 'Fireflies', 'Reiatsu', 'Stardust']],
-    ['Particle amount', 'How many float in the air.', 'Normal', ['Few', 'Normal', 'Many']],
+    ['Air particles', 'Snow, petals, embers and more in the air around you.', 'Sakura', ['Off', 'Snow', 'Sakura', 'Embers', 'Fireflies', 'Reiatsu', 'Stardust', 'Leaves', 'Bubbles', 'Meteors']],
+    ['Particle amount', 'How many float in the air.', 'Normal', AMOUNT],
+    ['Particle size', 'How big they are.', 'Normal', SIZE],
+    ['Particle color', 'Recolors the air particles.', 'Normal', ['Normal', 'Purple', 'Red', 'Blue', 'Green', 'Gold', 'Pink']],
+    ['Wind', 'Blows the particles sideways.', 'Breeze', ['Calm', 'Breeze', 'Storm']],
+    ['Night aurora', 'Waving lights in the sky at night.', true],
+    ['Shooting stars', 'Stars that cross the night sky.', true],
     ['No lightning flash', 'Stops the sky from flashing in storms.', false],
   ]],
   ['S', 'Style', 'Colors and look of the client.', [
     ['HUD color', 'The accent color of your HUD.', 'Purple', [...Object.keys(COLORS), 'Rainbow']],
-    ['HUD size', 'How big the HUD is.', 'Normal', ['Small', 'Normal', 'Big']],
+    ['HUD size', 'How big the HUD is.', 'Normal', SIZE],
     ['HUD background', 'How dark the boxes behind the text are.', 'Normal', ['Off', 'Light', 'Normal', 'Dark']],
-    ['Crosshair', 'Your own crosshair shape.', 'Diamond', ['Normal', 'Dot', 'Cross', 'Diamond', 'Circle', 'Aizen']],
+    ['Crosshair', 'Your own crosshair shape.', 'Diamond', ['Normal', 'Dot', 'Cross', 'Diamond', 'Circle', 'Aizen', 'Square', 'X', 'T']],
     ['Crosshair color', 'Uses your HUD color for the crosshair.', true],
-    ['Crosshair turns red', 'When you aim at a player or mob.', true],
+    ['Red on target', 'When you aim at a player or mob.', true],
     ['Glow strength', 'How strong cosmetics shine.', 'Normal', ['Soft', 'Normal', 'Strong']],
     ['Text shadow', 'Shadow under the HUD text.', true],
     ['Aizen buttons', 'The slanted buttons on every Minecraft screen.', true],
+    ['HUD edge', 'The line on your HUD boxes.', 'Side bar', ['Side bar', 'Outline', 'Underline', 'None']],
+    ['Crosshair size', 'For your own crosshair shapes.', 'Normal', SIZE],
+    ['Crosshair cooldown', 'A small attack bar under the crosshair.', false],
   ]],
   ['F', 'Fog', 'How far you can see through the air.', [
     ['World fog', 'Clear removes haze. Thick closes in around you.', 'Light', ['Normal', 'Clear', 'Light', 'Thick', 'Very thick', 'Custom']],
-    ['Fog color', 'The color of the fog and the horizon.', 'Purple', ['Normal', 'Purple', 'Black', 'White', 'Crimson', 'Ice', 'Pink', 'Gold', 'Green']],
+    ['Fog color', 'The color of the fog and the horizon.', 'Purple', ['Normal', 'Purple', 'Black', 'White', 'Crimson', 'Ice', 'Pink', 'Gold', 'Green', 'Orange', 'Blue', 'Cyan', 'Lavender', 'Rainbow']],
     ['Custom start', 'For World fog: Custom. Blocks before fog begins.', '10', ['0', '5', '10', '20', '40', '80']],
     ['Custom end', 'For World fog: Custom. Blocks until all is fog.', '100', ['15', '30', '60', '100', '160', '300']],
     ['Fog the sky', 'Fog also covers sky and clouds.', true],
     ['Clear water', 'See further under water.', false],
+    ['Night fog only', 'World fog only comes at night.', false],
+    ['Fog pulse', 'Thick fog breathes in and out.', 'Off', ['Off', 'Slow', 'Fast']],
+    ['Ground mist', 'Soft mist lying around your feet.', 'Light', LEVEL],
+    ['Mist color', 'Color of the ground mist.', 'Purple', Object.keys(GLOWS)],
   ]],
   ['V', 'Visuals', 'How the world looks.', [
     ['Fullbright', 'See in the dark. Only on your screen.', false],
+    ['Color filter', 'Tints your whole view.', 'Off', ['Off', 'Warm', 'Cool', 'Purple', 'Night', 'Old film']],
+    ['Vignette', 'Soft dark or colored edges.', 'Off', ['Off', 'Soft', 'Strong', 'Colored']],
+    ['Movie bars', 'Black bars at top and bottom.', 'Off', ['Off', 'Thin', 'Wide']],
+    ['Screen sparks', 'Small things drifting over the screen.', 'Off', ['Off', 'Snow', 'Petals', 'Sparks']],
+    ['Speed lines', 'Lines at the sides when you move fast.', false],
+    ['Damage tint', 'Colored edges when you get hurt.', 'Off', ['Off', 'Red', 'Purple', 'White']],
     ['View bobbing', 'The camera sways while you walk.', true],
     ['Entity shadows', 'Round shadows under mobs and players.', true],
     ['Hurt shake', 'The camera tilts when you take damage.', true],
@@ -114,7 +153,7 @@ const TABS = [
   ['U', 'Utility', 'Handy tools.', [
     ['Zoom', 'Hold Z to zoom. You can change the key in Controls.', true],
     ['Death position', 'Writes in chat where you died.', true],
-    ['Zoom power', 'How far the zoom goes in.', 'Normal', ['Low', 'Normal', 'High']],
+    ['Zoom power', 'How far the zoom goes in.', 'High', ['Low', 'High']],
     ['Copy position', 'Copies where you are, ready to paste in chat.', 'Copy', 'copy'],
     ['Subtitles', 'Writes sounds on the screen.', false],
     ['Nether Position', 'Where you would be in the Nether.', false],
@@ -132,14 +171,27 @@ const TABS = [
     ['Item Cooldowns', 'Shows pearl, shield and wind charge cooldowns.', false],
     ['Weapon Durability', 'Uses left on the item in your hand.', false],
     ['Hit Counter', 'All your hits since you started.', false],
-    ['Hit marker', 'A small cross flashes when you hit.', true],
-    ['Low health warning', 'Red edges below 3 hearts.', true],
+    ['Hit marker', 'A small mark flashes when you hit.', true],
+    ['Marker shape', 'Shape of the hit marker.', 'Cross', ['Cross', 'Dot', 'Circle']],
+    ['Hit effect', 'A 3D burst on what you hit.', 'Petals', ['Off', 'Sparks', 'Shatter', 'Petals', 'Shockwave']],
+    ['Kill effect', 'A big 3D effect when your target dies.', 'Off', ['Off', 'Soul pillar', 'Firework', 'Dark burst']],
+    ['Effect color', 'Color of hit and kill effects.', 'Purple', Object.keys(GLOWS)],
+    ['Kill Counter', 'Counts targets that died after your hit.', false],
+    ['Time Since Hit', 'Time since your last hit.', false],
+    ['Armor Alert', 'Warns when armor is nearly broken.', false],
+    ['Low health warning', 'Red edges below 3 hearts.', false],
     ['Attack indicator', "The game's own cooldown icon.", true],
   ]],
   ['P', 'Player', 'Settings for your own player.', [
     ['Auto sprint', 'Sprint whenever you walk forward.', false],
     ['Auto respawn', 'Respawns you by itself after you die.', false],
     ['Auto jump', 'Jumps up blocks by itself.', false],
+    ['Footsteps', 'Marks left where you walk.', 'Off', ['Off', 'Glow', 'Petals', 'Frost', 'Rings']],
+    ['Trail', 'Follows you while you move.', 'Off', ['Off', 'Ribbon', 'Double ribbon', 'Sparks']],
+    ['Trail color', 'For trails, rings and footsteps.', 'Purple', Object.keys(GLOWS)],
+    ['Jump rings', 'A ring where you jump.', false],
+    ['Landing burst', 'A burst when you land from high up.', false],
+    ['Hunger Alert', 'Warns when you are hungry.', false],
     ['Toggle sneak', 'Press once to stay sneaking.', false],
     ['Toggle sprint', 'Press once to stay sprinting.', false],
     ['Health Numbers', 'Shows your health as a number.', false],
@@ -151,7 +203,7 @@ const TABS = [
 ];
 
 // HUD boxes in the preview: name, x and y in percent, text (sample numbers).
-// {fps}, {time}, {cps}, {combo}, {hits}, {session} are live.
+// {fps}, {time}, {cps}, {combo}, {hits}, {since}, {session} are live.
 const BOXES = [
   ['Compass Bar', 50, 11, 'W · · NW · · <b>N</b> · · NE · · E'],
   ['Top Bar', 50, 3, '<b>{fps}</b> FPS  <b>{time}</b>  <b>24</b> ms'],
@@ -182,4 +234,20 @@ const BOXES = [
   ['Health Numbers', 32, 88, 'Health <b>20</b>'],
   ['Food + Saturation', 68, 88, 'Food <b>18</b> + <b>6.4</b>'],
   ['XP Level', 50, 88, 'Level <b>31</b>'],
+  ['Kill Counter', 36, 72, 'Kills <b>3</b>'],
+  ['Time Since Hit', 60, 72, 'Last hit <b>{since}</b>'],
+  ['Hunger Alert', 50, 41, '<b>EAT FOOD</b>'],
+  ['Armor Alert', 50, 28, '<b>ARMOR LOW</b>'],
+];
+
+// Downloads, newest Minecraft first: Minecraft version, Java, Fabric Loader, SHA-256.
+// The file is download/aizen-client-<RELEASE>-mc<version>.jar
+const RELEASE = '1.6.0';
+const FILES = [
+  ['26.4', 25, '0.18.4', '2b2384ab6d0f753b18a0e7880e93b6a75717b90478e9c5fa20a5757a3b87f938'],
+  ['26.3', 25, '0.18.4', '0bafa7e7a85fb7473ee92c660519a056d6d13b38e49f035e6767c850b4260603'],
+  ['26.2', 25, '0.18.4', '3b26a442ca9e673297967b045259b9cddaff4ceb67bc74014640d9bc120fdec1'],
+  ['26.1', 25, '0.18.4', '64ac4f9509c36f295b88ec1f1b9ae45551d65732cd1729bf108ca8fb173ebe36'],
+  ['1.21.11', 21, '0.18.0', '90cf97feeb025051b6170f6943993e308fc9cf7cacb17c6943cfef03c0db793f'],
+  ['1.21.4', 21, '0.18.0', 'f52869899294c52fec2c9865f54245bc213e2f18262d46827c5f0b675bd38e04'],
 ];

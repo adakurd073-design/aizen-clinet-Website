@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Aizen Client</title>
-<meta name="description" content="A Fabric client for Minecraft 1.21.11 with 34 3D cosmetics, a movable HUD and a spinning 3D menu. Try the menu in your browser.">
+<meta name="description" content="A Fabric client for Minecraft 1.21.4 to 26.4 with 45 3D cosmetics, effect auras, a movable HUD and a spinning 3D menu. Try the menu in your browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0416">
 <link rel="icon" href="img/logo.webp">
@@ -19,17 +19,17 @@
   <a class="get" href="#install">Install</a>
 </nav>
 
-<header id="top" class="hero" data-set="oni">
+<header id="top" class="hero" data-set="bolt">
   <div class="beam" aria-hidden="true"></div>
   <div class="floor" aria-hidden="true"></div>
   <div class="words">
     <h1>Aizen Client</h1>
-    <p>Real 3D cosmetics, a HUD you can drag anywhere, and one spinning menu that runs it all. For Minecraft 1.21.11 on Fabric.</p>
+    <p>Real 3D cosmetics, a HUD you can drag anywhere, and one spinning menu that runs it all. For six Minecraft versions, from 1.21.4 to 26.4, on Fabric.</p>
     <div class="row">
-      <a class="btn" href="aizen-client-1.5.0.jar" download>Download 1.5.0</a>
+      <a class="btn" href="#install">Download 1.6.0</a>
       <a class="btn quiet" href="#try">Try the menu</a>
     </div>
-    <small>3.9 MB .jar file. Needs Fabric API.</small>
+    <small>Pick your Minecraft version. Each file is 3.9 MB and needs Fabric API.</small>
   </div>
   <div class="figure">
     <div id="turn" role="slider" tabindex="0" aria-label="Turn the outfit" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
@@ -42,11 +42,13 @@
 <section id="try">
   <div class="head">
     <h2>Try the menu right here</h2>
-    <p>Every tab and setting from version 1.5.0. Change the fog, sky or HUD, then press Done to see it. You can drag the HUD boxes too.</p>
+    <p>Every tab and setting from version 1.6.0. Change the sky, fog, filters or hit effect, press Done, then click the world to hit it. You can drag the HUD boxes too.</p>
   </div>
   <div id="stage" class="open">
     <canvas id="world" aria-hidden="true"></canvas>
+    <div id="look" aria-hidden="true"></div>
     <div id="cross" aria-hidden="true"></div>
+    <div id="mark" aria-hidden="true"></div>
     <div id="hud" aria-label="HUD preview"></div>
     <div id="menu">
       <div class="lights" aria-hidden="true"><i></i><i></i></div>
@@ -61,17 +63,17 @@
     </div>
     <div id="play"><button id="open">Open menu</button><button id="zoom">Hold to zoom</button></div>
   </div>
-  <p class="note">A browser copy of the menu, with a drawn world and sample HUD numbers. In the game, press Right Shift.</p>
+  <p class="note">A browser copy of the menu, with a drawn world and sample HUD numbers. Some settings, like trails, only show in the game. In the game, press Right Shift.</p>
 </section>
 
 <section id="wardrobe">
   <div class="head">
-    <h2>34 cosmetics, one for each slot</h2>
-    <p>Put an outfit together. Tap a piece to wear it, or start from one of the 14 sets in the mod. In the game, only you can see them.</p>
+    <h2>45 cosmetics, one for each slot</h2>
+    <p>Put an outfit together. Tap a piece to wear it, or start from an idea. In the game you pick each piece in the Cosmetics tab, and only you can see them.</p>
   </div>
   <div class="closet">
     <aside>
-      <h3>Full sets</h3>
+      <h3>Ideas</h3>
       <div id="outfits"></div>
     </aside>
     <div>
@@ -89,37 +91,42 @@
 </section>
 
 <section id="new">
-  <h2>New in 1.5</h2>
+  <h2>New in 1.6: six effect auras</h2>
   <ul>
-    <li><img src="img/logo.webp" alt="" loading="lazy" width="256" height="256">New 3D main menu, with a list of your mods</li>
-    <li><img src="img/china.webp" alt="" loading="lazy" width="360" height="360">China Hat with moving colors</li>
-    <li><img src="img/wizard.webp" alt="" loading="lazy" width="360" height="360">Straw hat, wizard hat and headphones</li>
-    <li><img src="img/oni.webp" alt="" loading="lazy" width="360" height="360">Oni mask and sunglasses</li>
-    <li><img src="img/jetpack.webp" alt="" loading="lazy" width="360" height="360">Jetpack with real flames</li>
-    <li><img src="img/dragon_pet.webp" alt="" loading="lazy" width="360" height="360">Pets: baby dragon and ghost</li>
+    <li><img src="img/pressure.webp" alt="" loading="lazy" width="360" height="360"><b>Spirit Pressure</b>A column of power with stones lifting off the ground</li>
+    <li><img src="img/mirror.webp" alt="" loading="lazy" width="360" height="360"><b>Mirror Shatter</b>Glass shards that burst apart and come back</li>
+    <li><img src="img/soul_orb.webp" alt="" loading="lazy" width="360" height="360"><b>Soul Orb</b>A glowing orb in turning rings above you</li>
+    <li><img src="img/coffin.webp" alt="" loading="lazy" width="360" height="360"><b>Dark Box</b>Black corners rise around you and close</li>
+    <li><img src="img/echo.webp" alt="" loading="lazy" width="360" height="360"><b>Illusion Echo</b>See-through copies of you drift away</li>
+    <li><img src="img/black_bolt.webp" alt="" loading="lazy" width="360" height="360"><b>Black Lightning</b>Black lightning with colored edges</li>
   </ul>
+  <div class="more">
+    <p><b>Hits and kills.</b> Sparks, petals, shatter or a shockwave on what you hit, and a soul pillar, firework or dark burst when it dies.</p>
+    <p><b>Trails and footsteps.</b> Ribbons and sparks behind you, marks where you walk, rings where you jump.</p>
+    <p><b>Screen looks.</b> Color filters, vignette, movie bars and speed lines.</p>
+    <p><b>Sky and ground.</b> Aurora, shooting stars, wind and mist around your feet.</p>
+    <p><b>New things to wear.</b> Santa hat, clear glasses, butterfly wings, a little bat and a hex grid.</p>
+    <p><b>More versions.</b> One file each for Minecraft 1.21.4, 1.21.11 and 26.1 to 26.4.</p>
+  </div>
 </section>
 
 <section id="install">
   <div>
-    <h2>Install it</h2>
-    <a class="btn" href="aizen-client-1.5.0.jar" download>Download 1.5.0</a>
-    <dl>
-      <dt>Minecraft</dt><dd>1.21.11</dd>
-      <dt>Fabric Loader</dt><dd>0.18 or newer</dd>
-      <dt>Fabric API</dt><dd>Required</dd>
-      <dt>Java</dt><dd>21 or newer</dd>
-    </dl>
+    <h2>Download 1.6.0</h2>
+    <p>Tap the Minecraft version you play.</p>
+    <div id="files"></div>
+    <p class="need">Each one also needs Fabric API for the same Minecraft version.</p>
   </div>
   <ol>
-    <li><h3>Install Fabric</h3><p>Get the <a href="https://fabricmc.net/use/installer/">Fabric installer</a> and pick Minecraft 1.21.11.</p></li>
-    <li><h3>Add Fabric API</h3><p>Put <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> for 1.21.11 in your <b>mods</b> folder.</p></li>
-    <li><h3>Add Aizen Client</h3><p>Delete any older Aizen Client file, then put <b>aizen-client-1.5.0.jar</b> in the same folder.</p></li>
+    <li><h3>Install Fabric</h3><p>Get the <a href="https://fabricmc.net/use/installer/">Fabric installer</a> and pick your Minecraft version.</p></li>
+    <li><h3>Add Fabric API</h3><p>Put <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> for the same version in your <b>mods</b> folder.</p></li>
+    <li><h3>Add Aizen Client</h3><p>Delete any older Aizen Client file, then put the new one in the same folder. Use only the file for your version.</p></li>
     <li><h3>Play</h3><p>Start the game with the Fabric profile. Press Right Shift, or choose Aizen Menu on the main menu.</p></li>
   </ol>
   <details>
     <summary>Check that your download is the original file</summary>
-    <p>The SHA-256 of aizen-client-1.5.0.jar is <code>08f2225d3de0c8f7c8df116830d99174dc295bbe307707cc52981be27211b97e</code></p>
+    <p>Compare its SHA-256 with the one for your version.</p>
+    <dl id="sums"></dl>
   </details>
 </section>
 </main>

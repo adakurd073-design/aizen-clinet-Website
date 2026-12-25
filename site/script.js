@@ -6,7 +6,7 @@ const press = (box, test) => { for (const b of box.querySelectorAll('button')) b
 
 /* ---------- Turning outfit ---------- */
 const FRAMES = 30, turn = $('turn');
-let at = 0, held = false, lastX = 0, rest = 0, wanted = '';
+let at = 22, held = false, lastX = 0, rest = 0, wanted = '';
 const showFrame = () => {
   const f = mod(Math.round(at), FRAMES);
   turn.style.backgroundPosition = `${f % 6 * 20}% ${Math.floor(f / 6) * 25}%`;
@@ -55,7 +55,7 @@ function pick(slot) {
   filter = slot;
   press($('slots'), b => b.textContent === slot);
   $('grid').innerHTML = Object.keys(slotOf).filter(id => slot === 'All' || slotOf[id] === slot)
-    .map(id => `<button data-id="${id}"><img src="img/${id}.webp" alt="" width="360" height="360" loading="lazy">${nameOf[id]}<small>${slotOf[id]}</small></button>`).join('');
+    .map(id => `<button data-id="${id}"><img src="img/${id}.webp" alt="" width="360" height="360" loading="lazy">${nameOf[id]}<small>${slotOf[id]}</small>${FRESH.includes(id) ? '<mark>New</mark>' : ''}</button>`).join('');
   drawWorn();
 }
 function drawWorn() {
@@ -68,25 +68,30 @@ function drawWorn() {
   if ($('rows').children.length) drawValues();
 }
 
+/* ---------- Downloads ---------- */
+$('files').innerHTML = FILES.map(([v, java, loader]) => `<a href="download/aizen-client-${RELEASE}-mc${v}.jar" download><b>Minecraft ${v}</b><span>Java ${java}+, Fabric Loader ${loader}+</span></a>`).join('');
+$('sums').innerHTML = FILES.map(([v, , , sum]) => `<dt>${v}</dt><dd><code>${sum}</code></dd>`).join('');
+
 /* ---------- Menu state ---------- */
 const state = {}, stage = $('stage');
-for (const [, , , list] of TABS) if (Array.isArray(list)) for (const [n, , v] of list) state[n] = v;
+for (const [, , , list] of TABS) if (Array.isArray(list)) for (const s of list) if (!s.aura) state[s[0]] = s[2];
+Object.assign(state, { 'China Hat color': 'Aizen', 'Orbit speed': 'Normal', 'Orbit range': 'Normal' });
 
 // Each tab becomes rows of { name, about, get, act, kind }
 const rowsOf = list => {
-  if (list === 'outfits') return [
-    ...Object.keys(OUTFITS).map(n => ({ name: n + ' Set', about: setPieces(n).map(id => nameOf[id]).join(', ') + '.', get: () => wearing(n), act: () => wearOnly(wearing(n) ? [] : setPieces(n)), sw: true })),
-    { name: 'Surprise Me', about: 'A random outfit every tap.', get: () => 'Roll', act: surprise },
-    { name: 'Take All Off', about: 'Removes every cosmetic.', get: () => 'Clear', act: () => wearOnly([]) },
-  ];
+  const wearRow = (id, about) => ({ name: nameOf[id], about, sw: true, get: () => worn[slotOf[id]] === id, act: () => toggle(id) });
+  const where = { Orbit: 'circles around you', Back: 'worn on your back', Head: 'worn on your head', Face: 'worn on your face', Pet: 'floats beside your shoulder', Ground: 'moves with you on the floor', Aura: 'surrounds your body' };
   if (list === 'cosmetics') return [
-    ...Object.entries(COSMETICS).map(([s, o]) => ({
-      name: s, about: `Tap to go through ${Object.keys(o).length} choices. They show up in the wardrobe below.`, get: () => nameOf[worn[s]] || 'Off',
-      act: () => { const k = [undefined, ...Object.keys(o)], v = k[(k.indexOf(worn[s]) + 1) % k.length]; if (v) worn[s] = v; else delete worn[s]; drawWorn(); },
-    })),
-    { name: '3D preview', about: 'See your cosmetics on a figure you can turn.', get: () => 'Open', act: () => $('wardrobe').scrollIntoView() },
+    { name: '3D preview', about: 'See your cosmetics on a figure you can turn. Here it opens the wardrobe.', get: () => 'Open', act: () => $('wardrobe').scrollIntoView() },
+    ...Object.keys(slotOf).map(id => wearRow(id, `${slotOf[id]}: ${where[slotOf[id]]}.`)),
+    ...rowsOf([['China Hat color', 'The moving colors of the China Hat.', '', ['Aizen', 'Rainbow', 'Crimson', 'Ice', 'Gold', 'Emerald']]]),
+    { name: 'Surprise Me', about: 'A random thing for every slot.', get: () => 'Roll', act: surprise },
+    { name: 'Take All Off', about: 'Removes every cosmetic.', get: () => 'Clear', act: () => wearOnly([]) },
+    ...rowsOf([['Orbit speed', 'How fast your orbit moves.', '', ['Slow', 'Normal', 'Fast']], ['Orbit range', 'How far your orbit is from you.', '', ['Close', 'Normal', 'Wide']]]),
   ];
-  return list.map(([name, about, v, choices]) => ({
+  return list.map(s => s.aura ? wearRow(s.aura, s.about) : makeRow(s));
+};
+const makeRow = ([name, about, v, choices]) => ({
     name, about, get: () => state[name], sw: typeof v === 'boolean',
     act: () => {
       if (choices === 'done') return setOpen(false);
@@ -94,8 +99,7 @@ const rowsOf = list => {
       state[name] = choices ? choices[(choices.indexOf(state[name]) + 1) % choices.length] : !state[name];
       drawValues(); apply();
     },
-  }));
-};
+});
 
 /* ---------- Ring of diamonds ---------- */
 const ring = $('ring'), N = TABS.length, STEP = Math.PI * 2 / N;
@@ -164,7 +168,7 @@ $('open').onclick = () => setOpen(true);
 
 /* ---------- HUD ---------- */
 const hud = $('hud'), clicks = [], began = Date.now();
-let hits = 0, combo = 0, fps = 60;
+let hits = 0, combo = 0, fps = 60, lastHit = 0;
 const boxes = [['Keystrokes + CPS', 3, 60, ''], ...BOXES].map(([name, x, y, text]) => {
   const el = document.createElement('div');
   if (!text) {
@@ -192,21 +196,23 @@ const two = n => String(n).padStart(2, '0');
 const fill = () => {
   const now = new Date(), s = Math.floor((Date.now() - began) / 1000);
   while (clicks.length && clicks[0] < Date.now() - 1000) clicks.shift();
-  const live = { fps, combo, hits, time: `${two(now.getHours())}:${two(now.getMinutes())}`, session: `${Math.floor(s / 60)}:${two(s % 60)}` };
+  const ago = clicks.at(-1) || lastHit;
+  const live = { fps, combo, hits, since: ago ? ((Date.now() - ago) / 1000).toFixed(1) + 's' : 'none', time: `${two(now.getHours())}:${two(now.getMinutes())}`, session: `${Math.floor(s / 60)}:${two(s % 60)}` };
   for (const b of boxes) if (b.text) { const t = b.text.replace(/\{(\w+)\}/g, (_, k) => live[k]); if (t !== b.last) b.el.innerHTML = b.last = t; }
   hud.querySelector('.cps').textContent = clicks.length;
 };
 function layHud() { fill(); for (const b of boxes) { b.el.hidden = !state.HUD || !state[b.name]; b.el.style.display = b.el.hidden ? 'none' : ''; if (!b.el.hidden) put(b); } }
 const key = (k, on) => hud.querySelector(`[data-k="${k}"]`)?.classList.toggle('down', on);
+let markOff = 0;
 const playing = () => !stage.classList.contains('open');
 stage.addEventListener('pointerdown', e => {
   if (!playing() || e.target.closest('#play,#hud>div')) return;
-  clicks.push(Date.now()); hits++; combo++; key(e.button === 2 ? 'R' : 'L', true); fill();
-  if (state['Hit marker']) { $('cross').classList.add('hit'); setTimeout(() => $('cross').classList.remove('hit'), 90); }
+  lastHit = Date.now(); clicks.push(lastHit); hits++; combo++; burst(e); key(e.button === 2 ? 'R' : 'L', true); fill();
+  if (state['Hit marker']) { $('mark').className = 'on ' + state['Marker shape'].toLowerCase(); clearTimeout(markOff); markOff = setTimeout(() => { $('mark').className = ''; }, 140); }
 });
 addEventListener('pointerup', () => { key('L', false); key('R', false); });
 stage.oncontextmenu = e => { if (playing()) e.preventDefault(); };
-const zoom = on => { $('world').style.transform = on && state.Zoom && playing() ? `scale(${{ Low: 2, Normal: 3, High: 5 }[state['Zoom power']]})` : ''; };
+const zoom = on => { $('world').style.transform = on && state.Zoom && playing() ? `scale(${{ Low: 2, High: 4 }[state['Zoom power']]})` : ''; };
 const seen = () => { const r = stage.getBoundingClientRect(); return r.top < innerHeight * .7 && r.bottom > innerHeight * .3; };
 addEventListener('keydown', e => {
   if (e.code === 'ShiftRight' && !e.repeat && seen()) setOpen(playing());
@@ -218,7 +224,7 @@ addEventListener('blur', () => { zoom(false); for (const k of hud.querySelectorA
 $('zoom').onpointerdown = e => { e.preventDefault(); zoom(true); };
 $('zoom').onpointerup = $('zoom').onpointerleave = $('zoom').onpointercancel = () => zoom(false);
 $('zoom').oncontextmenu = e => e.preventDefault();
-setInterval(() => { if (combo && Date.now() - (clicks.at(-1) || 0) > 2500) combo = 0; if (playing() && !document.hidden) fill(); }, 250);
+setInterval(() => { if (combo && Date.now() - lastHit > 2500) combo = 0; if (playing() && !document.hidden) fill(); }, 250);
 
 /* ---------- Drawn block world ---------- */
 const view = $('world'), g = view.getContext('2d'), base = document.createElement('canvas'), bg = base.getContext('2d');
@@ -230,7 +236,7 @@ const SKIES = {
   Morning: ['#6fa8e8', '#ffd9a8', .85, .45], Noon: ['#5b9bf0', '#b9dcff', 1, .12], Sunset: ['#3b2a78', '#ff9a62', .85, .52],
   Night: ['#0c0a2a', '#2a2058', .34, .3, 1], Midnight: ['#05040f', '#15102e', .22, .12, 1], Sunrise: ['#5a4a9c', '#ffb48c', .7, .55],
 };
-const FOGS = { Normal: null, Purple: '#8a5ad8', Black: '#08060e', White: '#f0edf6', Crimson: '#a02040', Ice: '#9adcf4', Pink: '#f09ac8', Gold: '#e8b850', Green: '#4a9860' };
+const FOGS = { Normal: null, Purple: '#8a5ad8', Black: '#08060e', White: '#f0edf6', Crimson: '#a02040', Ice: '#9adcf4', Pink: '#f09ac8', Gold: '#e8b850', Green: '#4a9860', Orange: '#e08a48', Blue: '#4a70e0', Cyan: '#58d8e0', Lavender: '#c4a8f4', Rainbow: '#d080d0' };
 const rand = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 let W = 0, H = 0, motes = [], cycle = 0;
 
@@ -243,7 +249,8 @@ function drawWorld() {
   const fogC = FOGS[state['Fog color']] ? blend(rgb(FOGS[state['Fog color']]), [0, 0, 0], sky[4] ? .35 : 0) : low;
   const end = +state['Custom end'], start = Math.min(+state['Custom start'], end - 1);
   const [a, b] = { Normal: [60, 320], Clear: [900, 1000], Light: [10, 230], Thick: [0, 90], 'Very thick': [0, 38], Custom: [start, end] }[state['World fog']];
-  const fog = d => Math.max(0, Math.min(1, (d - a) / (b - a)));
+  const clearDay = state['Night fog only'] && !sky[4];
+  const fog = d => clearDay ? 0 : Math.max(0, Math.min(1, (d - a) / (b - a)));
   const hz = Math.round(H * .6);
   const grad = bg.createLinearGradient(0, 0, 0, hz); grad.addColorStop(0, css(top)); grad.addColorStop(1, css(low));
   bg.fillStyle = grad; bg.fillRect(0, 0, W, H);
@@ -253,6 +260,11 @@ function drawWorld() {
     bg.fillStyle = sky[4] ? '#cfd3ee40' : '#ffe9a840'; bg.fillRect(x - 5, y - 5, s + 10, s + 10);
     bg.fillStyle = sky[4] ? '#e4e6f6' : '#fff3c4'; bg.fillRect(x, y, s, s);
     if (sky[4]) { bg.fillStyle = '#b9bdd8'; bg.fillRect(x + 4, y + 5, 5, 5); bg.fillRect(x + 13, y + 12, 4, 4); }
+  }
+  night = !!sky[4] && !wet; horizon = hz;
+  if (night && state['Night aurora']) for (let x = 0; x < W; x += 2) {
+    const y = hz * .3 + Math.sin(x / 31) * 9 + Math.sin(x / 13) * 4, k = 26 + Math.sin(x / 9) * 10, f = bg.createLinearGradient(0, y - k, 0, y + 6);
+    f.addColorStop(0, '#9b5cff00'); f.addColorStop(.6, '#8f6bff60'); f.addColorStop(1, '#5cf0c890'); bg.fillStyle = f; bg.fillRect(x, y - k, 2, k + 6);
   }
   bg.fillStyle = css(blend(low, [255, 255, 255], sky[4] ? .06 : .4), .6);
   for (let i = 0; i < 7; i++) { const x = rand(i + 9) * W, y = hz * (.12 + rand(i + 19) * .4), w = 24 + rand(i + 29) * 40; bg.fillRect(Math.round(x), Math.round(y), Math.round(w), 5); bg.fillRect(Math.round(x + 8), Math.round(y - 4), Math.round(w * .5), 4); }
@@ -282,18 +294,48 @@ function drawWorld() {
       }
     }
   });
+  if (state['Ground mist'] !== 'Off') {
+    const m = rgb(GLOWS[state['Mist color']] || '#ff86c8'), k = state['Ground mist'] === 'Thick' ? .75 : .4, y = H * .74;
+    const f = bg.createLinearGradient(0, y, 0, H); f.addColorStop(0, css(m, 0)); f.addColorStop(.5, css(blend(m, [255, 255, 255], .3), k)); f.addColorStop(1, css(m, k * .6));
+    bg.fillStyle = f; bg.fillRect(0, y, W, H - y);
+  }
   paint(0);
 }
+let night = false, horizon = 0, bits = [];
+const glow = n => GLOWS[n] || `hsl(${performance.now() / 12 % 360} 90% 70%)`;
+// A burst where the visitor clicked, in world pixels
+function burst(e) {
+  const kind = state['Hit effect']; if (kind === 'Off' || still) return;
+  const b = stage.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * W, y = (e.clientY - b.top) / b.height * H, c = glow(state['Effect color']);
+  if (kind === 'Shockwave') bits.push({ x, y, ring: 1, life: .5, c });
+  else for (let i = 0; i < 22; i++) { const a = Math.random() * 6.3, v = 20 + Math.random() * 60; bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, life: .7, c: kind === 'Petals' && i % 3 ? '#ffc0dc' : c, s: kind === 'Shatter' ? 3 + i % 3 : kind === 'Petals' ? 2 : 1, g: kind === 'Petals' ? 30 : 110 }); }
+}
+function paintBits(dt) {
+  bits = bits.filter(b => (b.life -= dt) > 0);
+  for (const b of bits) {
+    g.fillStyle = b.c; g.globalAlpha = Math.min(1, b.life * 3);
+    if (b.ring) { const r = (.5 - b.life) * 110; for (let i = 0; i < 60; i++) g.fillRect(Math.round(b.x + Math.cos(i / 9.55) * r), Math.round(b.y + Math.sin(i / 9.55) * r * .5), 2, 2); continue; }
+    b.vy += b.g * dt; b.x += b.vx * dt; b.y += b.vy * dt; g.fillRect(Math.round(b.x), Math.round(b.y), b.s, b.s);
+  }
+  g.globalAlpha = 1;
+}
+const TINT = { Purple: '#a66bff', Red: '#ff5a5a', Blue: '#6a9cff', Green: '#6ae07a', Gold: '#ffd060', Pink: '#ff9ad0' };
 function paint(dt) {
   g.drawImage(base, 0, 0);
+  if (night && state['Shooting stars'] && !still) {
+    const t = performance.now() / 1000 % 4;
+    if (t < .8) { const n = Math.floor(performance.now() / 4000), x = (rand(n) * .6 + .3) * W - t * 90, y = rand(n + 5) * horizon * .4 + t * 34; for (let i = 0; i < 16; i++) { g.globalAlpha = 1 - i / 16; g.fillStyle = '#fff'; g.fillRect(Math.round(x + i * 2), Math.round(y - i * .75), 2, 1); } g.globalAlpha = 1; }
+  }
+  paintBits(dt);
   const kind = state['Air particles'], amount = { Few: .4, Normal: 1, Many: 2.2 }[state['Particle amount']];
-  const look = { Snow: ['#fff', 9, 4], Sakura: ['#ffc0dc', 11, 12], Embers: ['#ff9a40', -13, 5], Fireflies: ['#f4ff8a', -2, 6], Reiatsu: ['#a66bff', -18, 2], Stardust: ['#e8dcff', 3, 3] }[kind];
+  const look = { Snow: ['#fff', 9, 4], Sakura: ['#ffc0dc', 11, 12], Embers: ['#ff9a40', -13, 5], Fireflies: ['#f4ff8a', -2, 6], Reiatsu: ['#a66bff', -18, 2], Stardust: ['#e8dcff', 3, 3], Leaves: ['#8fc060', 14, 14], Bubbles: ['#c8f0ff', -9, 8], Meteors: ['#ffb060', 70, 2] }[kind];
+  const wind = { Calm: 0, Breeze: 9, Storm: 55 }[state.Wind], grow = { Small: 0, Normal: 0, Big: 1 }[state['Particle size']], small = state['Particle size'] === 'Small';
   if (look) {
-    g.fillStyle = look[0];
+    g.fillStyle = TINT[state['Particle color']] || look[0];
     for (let i = 0; i < Math.min(motes.length, 60 * amount); i++) {
-      const m = motes[i]; m.y = mod(m.y + look[1] * m.v * dt, H); m.x = mod(m.x + Math.sin(m.y / 14 + i) * look[2] * dt, W);
+      const m = motes[i]; m.y = mod(m.y + look[1] * m.v * dt, H); m.x = mod(m.x + (Math.sin(m.y / 14 + i) * look[2] + wind) * dt, W);
       g.globalAlpha = kind === 'Fireflies' || kind === 'Stardust' ? .35 + .65 * Math.abs(Math.sin(performance.now() / 700 + i)) : .9;
-      g.fillRect(Math.round(m.x), Math.round(m.y), m.v > 1 ? 2 : 1, kind === 'Reiatsu' ? 4 : m.v > 1.2 ? 2 : 1);
+      g.fillRect(Math.round(m.x), Math.round(m.y), small ? 1 : (m.v > 1 ? 2 : 1) + grow, (kind === 'Reiatsu' || kind === 'Meteors' ? 4 : small ? 1 : m.v > 1.2 ? 2 : 1) + grow);
     }
     g.globalAlpha = 1;
   }
@@ -320,6 +362,7 @@ const X = {
   Cross: '<path d="M12 3h2v6h-2zM12 17h2v6h-2zM3 12h6v2H3zM17 12h6v2h-6z"/>',
   Diamond: '<path d="M13 4l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h2v2h-2z"/>',
   Circle: '<circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h2v2h-2z"/>',
+  Square: '<path d="M5 5h16v16H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h2v2h-2z"/>', X: '<path d="M5 5l16 16M21 5L5 21" stroke="currentColor" stroke-width="2"/>', T: '<path d="M3 12h7v2H3zM16 12h7v2h-7zM12 16h2v7h-2z"/>',
   Aizen: '<path d="M13 3l8 20h-4L13 12 9 23H5zM2 17l22-6-22 8z"/>',
 };
 function apply() {
@@ -332,6 +375,11 @@ function apply() {
   s.setProperty('--t', state['Text shadow'] ? '1px 2px #0b0416' : 'none');
   s.setProperty('--x', state['Crosshair color'] ? h : '#fff');
   $('cross').innerHTML = `<svg viewBox="0 0 26 26" fill="currentColor">${X[state.Crosshair]}</svg>`;
+  $('cross').style.scale = { Small: .7, Normal: 1, Big: 1.5 }[state['Crosshair size']];
+  $('cross').classList.toggle('bar', state['Crosshair cooldown']);
+  hud.dataset.edge = state['HUD edge'];
+  $('look').dataset.filter = state['Color filter']; $('look').dataset.edge = state.Vignette; $('look').dataset.bars = state['Movie bars'];
+  view.style.filter = { 'Old film': 'grayscale(.75) sepia(.35) contrast(1.1)', Warm: 'sepia(.3) saturate(1.2)', Cool: 'saturate(.9) hue-rotate(12deg)', Night: 'brightness(.75) saturate(.8)' }[state['Color filter']] || '';
   hud.classList.toggle('rainbow', state['HUD color'] === 'Rainbow');
   on('.lights', state['Light beams']); on('.mist', state['Menu fog'] !== 'Off'); $('core').style.display = state['Menu logo'] ? '' : 'none';
   $('menu').querySelector('.mist').style.opacity = state['Menu fog'] === 'Thick' ? 1 : .55;
@@ -345,7 +393,7 @@ const size = new ResizeObserver(() => {
   drawRing(); layHud(); drawWorld();
 });
 
-pick('All'); wearOnly(setPieces('Samurai')); openTab(0); rot = goal; apply(); size.observe(stage);
+pick('All'); wearOnly(setPieces('Storm')); openTab(0); rot = goal; apply(); size.observe(stage);
 document.fonts?.ready.then(layHud);
 if (!still) requestAnimationFrame(loop);
 }

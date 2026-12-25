@@ -7,4 +7,4 @@ Open `site/index.html` in a browser to see it. A push to `main` publishes it to 
 - `site/index.html`: the text on the page.
 - `site/img`: pictures. A cosmetic's picture has the same name as its key in `data.js`.
 
-For a new version, replace the `.jar` in `site`, then update its name, size, version and SHA-256 in `index.html`.
+For a new version, put the `.jar` files in `site/download` as `aizen-client-<version>-mc<minecraft>.jar`, then update `RELEASE` and `FILES` in `data.js` and the version in `index.html`.
