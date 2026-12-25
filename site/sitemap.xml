@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://aizen-client.pages.dev/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/lineup.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/storm.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/pressure.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/oni.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/winter.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/auras.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/heads.webp</image:loc></image:image>
+  </url>
+</urlset>
