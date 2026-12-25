@@ -68,6 +68,18 @@ function drawWorn() {
   if ($('rows').children.length) drawValues();
 }
 
+/* ---------- Photos ---------- */
+const shots = [...$('shots').children], big = $('big');
+let shot = 0;
+const showShot = i => {
+  shot = mod(i, shots.length);
+  big.querySelector('img').src = shots[shot].href; big.querySelector('p').textContent = shots[shot].textContent;
+};
+// The pictures are plain links, so they still open without this script.
+$('shots').onclick = e => { const a = e.target.closest('a'); if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); showShot(shots.indexOf(a)); big.showModal(); } };
+big.onclick = e => { const go = e.target.dataset.go; if (e.target === big || go === '0') big.close(); else if (go) showShot(shot + +go); };
+big.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) showShot(shot + d); };
+
 /* ---------- Downloads ---------- */
 $('files').innerHTML = FILES.map(([v, java, loader]) => `<a href="download/aizen-client-${RELEASE}-mc${v}.jar" download><b>Minecraft ${v}</b><span>Java ${java}+, Fabric Loader ${loader}+</span></a>`).join('');
 $('sums').innerHTML = FILES.map(([v, , , sum]) => `<dt>${v}</dt><dd><code>${sum}</code></dd>`).join('');

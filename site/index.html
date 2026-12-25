@@ -15,6 +15,7 @@
   <a class="brand" href="#top"><img src="img/logo.webp" alt="" width="40" height="40">Aizen Client</a>
   <a class="wide" href="#try">Menu</a>
   <a class="wide" href="#wardrobe">Wardrobe</a>
+  <a class="wide" href="#photos">Photos</a>
   <a class="wide" href="#new">What's new</a>
   <a class="get" href="#install">Install</a>
 </nav>
@@ -84,6 +85,22 @@
   </div>
 </section>
 
+<section id="photos">
+  <div class="head">
+    <h2>Photos</h2>
+    <p>The real 3D models from the mod, on a drawn background. Tap one to see it large.</p>
+  </div>
+  <div id="shots">
+    <a href="img/gallery/lineup.webp"><img src="img/gallery/lineup.webp" alt="" width="1920" height="1080" loading="lazy"><span>Mix and match</span></a>
+    <a href="img/gallery/storm.webp"><img src="img/gallery/storm.webp" alt="" width="1920" height="1080" loading="lazy"><span>Butterfly Wings, Black Lightning and Hex Grid</span></a>
+    <a href="img/gallery/pressure.webp"><img src="img/gallery/pressure.webp" alt="" width="1920" height="1080" loading="lazy"><span>Spirit Pressure, Demon Horns and Black Holes</span></a>
+    <a href="img/gallery/oni.webp"><img src="img/gallery/oni.webp" alt="" width="1920" height="1080" loading="lazy"><span>Oni Mask, Dark Flames and Katana Ring</span></a>
+    <a href="img/gallery/winter.webp"><img src="img/gallery/winter.webp" alt="" width="1920" height="1080" loading="lazy"><span>Santa Hat, Feathered Wings and Hell Butterflies</span></a>
+    <a href="img/gallery/auras.webp"><img src="img/gallery/auras.webp" alt="" width="1920" height="1080" loading="lazy"><span>The six effect auras</span></a>
+    <a href="img/gallery/heads.webp"><img src="img/gallery/heads.webp" alt="" width="1920" height="1080" loading="lazy"><span>Hats, masks and glasses</span></a>
+  </div>
+</section>
+
 <section id="uses">
   <div><h2>In a fight</h2><p>Count your combo, see how far your last hit reached and watch the attack cooldown fill. It warns you when you hold no totem, and the edges turn red below 3 hearts.</p></div>
   <div><h2>Out exploring</h2><p>Read your coordinates, biome, light level and matching Nether position. When you die, the spot is written in chat so you can find your things.</p></div>
@@ -136,6 +153,10 @@
   <p>Aizen Client is a fan-made mod. It is not an official Minecraft product and is not approved by or connected with Mojang or Microsoft.</p>
   <a href="#top">Back to top</a>
 </footer>
+<dialog id="big" aria-label="Photo">
+  <img alt="">
+  <div><button data-go="-1">Previous</button><p></p><button data-go="1">Next</button><button data-go="0">Close</button></div>
+</dialog>
 <script src="data.js"></script>
 <script src="script.js"></script>
 </body>
