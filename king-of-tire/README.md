@@ -7,7 +7,8 @@ taking payments needs a server that keeps the merchant keys secret.
 ## Change tires, prices and shop details
 
 Edit `public/shop.js`. The server charges the prices in that file. Visitors can read it, so keep private notes out.
-Prices first given in pounds were converted at 1 GBP = 1,941 IQD (26 December 2026), to the nearest 1,000.
+Prices given in foreign money were converted on 26 December 2026, to the nearest 1,000:
+1 GBP = 1,941 IQD, 1 USD = 1,516, 1 CAD = 1,057, 1 AUD = 988, 1 AED = 413.
 
 ## Try it on your computer
 

@@ -12,6 +12,8 @@ const TREADS = {
   at: '<path d="M150 0l-10 24 20 32-20 32 20 32-20 32 20 38" fill="none" stroke="#0a090b" stroke-width="9"/>' +
     [...Array(7)].map((_, i) => `<path d="M58 ${i * 32 - 6}h34l14 12 26-6M242 ${i * 32 + 10}h-34l-14 12-26-6" fill="none" stroke="#0a090b" stroke-width="9"/>`).join(''),
   mud: [...Array(5)].map((_, i) => `<path d="M52 ${i * 44}h52l16 14v16l-16 8H52M248 ${i * 44 + 20}h-52l-16 14v16l16 8h52M136 ${i * 44 + 4}l28 12-6 20-26-10z" fill="none" stroke="#0a090b" stroke-width="12"/>`).join(''),
+  winter: '<path d="M96 0v190M204 0v190" stroke="#0a090b" stroke-width="7"/>' +
+    [...Array(8)].map((_, i) => `<path d="M58 ${i * 26}l32 10M242 ${i * 26}l-32 10M150 ${i * 26 + 14}l-48-16M150 ${i * 26 + 14}l48-16" stroke="#0a090b" stroke-width="7"/><path d="M106 ${i * 26 + 12}l8-4 8 6 8-4 8 6M194 ${i * 26 + 12}l-8-4-8 6-8-4-8 6" fill="none" stroke="#0a090b" stroke-width="2"/>`).join(''),
 };
 const tread = type => `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <path d="M78 190V0h180v190z" fill="#dcd6d8"/><path d="M52 190V0h196v190z" fill="#2b292e"/>${TREADS[type]}
