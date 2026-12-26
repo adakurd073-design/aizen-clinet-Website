@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600&family=Saira+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<title>King Of Tire</title>
+<meta name="description" content="Car, SUV and van tires by size. Pay with FIB, QiCard, Asia Pay or FastPay.">
+</head>
+<body>
+<div class="note" id="note" hidden></div>
+<header class="top"><div class="in">
+  <a class="logo" href="#top"><svg viewBox="0 0 64 44" aria-hidden="true"><path fill="#ffd21f" d="M4 8l14 13L32 2l14 19L60 8l-6 26H10z"/><path fill="#ffd21f" d="M10 37h44v6H10z"/></svg> King Of Tire</a>
+  <nav><a href="#tires">Tires</a><a href="#pay">Payment</a><a href="#visit">Visit us</a></nav>
+  <button id="cartBtn" type="button">Cart (0)</button>
+</div></header>
+
+<main id="top">
+<section class="hero band"><div class="in">
+  <div>
+    <h1>King Of Tire</h1>
+    <p>Read the size on the side of your tire, choose it here, and see what fits.</p>
+    <form class="find" id="find">
+      <label>Width<select id="fW"></select></label>
+      <label>Height<select id="fH"></select></label>
+      <label>Rim<select id="fR"></select></label>
+      <button>Show tires in this size</button>
+    </form>
+  </div>
+  <div id="wheel"></div>
+</div></section>
+
+<section class="band" id="tires"><div class="in">
+  <h2 id="tiresH">All tires</h2>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band pay" id="pay"><div class="in">
+  <h2>Four ways to pay</h2>
+  <div class="ways" id="ways"></div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="in">
+  <h2>Visit the shop</h2>
+  <dl>
+    <div><dt>Phone</dt><dd id="sPhone"></dd></div>
+    <div><dt>Address</dt><dd id="sAddr"></dd></div>
+    <div><dt>Open</dt><dd id="sHours"></dd></div>
+  </dl>
+</div></section>
+</main>
+<footer><div class="in">King Of Tire. Prices are in Iraqi dinars, for one tire.</div></footer>
+
+<dialog id="cart" aria-labelledby="cartH"><div class="sheet">
+  <div class="row"><h2 id="cartH">Your cart</h2><button class="quiet" type="button" id="close">Close</button></div>
+  <div class="lines" id="lines"></div>
+  <form class="sheet" id="form" novalidate>
+    <label>Name<input id="cName" autocomplete="name" maxlength="80"></label>
+    <label>Mobile number<input id="cPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07xx xxx xxxx"></label>
+    <fieldset><legend>How do you want to get them?</legend>
+      <label class="pick"><input type="radio" name="get" id="gShop" value="shop" checked><div><b>Collect at the shop</b><span>Free</span></div></label>
+      <label class="pick"><input type="radio" name="get" id="gHome" value="home"><div><b>Delivery</b><span id="fee"></span></div></label>
+    </fieldset>
+    <label id="addr" hidden>Delivery address<textarea id="cAddr" rows="2" maxlength="300" autocomplete="street-address"></textarea></label>
+    <fieldset id="methods"><legend>Pay with</legend></fieldset>
+    <div class="row"><b>Total</b><span class="price" id="total"></span></div>
+    <p class="err" id="err" role="alert"></p>
+    <button id="go">Pay now</button>
+  </form>
+</div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

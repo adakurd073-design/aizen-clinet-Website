@@ -1,0 +1,21 @@
+# Copy to .dev.vars for running on your own computer. Never commit .dev.vars.
+# DEMO=1 gives a pretend payment page for any provider without keys.
+# Never set DEMO on the live site: it lets people "pay" without money.
+DEMO=1
+ADMIN_KEY=change-me
+
+FIB_CLIENT_ID=
+FIB_CLIENT_SECRET=
+
+QICARD_USERNAME=
+QICARD_PASSWORD=
+QICARD_TERMINAL_ID=
+
+ASIAPAY_APP_KEY=
+ASIAPAY_APP_SECRET=
+ASIAPAY_PRIVATE_KEY=
+ASIAPAY_APP_ID=
+ASIAPAY_MERCHANT_CODE=
+
+FASTPAY_STORE_ID=
+FASTPAY_STORE_PASSWORD=

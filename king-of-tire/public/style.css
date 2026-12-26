@@ -1,0 +1,73 @@
+:root{color-scheme:light;--red:#b5122b;--deep:#8a0b1f;--rub:#17161a;--gold:#ffd21f;--line:#dcd8d9;--mute:#5f585b;--soft:#f5f2f2}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--rub);font:17px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:25px}p{margin:0}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+button,.btn{font:600 16px/1.2 Saira,system-ui,sans-serif;min-height:46px;padding:11px 20px;border:0;border-radius:6px;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{background:var(--deep)}button:disabled{background:#c9c3c5;color:#4b4547;cursor:not-allowed}
+.quiet{background:#fff;color:var(--rub);box-shadow:inset 0 0 0 1.5px var(--rub)}.quiet:hover{background:var(--soft)}
+:focus-visible{outline:3px solid #1a6dff;outline-offset:2px}
+input,select,textarea{font:16px/1.3 Saira,system-ui,sans-serif;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #8d8588;border-radius:6px;background:#fff;color:var(--rub)}
+label{font-weight:600;font-size:15px;display:block}label input,label select,label textarea{margin-top:4px;font-weight:400}
+.err{color:var(--red);font-weight:600}.mute{color:var(--mute);font-size:15px}
+.note{background:var(--gold);padding:8px max(5vw,16px);font-size:15px;text-align:center;color:var(--rub)}
+
+.top{position:sticky;top:0;z-index:5;background:var(--rub);color:#fff;padding:9px max(5vw,16px)}
+.top .in{display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:9px;font:800 23px/1 "Saira Condensed",sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo svg{width:32px}
+.top nav a{margin-left:20px;text-decoration:none}.top nav a:hover{text-decoration:underline}
+#cartBtn{background:var(--gold);color:var(--rub)}
+
+.hero{background:var(--red);color:#fff;overflow:hidden;position:relative;padding-block:clamp(32px,5vw,72px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:4vw}
+.hero h1{font-size:clamp(46px,7vw,92px);line-height:.94}
+.hero p{font-size:19px;margin:16px 0 24px;max-width:34ch}
+.hero svg{display:block;width:118%;margin-block:-9%}
+.find{background:#fff;color:var(--rub);border-radius:10px;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:520px}
+.find button{grid-column:1/-1}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px;align-items:center}
+.chips button{background:var(--soft);color:var(--rub)}.chips button[aria-pressed=true]{background:var(--rub);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:34px 26px}
+.tire{display:flex;flex-direction:column}
+.tire svg{width:100%;height:190px;background:var(--soft);border-radius:10px;margin-bottom:14px}
+.tire .size{font:600 18px/1.4 "Saira Condensed",sans-serif}
+.tire .buy{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
+.price{font:800 23px/1.1 "Saira Condensed",sans-serif;white-space:nowrap}
+
+.pay{background:var(--rub);color:#fff}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:32px}
+.ways .big{font-size:40px;color:var(--gold);margin-bottom:6px}
+.visit{background:var(--red);color:#fff}.visit dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin:28px 0 0}
+.visit dt{font-size:15px}.visit dd{margin:2px 0 0;font:700 26px/1.2 "Saira Condensed",sans-serif}
+footer{background:var(--rub);color:#fff;padding:22px max(5vw,16px);font-size:15px}
+
+dialog{border:0;padding:0;color:inherit;margin:0 0 0 auto;width:min(480px,100%);max-width:none;height:100dvh;max-height:none;background:#fff}
+dialog::backdrop{background:#17161aa6}
+.sheet{padding:20px max(20px,env(safe-area-inset-right)) 32px 20px;display:grid;gap:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lines{display:grid;gap:14px}.lines .row{border-bottom:1px solid var(--line);padding-bottom:14px}
+.step{display:flex;align-items:center}.step button{min-height:44px;width:44px;padding:0;background:var(--soft);color:var(--rub);font-size:20px}.step b{width:34px;text-align:center}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600;font-size:15px;padding:0;margin-bottom:6px}
+.pick{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;font-weight:400;font-size:16px}
+.pick input{width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--red)}
+.pick:has(:checked){border-color:var(--red);background:#fdf1f3}.pick:has(:disabled){opacity:.6;cursor:not-allowed}
+.pick b,.pick span{display:block}.pick span{color:var(--mute);font-size:15px;line-height:1.4}
+form.sheet{padding:0}
+
+.page{max-width:620px;margin:auto;padding:clamp(28px,6vw,64px) 16px;display:grid;gap:20px}
+.page h1{font-size:clamp(36px,6vw,52px)}
+.qr{width:min(280px,100%);image-rendering:pixelated;display:block}
+.code{font:800 32px/1.1 "Saira Condensed",sans-serif;letter-spacing:.06em;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+@media(max-width:720px){
+.top nav{display:none}.hero .in{grid-template-columns:minmax(0,1fr)}
+.hero svg{width:112%;margin:6px -6% -46%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

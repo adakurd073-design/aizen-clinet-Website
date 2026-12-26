@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600&family=Saira+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<title>Test payment - King Of Tire</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div class="note">Test mode: no money is taken.</div>
+<main class="page">
+  <h1>Pretend payment page</h1>
+  <p>The payment provider's own page appears here once the shop's merchant keys are added. Choose what should happen:</p>
+  <p class="acts"><button id="paid">Payment works</button><button class="quiet" id="failed">Payment fails</button></p>
+  <p class="err" id="err" role="alert"></p>
+</main>
+<script type="module">
+const id = new URLSearchParams(location.search).get('id') ?? '';
+for (const s of ['paid', 'failed']) document.getElementById(s).onclick = async () => {
+  const r = await fetch('api/demo/' + encodeURIComponent(id) + '/' + s, { method: 'POST' }).catch(() => null);
+  if (r?.ok) location.href = 'order?id=' + encodeURIComponent(id);
+  else document.getElementById('err').textContent = 'Test mode is off, or the shop is offline.';
+};
+</script>
+</body>
+</html>

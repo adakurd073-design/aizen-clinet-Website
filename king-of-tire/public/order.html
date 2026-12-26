@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600&family=Saira+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<title>Your order - King Of Tire</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+</head>
+<body>
+<header class="top"><div class="in"><a class="logo" href="./"><svg viewBox="0 0 64 44" aria-hidden="true"><path fill="#ffd21f" d="M4 8l14 13L32 2l14 19L60 8l-6 26H10z"/><path fill="#ffd21f" d="M10 37h44v6H10z"/></svg> King Of Tire</a></div></header>
+<main class="page">
+  <div aria-live="polite"><h1 id="head">Checking your payment&hellip;</h1><p id="msg"></p></div>
+  <div id="fib" hidden class="page" style="padding:0;margin:0">
+    <img class="qr" id="qr" alt="QR code for paying with FIB">
+    <div><p>Or type this code in the FIB app:</p><p class="code" id="code"></p></div>
+    <div><p>Paying on this phone? Open your FIB app:</p><p class="acts" id="links"></p></div>
+  </div>
+  <div class="lines" id="lines"></div>
+  <p class="mute" id="ref"></p>
+  <p class="acts" id="acts"></p>
+</main>
+<script type="module" src="order.js"></script>
+</body>
+</html>
