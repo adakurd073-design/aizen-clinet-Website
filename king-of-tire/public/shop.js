@@ -3,7 +3,7 @@
 
 export const SHOP = {
   phone: '0771 152 2825',
-  address: '', // leave empty to hide it
+  address: 'Sarshaqam, Sulaimani', // leave empty to hide it
   hours: '', // leave empty to hide it
   deliveryFee: 5000, // for each delivery, however many tires
   brands: ['Comforser', 'Rydanz', 'Delium'],
