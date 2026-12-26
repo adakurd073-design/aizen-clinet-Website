@@ -6,7 +6,8 @@ taking payments needs a server that keeps the merchant keys secret.
 
 ## Change tires, prices and shop details
 
-Edit `public/shop.js`. The server charges the prices in that file. Set `sample: false` when everything is real.
+Edit `public/shop.js`. The server charges the prices in that file. Visitors can read it, so keep private notes out.
+Prices first given in pounds were converted at 1 GBP = 1,941 IQD (26 December 2026), to the nearest 1,000.
 
 ## Try it on your computer
 

@@ -2,31 +2,36 @@
 // read this file, so a price changed here is also the price charged.
 
 export const SHOP = {
-  // SAMPLE details: replace with the real ones.
-  phone: '0750 555 0100',
-  address: 'Your street, your city',
-  hours: 'Saturday to Thursday, 9:00 to 19:00',
-  deliveryFee: 10000,
-  // Set to false once the details, tires and prices are real.
-  sample: true,
+  phone: '0771 152 2825',
+  address: '', // leave empty to hide it
+  hours: '', // leave empty to hide it
+  deliveryFee: 5000, // for each delivery, however many tires
+  brands: ['Comforser', 'Rydanz', 'Delium'],
+  // Set to true to show a "sample" notice at the top of the site.
+  sample: false,
 };
 
-export const TYPES = { car: 'Car', suv: 'SUV and 4x4', van: 'Van and pickup' };
+export const TYPES = { road: 'Road', at: 'All-terrain', mud: 'Mud-terrain' };
 
 // Prices are IQD for one tire. Every id must be unique.
 export const TIRES = [
-  { id: 'city-14', name: 'City Comfort', type: 'car', size: '185/65R14', load: '86H', price: 65000 },
-  { id: 'city-15', name: 'City Comfort', type: 'car', size: '195/65R15', load: '91H', price: 75000 },
-  { id: 'city-16', name: 'City Comfort', type: 'car', size: '205/55R16', load: '91V', price: 88000 },
-  { id: 'sport-17', name: 'Sport Grip', type: 'car', size: '225/45R17', load: '94W', price: 120000 },
-  { id: 'sport-18', name: 'Sport Grip', type: 'car', size: '235/40R18', load: '95Y', price: 145000 },
-  { id: 'tour-17', name: 'Highway Tour', type: 'suv', size: '225/65R17', load: '102H', price: 135000 },
-  { id: 'tour-18', name: 'Highway Tour', type: 'suv', size: '265/60R18', load: '110H', price: 185000 },
-  { id: 'desert-17', name: 'Desert Trail', type: 'suv', size: '265/65R17', load: '112T', price: 190000 },
-  { id: 'desert-20', name: 'Desert Trail', type: 'suv', size: '275/55R20', load: '117T', price: 260000 },
-  { id: 'cargo-15', name: 'Cargo Haul', type: 'van', size: '195/70R15', load: '104R', price: 95000 },
-  { id: 'cargo-16', name: 'Cargo Haul', type: 'van', size: '215/75R16', load: '113R', price: 118000 },
-  { id: 'cargo-17', name: 'Pickup Haul', type: 'van', size: '245/70R17', load: '119S', price: 165000 },
+  { id: 'cf710-205-55r17', name: 'Comforser CF710', type: 'road', size: '205/55R17', load: '95W XL', price: 130000 },
+  { id: 'cf710-225-45r18', name: 'Comforser CF710', type: 'road', size: '225/45R18', load: '95W XL', price: 134000 },
+  { id: 'cf710-225-40r19', name: 'Comforser CF710', type: 'road', size: '225/40R19', load: '93W XL', price: 149000 },
+  { id: 'cf720-305-40zr22', name: 'Comforser CF720', type: 'road', size: '305/40ZR22', load: '114W XL', price: 333028 },
+  { id: 'cf1100-205-70r15', name: 'Comforser CF1100', type: 'at', size: '205/70R15', load: '96T', price: 184000 },
+  { id: 'cf1100-31x10-50r15', name: 'Comforser CF1100', type: 'at', size: '31x10.50R15', load: '109S', price: 237000 },
+  { id: 'cf1100-225-75r16', name: 'Comforser CF1100', type: 'at', size: '225/75R16', load: '115/112R', price: 225000 },
+  { id: 'cf1100-235-65r17', name: 'Comforser CF1100', type: 'at', size: '235/65R17', load: '108H XL', price: 229000 },
+  { id: 'cf1100-265-65r17', name: 'Comforser CF1100', type: 'at', size: '265/65R17', load: '112S', price: 235000 },
+  { id: 'cf1100-265-70r17', name: 'Comforser CF1100', type: 'at', size: '265/70R17', load: '115T', price: 382407 },
+  { id: 'cf3000-31x10-50r15', name: 'Comforser CF3000', type: 'mud', size: '31x10.50R15', load: '109Q', price: 235000 },
+  { id: 'cf3000-33x12-50r15', name: 'Comforser CF3000', type: 'mud', size: '33x12.50R15', load: '108Q', price: 277000 },
+  { id: 'cf3000-235-85r16', name: 'Comforser CF3000', type: 'mud', size: '235/85R16', load: '120/116Q', price: 235000 },
+  { id: 'cf3000-265-75r16', name: 'Comforser CF3000', type: 'mud', size: '265/75R16', load: '123/120Q', price: 256000 },
+  { id: 'cf3000-265-70r17', name: 'Comforser CF3000', type: 'mud', size: '265/70R17', load: '121/118Q', price: 254000 },
+  { id: 'cf3000-33x12-50r20', name: 'Comforser CF3000', type: 'mud', size: '33x12.50R20', load: '114Q', price: 319000 },
+  { id: 'cf3000-35x13-50r26lt', name: 'Comforser CF3000', type: 'mud', size: '35x13.50R26LT', load: '118Q', price: 553887 },
 ];
 
 export const METHODS = {

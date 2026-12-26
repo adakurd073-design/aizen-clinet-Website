@@ -2,17 +2,16 @@ import { SHOP, TYPES, TIRES, METHODS, iqd } from './shop.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const parts = t => t.size.match(/^(\d+)\/(\d+)R(\d+)/).slice(1);
+const parts = t => t.size.match(/^(\d+)[/x]([\d.]+)Z?R(\d+)/).slice(1); // 205/55R17, 305/40ZR22, 31x10.50R15
 
 // ---- Drawings ----
-// Tread seen head-on: ribs for roads, blocks for rough ground, wide ribs for loads.
+// Tread seen head-on: ribs for roads, blocks for rough ground, deep lugs for mud.
 const TREADS = {
-  car: '<path d="M88 0v190M118 0v190M182 0v190M212 0v190" stroke="#0a090b" stroke-width="5"/>' +
+  road: '<path d="M88 0v190M118 0v190M182 0v190M212 0v190" stroke="#0a090b" stroke-width="5"/>' +
     [...Array(12)].map((_, i) => `<path d="M60 ${i * 18 - 12}l24 12M240 ${i * 18 - 12}l-24 12M124 ${i * 18 - 6}l22 10M176 ${i * 18 - 6}l-22 10" stroke="#0a090b" stroke-width="4"/>`).join(''),
-  suv: '<path d="M150 0l-10 24 20 32-20 32 20 32-20 32 20 38" fill="none" stroke="#0a090b" stroke-width="9"/>' +
+  at: '<path d="M150 0l-10 24 20 32-20 32 20 32-20 32 20 38" fill="none" stroke="#0a090b" stroke-width="9"/>' +
     [...Array(7)].map((_, i) => `<path d="M58 ${i * 32 - 6}h34l14 12 26-6M242 ${i * 32 + 10}h-34l-14 12-26-6" fill="none" stroke="#0a090b" stroke-width="9"/>`).join(''),
-  van: '<path d="M96 0v190M132 0v190M168 0v190M204 0v190" stroke="#0a090b" stroke-width="8"/>' +
-    [...Array(10)].map((_, i) => `<path d="M56 ${i * 21}h20M244 ${i * 21}h-20" stroke="#0a090b" stroke-width="6"/>`).join(''),
+  mud: [...Array(5)].map((_, i) => `<path d="M52 ${i * 44}h52l16 14v16l-16 8H52M248 ${i * 44 + 20}h-52l-16 14v16l16 8h52M136 ${i * 44 + 4}l28 12-6 20-26-10z" fill="none" stroke="#0a090b" stroke-width="12"/>`).join(''),
 };
 const tread = type => `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <path d="M78 190V0h180v190z" fill="#dcd6d8"/><path d="M52 190V0h196v190z" fill="#2b292e"/>${TREADS[type]}
@@ -32,7 +31,7 @@ function fillFinder(from) {
   }
   $('wheelSize').textContent = picked();
 }
-const picked = () => `${$('fW').value}/${$('fH').value}R${$('fR').value}`;
+const picked = () => TIRES.find(t => parts(t).every((p, i) => p === $(fields[i]).value)).size;
 
 function showTires() {
   $('chips').innerHTML = [['', 'All'], ...Object.entries(TYPES)].map(([k, v]) =>
@@ -101,11 +100,13 @@ async function pay(e) {
 const reset = () => { $('go').disabled = false; $('go').textContent = 'Pay now'; };
 
 // ---- Start ----
-fillFinder(0); $('fW').value = '205'; fillFinder(1);
+fillFinder(0); $('fW').value = '205'; fillFinder(1); // start on a common car size
 showTires(); showCart(); showMethods();
 $('ways').innerHTML = Object.values(METHODS).map(m => `<div><div class="big">${m.name}</div><p>${m.note}</p></div>`).join('');
 $('fee').textContent = iqd(SHOP.deliveryFee);
-$('sPhone').textContent = $('bPhone').textContent = SHOP.phone; $('bPhone').href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, ''); $('sAddr').textContent = SHOP.address; $('sHours').textContent = SHOP.hours;
+$('sPhone').textContent = $('bPhone').textContent = SHOP.phone; $('bPhone').href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, ''); 
+for (const [id, v] of [['sAddr', SHOP.address], ['sHours', SHOP.hours]]) { $(id).textContent = v; $(id).parentElement.hidden = !v; }
+$('brands').textContent = SHOP.brands.join(', ');
 
 fields.forEach((f, i) => $(f).addEventListener('change', () => fillFinder(i + 1)));
 $('find').addEventListener('submit', e => { e.preventDefault(); size = picked(); type = ''; showTires(); $('tires').scrollIntoView(); });
