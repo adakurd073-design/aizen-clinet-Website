@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="icon.svg">
+<link rel="icon" href="mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600&family=Saira+Condensed:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -13,24 +13,24 @@
 <body>
 <div class="note" id="note" hidden></div>
 <header class="top"><div class="in">
-  <a class="logo" href="#top"><svg viewBox="0 0 64 44" aria-hidden="true"><path fill="#ffd21f" d="M4 8l14 13L32 2l14 19L60 8l-6 26H10z"/><path fill="#ffd21f" d="M10 37h44v6H10z"/></svg> King Of Tire</a>
+  <a class="logo" href="#top"><img src="mark.png" alt=""> <span>KING <i>OF</i> TIRE</span></a>
   <nav><a href="#tires">Tires</a><a href="#pay">Payment</a><a href="#visit">Visit us</a></nav>
   <button id="cartBtn" type="button">Cart (0)</button>
 </div></header>
 
 <main id="top">
-<section class="hero band"><div class="in">
-  <div>
-    <h1>King Of Tire</h1>
-    <p>Read the size on the side of your tire, choose it here, and see what fits.</p>
-    <form class="find" id="find">
-      <label>Width<select id="fW"></select></label>
-      <label>Height<select id="fH"></select></label>
-      <label>Rim<select id="fR"></select></label>
-      <button>Show tires in this size</button>
-    </form>
-  </div>
-  <div id="wheel"></div>
+<h1 class="banner"><span>
+  <img src="banner-2400.webp" srcset="banner-1200.webp 1200w, banner-2400.webp 2400w" sizes="100vw" width="2400" height="800" alt="King Of Tire. New tires, fitting, balancing, repair">
+  <a id="bPhone"></a>
+</span></h1>
+<section class="band finder"><div class="in">
+  <div><h2>Find your size</h2><p>It is printed on the side of your tire, like <b id="wheelSize"></b>.</p></div>
+  <form class="find" id="find">
+    <label>Width<select id="fW"></select></label>
+    <label>Height<select id="fH"></select></label>
+    <label>Rim<select id="fR"></select></label>
+    <button>Show tires</button>
+  </form>
 </div></section>
 
 <section class="band" id="tires"><div class="in">
@@ -45,12 +45,13 @@
 </div></section>
 
 <section class="band visit" id="visit"><div class="in">
-  <h2>Visit the shop</h2>
+  <div><h2>Visit the shop</h2>
   <dl>
     <div><dt>Phone</dt><dd id="sPhone"></dd></div>
     <div><dt>Address</dt><dd id="sAddr"></dd></div>
     <div><dt>Open</dt><dd id="sHours"></dd></div>
-  </dl>
+  </dl></div>
+  <img src="logo.webp" width="800" height="800" loading="lazy" alt="King Of Tire logo">
 </div></section>
 </main>
 <footer><div class="in">King Of Tire. Prices are in Iraqi dinars, for one tire.</div></footer>

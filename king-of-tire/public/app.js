@@ -5,24 +5,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const parts = t => t.size.match(/^(\d+)\/(\d+)R(\d+)/).slice(1);
 
 // ---- Drawings ----
-const ring = (n, f) => Array.from({ length: n }, (_, i) => f(i * 360 / n)).join('');
-function wheel(size) {
-  return `<svg viewBox="0 0 600 600" role="img" aria-label="Tire marked King Of Tire, ${esc(size)}">
-  <defs><path id="up" d="M96 300a204 204 0 0 1 408 0"/><path id="dn" d="M72 300a228 228 0 0 0 456 0"/>
-  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f2f2"/><stop offset="1" stop-color="#9b9598"/></linearGradient>
-  <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38353b"/><stop offset="1" stop-color="#17161a"/></linearGradient></defs>
-  <circle cx="318" cy="322" r="276" fill="#8a0b1f"/>
-  ${ring(48, a => `<rect x="287" y="10" width="26" height="40" rx="4" fill="#17161a" transform="rotate(${a} 300 300)"/>`)}
-  <circle cx="300" cy="300" r="276" fill="#17161a"/><circle cx="300" cy="300" r="262" fill="url(#wall)"/>
-  <circle cx="300" cy="300" r="252" fill="none" stroke="#4d494f" stroke-width="2"/><circle cx="300" cy="300" r="178" fill="none" stroke="#4d494f" stroke-width="3"/>
-  <g fill="#fff" font-family="Saira Condensed,Arial Narrow,sans-serif" font-weight="800" text-anchor="middle">
-  <text font-size="52" letter-spacing="5"><textPath href="#up" startOffset="50%">KING OF TIRE</textPath></text>
-  <text font-size="46" letter-spacing="5"><textPath href="#dn" startOffset="50%" id="wheelSize">${esc(size)}</textPath></text></g>
-  <circle cx="300" cy="300" r="168" fill="#0d0c0f"/><circle cx="300" cy="300" r="160" fill="none" stroke="url(#rim)" stroke-width="14"/>
-  ${ring(5, a => `<g transform="rotate(${a} 300 300)"><path d="M272 262 256 148h88l-16 114z" fill="url(#rim)"/><path d="M300 250V148h44l-16 114z" fill="#17161a" opacity=".16"/></g>`)}
-  <circle cx="300" cy="300" r="68" fill="url(#rim)"/><circle cx="300" cy="300" r="50" fill="#b5122b"/>
-  <path fill="#ffd21f" d="M268 284l16 14 16-24 16 24 16-14-7 32h-50zM275 320h50v7h-50z"/></svg>`;
-}
 // Tread seen head-on: ribs for roads, blocks for rough ground, wide ribs for loads.
 const TREADS = {
   car: '<path d="M88 0v190M118 0v190M182 0v190M212 0v190" stroke="#0a090b" stroke-width="5"/>' +
@@ -48,8 +30,7 @@ function fillFinder(from) {
     $(fields[i]).innerHTML = opts.map(o => `<option>${o}</option>`).join('');
     if (opts.includes(old)) $(fields[i]).value = old;
   }
-  const t = $('wheelSize');
-  if (t) t.textContent = picked();
+  $('wheelSize').textContent = picked();
 }
 const picked = () => `${$('fW').value}/${$('fH').value}R${$('fR').value}`;
 
@@ -120,12 +101,11 @@ async function pay(e) {
 const reset = () => { $('go').disabled = false; $('go').textContent = 'Pay now'; };
 
 // ---- Start ----
-$('wheel').innerHTML = wheel('205/55R16');
 fillFinder(0); $('fW').value = '205'; fillFinder(1);
 showTires(); showCart(); showMethods();
 $('ways').innerHTML = Object.values(METHODS).map(m => `<div><div class="big">${m.name}</div><p>${m.note}</p></div>`).join('');
 $('fee').textContent = iqd(SHOP.deliveryFee);
-$('sPhone').textContent = SHOP.phone; $('sAddr').textContent = SHOP.address; $('sHours').textContent = SHOP.hours;
+$('sPhone').textContent = $('bPhone').textContent = SHOP.phone; $('bPhone').href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, ''); $('sAddr').textContent = SHOP.address; $('sHours').textContent = SHOP.hours;
 
 fields.forEach((f, i) => $(f).addEventListener('change', () => fillFinder(i + 1)));
 $('find').addEventListener('submit', e => { e.preventDefault(); size = picked(); type = ''; showTires(); $('tires').scrollIntoView(); });
