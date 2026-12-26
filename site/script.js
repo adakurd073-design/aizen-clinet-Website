@@ -80,6 +80,14 @@ $('shots').onclick = e => { const a = e.target.closest('a'); if (a && !e.ctrlKey
 big.onclick = e => { const go = e.target.dataset.go; if (e.target === big || go === '0') big.close(); else if (go) showShot(shot + +go); };
 big.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) showShot(shot + d); };
 
+/* ---------- Sponsor ---------- */
+for (const b of document.querySelectorAll('.ip')) b.onclick = async () => {
+  const word = b.querySelector('i');
+  try { await navigator.clipboard.writeText(b.dataset.ip); word.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren(b.querySelector('span')); word.textContent = 'Selected'; }
+  setTimeout(() => word.textContent = 'Copy IP', 2000);
+};
+
 /* ---------- Downloads ---------- */
 $('files').innerHTML = FILES.map(([v, java, loader]) => `<a href="download/aizen-client-${RELEASE}-mc${v}.jar" download><b>Minecraft ${v}</b><span>Java ${java}+, Fabric Loader ${loader}+</span></a>`).join('');
 $('sums').innerHTML = FILES.map(([v, , , sum]) => `<dt>${v}</dt><dd><code>${sum}</code></dd>`).join('');
