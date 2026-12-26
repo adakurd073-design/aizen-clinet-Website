@@ -46,6 +46,12 @@ label{font-weight:600;font-size:15px;display:block}label input,label select,labe
 .tire .buy{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
 .price{font:800 23px/1.1 "Saira Condensed",sans-serif;white-space:nowrap}
 
+.care{background:var(--soft)}
+.care .in{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px 6vw;align-items:center}
+.care img{display:block;width:100%;height:auto;border-radius:10px}
+.care .km{font:700 clamp(32px,4.4vw,54px)/1.1 "Saira Condensed",sans-serif;margin:10px 0 12px}
+.care h3{margin-top:24px}.care .all{margin-top:28px;font-weight:600}
+
 .pay{background:var(--rub);color:#fff}
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:32px}
 .ways .big{font-size:40px;color:var(--gold);margin-bottom:6px}
@@ -73,7 +79,7 @@ form.sheet{padding:0}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 
 @media(max-width:720px){
-.top nav{display:none}.visit .in,.brand .in{grid-template-columns:minmax(0,1fr)}.brand button{justify-self:start}
+.top nav{display:none}.visit .in,.brand .in,.care .in{grid-template-columns:minmax(0,1fr)}.brand button{justify-self:start}
 .finder{background:linear-gradient(#0d0d0e 50%,#0d0d0e00 78%),#0d0d0e url(rack.webp) 78% calc(100% + 90px)/auto 72% no-repeat;padding-block:36px 230px}.visit img{width:180px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
