@@ -316,12 +316,12 @@ const FIGHT_BOXES = ['Combo Counter', 'Best Combo', 'Target Distance', 'Damage T
 
 // Downloads, newest Minecraft first: Minecraft version, Java, Fabric Loader, SHA-256.
 // The file is download/aizen-client-<RELEASE>-mc<version>.jar
-const RELEASE = '1.6.0';
+const RELEASE = '1.7.0';
 const FILES = [
-  ['26.4', 25, '0.18.4', 'f6a4c8ebde29e3dc2ccacf5c5b439e4f3101c93d8129f662e6c0b8fbf90ba872'],
-  ['26.3', 25, '0.18.4', '2c0ceb9c480b7768b61b4747e2252cba8a6986c6d718614a7ff427e97ac9c07b'],
-  ['26.2', 25, '0.18.4', '88a0846fe1058b33d9c627012fb4594a20b97dcde0c0b7b1c3500397cd4f68b6'],
-  ['26.1', 25, '0.18.4', '95d73b8e5bf2401baee7a016ccab8f7ecb0425579bc5051aaa332b63908c324e'],
-  ['1.21.11', 21, '0.18.0', 'e8103256300fec12af39d40785bb2cf48430ffddd086e84c96473dee2d0251f5'],
-  ['1.21.4', 21, '0.18.0', '59b94dd5964f27dd16f65a2010187a25db70d80efc206795efad2f717be9e1ed'],
+  ['26.4', 25, '0.18.4', '14693ec528dd7f13341fe519ecf6f952dc70b6b795943263868931c17ceacaa7'],
+  ['26.3', 25, '0.18.4', 'fe49ec9f6a6bca8ceeec610a61b5d4fbdddb16fb5db61ba0331d74e5e16da0ac'],
+  ['26.2', 25, '0.18.4', '0a9d42d2de9a6a12582b0fffc8dc942ae99289e72d2173f7de5cd1f78931eb5e'],
+  ['26.1', 25, '0.18.4', '19b7740c218f6212f197feeebb64e31d93c09e0a2ab1e8d8013f2e2b245bc0c1'],
+  ['1.21.11', 21, '0.18.0', '54fea9ca38ca6bf4f53b56ac2bd4070c083585f16bbcf40435862ca155643901'],
+  ['1.21.4', 21, '0.18.0', '60467cb97e3c628ac81327b01df8ae96426d4d416ebe0b5ebd1620b719cc88fe'],
 ];
