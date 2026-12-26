@@ -169,7 +169,7 @@ const TABS = [
     ['Hide boss bar', 'Removes the bar at the top.', false],
     ['Hide chat', 'Removes chat from the screen.', false],
   ]],
-  ['C', 'Cosmetics', 'Tap to wear. One of each kind. Only you can see them.', 'cosmetics'],
+  ['C', 'Cosmetics', 'Tap to wear. One of each kind. Friends can see them with Friend cosmetics on.', 'cosmetics'],
   ['U', 'Utility', 'Handy tools.', [
     ['Music', 'Find a song in Spotify or YouTube Music, and show it in the game.', '>', 'game'],
     ['Song Box', 'The song you listen to. Set it up in Music.', false],
@@ -242,7 +242,7 @@ const TABS = [
     ['Food + Saturation', 'Shows food and hidden saturation.', false],
     ['XP Level', 'Shows your XP level.', false],
     ['Hide normal cape', 'Your own cape comes off under wings.', true],
-    ['Friend cosmetics', "See each other's cosmetics. Not working yet in this version.", false],
+    ['Friend cosmetics', "See each other's. Sends your outfit and nearby player IDs.", false],
     ['First person effects', 'See orbits, auras and ground effects through your own eyes.', true],
   ]],
 ];
@@ -318,10 +318,10 @@ const FIGHT_BOXES = ['Combo Counter', 'Best Combo', 'Target Distance', 'Damage T
 // The file is download/aizen-client-<RELEASE>-mc<version>.jar
 const RELEASE = '1.6.0';
 const FILES = [
-  ['26.4', 25, '0.18.4', 'bde1ecc38daf376771554c6833ce6df826bfeba1f909ae1842933c55af609cf9'],
-  ['26.3', 25, '0.18.4', 'd2d7afb05429ae01064a8ac0e523aa9a8672cd35958355a7b30d9af48df7044c'],
-  ['26.2', 25, '0.18.4', '85ed0a9c3590d969dc913089913f0e4d8c20409ce1a2f8fed7707978e1a19670'],
-  ['26.1', 25, '0.18.4', 'ab909c3743acdd7ecbd17ba8b06971ad23bf1b4378fdc920c905b8ac421ce208'],
-  ['1.21.11', 21, '0.18.0', '2e0f45ea56a9fc1bb61f60024b2201e62c1126ec8c7c464aa87d5b5d650aa30a'],
-  ['1.21.4', 21, '0.18.0', '32a28b111a8d98e25b40c9f256a11207639d1e1e27064c277f96f5248a986fa4'],
+  ['26.4', 25, '0.18.4', 'f6a4c8ebde29e3dc2ccacf5c5b439e4f3101c93d8129f662e6c0b8fbf90ba872'],
+  ['26.3', 25, '0.18.4', '2c0ceb9c480b7768b61b4747e2252cba8a6986c6d718614a7ff427e97ac9c07b'],
+  ['26.2', 25, '0.18.4', '88a0846fe1058b33d9c627012fb4594a20b97dcde0c0b7b1c3500397cd4f68b6'],
+  ['26.1', 25, '0.18.4', '95d73b8e5bf2401baee7a016ccab8f7ecb0425579bc5051aaa332b63908c324e'],
+  ['1.21.11', 21, '0.18.0', 'e8103256300fec12af39d40785bb2cf48430ffddd086e84c96473dee2d0251f5'],
+  ['1.21.4', 21, '0.18.0', '59b94dd5964f27dd16f65a2010187a25db70d80efc206795efad2f717be9e1ed'],
 ];
