@@ -4,20 +4,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const parts = t => t.size.match(/^(\d+)[/x]([\d.]+)Z?R(\d+)/).slice(1); // 205/55R17, 305/40ZR22, 31x10.50R15
 
-// ---- Drawings ----
-// Tread seen head-on: ribs for roads, blocks for rough ground, deep lugs for mud.
-const TREADS = {
-  road: '<path d="M88 0v190M118 0v190M182 0v190M212 0v190" stroke="#0a090b" stroke-width="5"/>' +
-    [...Array(12)].map((_, i) => `<path d="M60 ${i * 18 - 12}l24 12M240 ${i * 18 - 12}l-24 12M124 ${i * 18 - 6}l22 10M176 ${i * 18 - 6}l-22 10" stroke="#0a090b" stroke-width="4"/>`).join(''),
-  at: '<path d="M150 0l-10 24 20 32-20 32 20 32-20 32 20 38" fill="none" stroke="#0a090b" stroke-width="9"/>' +
-    [...Array(7)].map((_, i) => `<path d="M58 ${i * 32 - 6}h34l14 12 26-6M242 ${i * 32 + 10}h-34l-14 12-26-6" fill="none" stroke="#0a090b" stroke-width="9"/>`).join(''),
-  mud: [...Array(5)].map((_, i) => `<path d="M52 ${i * 44}h52l16 14v16l-16 8H52M248 ${i * 44 + 20}h-52l-16 14v16l16 8h52M136 ${i * 44 + 4}l28 12-6 20-26-10z" fill="none" stroke="#0a090b" stroke-width="12"/>`).join(''),
-  winter: '<path d="M96 0v190M204 0v190" stroke="#0a090b" stroke-width="7"/>' +
-    [...Array(8)].map((_, i) => `<path d="M58 ${i * 26}l32 10M242 ${i * 26}l-32 10M150 ${i * 26 + 14}l-48-16M150 ${i * 26 + 14}l48-16" stroke="#0a090b" stroke-width="7"/><path d="M106 ${i * 26 + 12}l8-4 8 6 8-4 8 6M194 ${i * 26 + 12}l-8-4-8 6-8-4-8 6" fill="none" stroke="#0a090b" stroke-width="2"/>`).join(''),
-};
-const tread = type => `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <path d="M78 190V0h180v190z" fill="#dcd6d8"/><path d="M52 190V0h196v190z" fill="#2b292e"/>${TREADS[type]}
-  <path d="M52 0h16v190H52z" fill="#4a474e"/><path d="M222 0h26v190h-26z" fill="#0a090b" opacity=".45"/></svg>`;
+// ---- Pictures ----
+// One 3D picture per kind of tire: the profile follows the size, the tread follows the type.
+const SUV_ROAD = /R06|IT-206/;
+function picture(t) {
+  const [w, h] = parts(t).map(Number);
+  const look = t.type !== 'road' ? t.type : SUV_ROAD.test(t.name) ? 'hwy' : h <= 45 && w > 100 ? 'sport' : 'road';
+  return `<img src="tire-${look}.webp" width="800" height="700" loading="lazy" alt="${TYPES[t.type]} tire">`;
+}
 
 // ---- Size finder and tire list ----
 let type = '', size = '';
@@ -40,7 +34,7 @@ function showTires() {
     `<button type="button" data-type="${k}" aria-pressed="${!size && k === type}">${v}</button>`).join('') +
     (size ? `<button type="button" data-type="" aria-pressed="true">${esc(size)}: clear size</button>` : '');
   $('tiresH').textContent = size ? `Tires in ${size}` : type ? `${TYPES[type]} tires` : 'All tires';
-  $('grid').innerHTML = TIRES.filter(t => size ? t.size === size : !type || t.type === type).map(t => `<article class="tire">${tread(t.type)}
+  $('grid').innerHTML = TIRES.filter(t => size ? t.size === size : !type || t.type === type).map(t => `<article class="tire">${picture(t)}
     <h3>${esc(t.name)}</h3><p class="size">${esc(t.size)} ${esc(t.load)}</p><p class="mute">${TYPES[t.type]}</p>
     <div class="buy"><span class="price">${iqd(t.price)}</span><button type="button" data-add="${esc(t.id)}" aria-label="Add ${esc(t.name)} ${esc(t.size)} to cart">Add</button></div></article>`).join('');
 }
