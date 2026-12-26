@@ -16,13 +16,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .btn:hover{background:#fff}.btn.quiet{background:#3a1c70cc;color:var(--ink)}.btn.quiet:hover{background:#51299b}
 .btn:focus-visible{outline-offset:-6px;outline-color:var(--vio)}
 
+#sponsor{max-width:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 8px;padding:8px var(--gap);background:var(--beam);color:#1a0833;line-height:1.4}#sponsor b{font-size:21px;font-weight:750;font-stretch:80%}
 nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:26px;height:60px;padding:0 var(--gap);background:var(--bg)}
 nav a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:550}
 nav a:hover{color:var(--vio)}.brand{margin-right:auto;font-size:20px;font-weight:700}
 nav .get{padding:0 22px;background:var(--mid);clip-path:var(--cut)}nav .get:hover{background:var(--vio);color:#12051f}
 
 /* First screen: a slit of light with the outfit standing in front of it */
-.hero{--a:#9b5cff;--l:#eadbff;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:20px;min-height:min(800px,calc(100svh - 60px));padding:20px var(--gap) 28px}
+.hero{--a:#9b5cff;--l:#eadbff;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:20px;min-height:min(800px,calc(100svh - 106px));padding:20px var(--gap) 28px}
 .hero[data-set=oni]{--a:#e0264a;--l:#ffdbe0}.hero[data-set=wanderer]{--a:#f07fb4;--l:#ffe6f1}.hero[data-set=wizard]{--a:#5a4bff;--l:#dcdcff}
 .beam{position:absolute;z-index:-2;inset:0 0 21% 0;background:radial-gradient(ellipse 34% 90% at 73% 45%,color-mix(in srgb,var(--a) 55%,transparent),transparent)}
 .beam::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--l),color-mix(in srgb,var(--l) 70%,var(--a)));clip-path:polygon(76% 0,89% 0,72% 100%,59% 100%)}
