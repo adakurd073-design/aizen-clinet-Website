@@ -14,7 +14,7 @@ function picture(t) {
 }
 
 // ---- Size finder and tire list ----
-let type = '', size = '';
+let type = '', size = '', brand = ''; // at most one of these is set
 const fields = ['fW', 'fH', 'fR'];
 function fillFinder(from) {
   // Each list only offers sizes in stock for the choices to its left.
@@ -31,10 +31,10 @@ const picked = () => TIRES.find(t => parts(t).every((p, i) => p === $(fields[i])
 
 function showTires() {
   $('chips').innerHTML = [['', 'All'], ...Object.entries(TYPES)].map(([k, v]) =>
-    `<button type="button" data-type="${k}" aria-pressed="${!size && k === type}">${v}</button>`).join('') +
-    (size ? `<button type="button" data-type="" aria-pressed="true">${esc(size)}: clear size</button>` : '');
-  $('tiresH').textContent = size ? `Tires in ${size}` : type ? `${TYPES[type]} tires` : 'All tires';
-  $('grid').innerHTML = TIRES.filter(t => size ? t.size === size : !type || t.type === type).map(t => `<article class="tire">${picture(t)}
+    `<button type="button" data-type="${k}" aria-pressed="${!size && !brand && k === type}">${v}</button>`).join('') +
+    (size || brand ? `<button type="button" data-type="" aria-pressed="true">${esc(size || brand)}: clear</button>` : '');
+  $('tiresH').textContent = size ? `Tires in ${size}` : brand ? `${brand} tires` : type ? `${TYPES[type]} tires` : 'All tires';
+  $('grid').innerHTML = TIRES.filter(t => size ? t.size === size : brand ? t.name.startsWith(brand) : !type || t.type === type).map(t => `<article class="tire">${picture(t)}
     <h3>${esc(t.name)}</h3><p class="size">${esc(t.size)} ${esc(t.load)}</p><p class="mute">${TYPES[t.type]}</p>
     <div class="buy"><span class="price">${iqd(t.price)}</span><button type="button" data-add="${esc(t.id)}" aria-label="Add ${esc(t.name)} ${esc(t.size)} to cart">Add</button></div></article>`).join('');
 }
@@ -105,8 +105,9 @@ for (const [id, v] of [['sAddr', SHOP.address], ['sHours', SHOP.hours]]) { $(id)
 $('brands').textContent = SHOP.brands.join(', ');
 
 fields.forEach((f, i) => $(f).addEventListener('change', () => fillFinder(i + 1)));
-$('find').addEventListener('submit', e => { e.preventDefault(); size = picked(); type = ''; showTires(); $('tires').scrollIntoView(); });
-$('chips').addEventListener('click', e => { const b = e.target.closest('[data-type]'); if (b) { type = b.dataset.type; size = ''; showTires(); } });
+$('find').addEventListener('submit', e => { e.preventDefault(); size = picked(); type = brand = ''; showTires(); $('tires').scrollIntoView(); });
+$('seeRydanz').addEventListener('click', () => { brand = 'Rydanz'; type = size = ''; showTires(); $('tires').scrollIntoView(); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('[data-type]'); if (b) { type = b.dataset.type; size = brand = ''; showTires(); } });
 $('grid').addEventListener('click', e => {
   const b = e.target.closest('[data-add]');
   if (!b) return;

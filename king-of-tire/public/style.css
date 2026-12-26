@@ -33,6 +33,10 @@ label{font-weight:600;font-size:15px;display:block}label input,label select,labe
 .find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:470px}.find button{grid-column:1/-1}
 .small{margin-top:28px}
 
+.brand{padding-block:clamp(30px,4vw,48px);border-bottom:1px solid var(--line)}
+.brand .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 5vw;align-items:center}
+.brand img{display:block;width:270px;max-width:100%;height:auto}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px;align-items:center}
 .chips button{background:var(--soft);color:var(--rub)}.chips button[aria-pressed=true]{background:var(--rub);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:34px 26px}
@@ -69,7 +73,7 @@ form.sheet{padding:0}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 
 @media(max-width:720px){
-.top nav{display:none}.visit .in{grid-template-columns:minmax(0,1fr)}
+.top nav{display:none}.visit .in,.brand .in{grid-template-columns:minmax(0,1fr)}.brand button{justify-self:start}
 .finder{background:linear-gradient(#0d0d0e 50%,#0d0d0e00 78%),#0d0d0e url(rack.webp) 78% calc(100% + 90px)/auto 72% no-repeat;padding-block:36px 230px}.visit img{width:180px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
