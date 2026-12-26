@@ -6,7 +6,7 @@ const press = (box, test) => { for (const b of box.querySelectorAll('button')) b
 
 /* ---------- Turning outfit ---------- */
 const FRAMES = 30, turn = $('turn');
-let at = 22, held = false, lastX = 0, rest = 0, wanted = '';
+let at = 28, held = false, lastX = 0, rest = 0, wanted = '';
 const showFrame = () => {
   const f = mod(Math.round(at), FRAMES);
   turn.style.backgroundPosition = `${f % 6 * 20}% ${Math.floor(f / 6) * 25}%`;
@@ -36,7 +36,7 @@ wearSet(Object.keys(TURNING)[0]); showFrame();
 const slotOf = {}, nameOf = {};
 for (const [slot, items] of Object.entries(COSMETICS)) for (const [id, n] of Object.entries(items)) { slotOf[id] = slot; nameOf[id] = n; }
 let worn = {}, filter = 'All';
-const setPieces = name => OUTFITS[name].split(' ');
+const setPieces = name => OUTFITS[name][0].split(' ');
 const wearing = name => { const p = setPieces(name); return p.length === Object.keys(worn).length && p.every(id => worn[slotOf[id]] === id); };
 const wearOnly = ids => { worn = {}; for (const id of ids) worn[slotOf[id]] = id; drawWorn(); };
 const toggle = id => { const s = slotOf[id]; if (worn[s] === id) delete worn[s]; else worn[s] = id; drawWorn(); };
@@ -103,6 +103,7 @@ const rowsOf = list => {
   const where = { Orbit: 'circles around you', Back: 'worn on your back', Head: 'worn on your head', Face: 'worn on your face', Pet: 'floats beside your shoulder', Ground: 'moves with you on the floor', Aura: 'surrounds your body' };
   if (list === 'cosmetics') return [
     { name: '3D preview', about: 'See your cosmetics on a figure you can turn. Here it opens the wardrobe.', get: () => 'Open', act: () => $('wardrobe').scrollIntoView() },
+    ...rowsOf([['Design my cape', 'Paint your own cape, or pick one of 21 more.', '>', 'game']]),
     ...Object.keys(slotOf).map(id => wearRow(id, `${slotOf[id]}: ${where[slotOf[id]]}.`)),
     ...rowsOf([['China Hat color', 'The moving colors of the China Hat.', '', ['Aizen', 'Rainbow', 'Crimson', 'Ice', 'Gold', 'Emerald']]]),
     { name: 'Surprise Me', about: 'A random thing for every slot.', get: () => 'Roll', act: surprise },
@@ -116,6 +117,20 @@ const makeRow = ([name, about, v, choices]) => ({
     act: () => {
       if (choices === 'done') return setOpen(false);
       if (choices === 'copy') return navigator.clipboard?.writeText('128 71 -342').then(() => { $('about').textContent = 'Copied: 128 71 -342'; }, () => {});
+      if (choices === 'game') { $('about').textContent = `${about} This screen opens in the game.`; return; }
+      if (choices === 'look' || choices === 'fight') {
+        const all = choices === 'look' ? OUTFITS : FIGHTS, names = Object.keys(all), next = names[(names.indexOf(state[name]) + 1) % names.length];
+        state[name] = next;
+        if (choices === 'look') {
+          const [, trail, steps, color] = all[next];
+          Object.assign(state, { Trail: trail, Footsteps: steps, 'Trail color': color, 'Aura color': color }); wearOnly(setPieces(next));
+        } else {
+          const [on, hit, kill, marker, ringOn] = all[next];
+          for (const b of FIGHT_BOXES) state[b] = on.includes(b);
+          Object.assign(state, { 'Hit effect': hit, 'Kill effect': kill, 'Hit marker': marker, 'Combo ring': ringOn });
+        }
+        drawValues(); return apply();
+      }
       state[name] = choices ? choices[(choices.indexOf(state[name]) + 1) % choices.length] : !state[name];
       drawValues(); apply();
     },
@@ -188,7 +203,7 @@ $('open').onclick = () => setOpen(true);
 
 /* ---------- HUD ---------- */
 const hud = $('hud'), clicks = [], began = Date.now();
-let hits = 0, combo = 0, fps = 60, lastHit = 0;
+let hits = 0, combo = 0, best = 0, fps = 60, lastHit = 0;
 const boxes = [['Keystrokes + CPS', 3, 60, ''], ...BOXES].map(([name, x, y, text]) => {
   const el = document.createElement('div');
   if (!text) {
@@ -217,7 +232,7 @@ const fill = () => {
   const now = new Date(), s = Math.floor((Date.now() - began) / 1000);
   while (clicks.length && clicks[0] < Date.now() - 1000) clicks.shift();
   const ago = clicks.at(-1) || lastHit;
-  const live = { fps, combo, hits, since: ago ? ((Date.now() - ago) / 1000).toFixed(1) + 's' : 'none', time: `${two(now.getHours())}:${two(now.getMinutes())}`, session: `${Math.floor(s / 60)}:${two(s % 60)}` };
+  const live = { fps, combo, best, rank: combo >= 20 ? 'S' : combo >= 12 ? 'A' : combo >= 7 ? 'B' : combo >= 4 ? 'C' : combo >= 2 ? 'D' : '-', date: `${two(now.getDate())}/${two(now.getMonth() + 1)}/${now.getFullYear()}`, hits, since: ago ? ((Date.now() - ago) / 1000).toFixed(1) + 's' : 'none', time: `${two(now.getHours())}:${two(now.getMinutes())}`, session: `${Math.floor(s / 60)}:${two(s % 60)}` };
   for (const b of boxes) if (b.text) { const t = b.text.replace(/\{(\w+)\}/g, (_, k) => live[k]); if (t !== b.last) b.el.innerHTML = b.last = t; }
   hud.querySelector('.cps').textContent = clicks.length;
 };
@@ -227,7 +242,7 @@ let markOff = 0;
 const playing = () => !stage.classList.contains('open');
 stage.addEventListener('pointerdown', e => {
   if (!playing() || e.target.closest('#play,#hud>div')) return;
-  lastHit = Date.now(); clicks.push(lastHit); hits++; combo++; burst(e); key(e.button === 2 ? 'R' : 'L', true); fill();
+  lastHit = Date.now(); clicks.push(lastHit); hits++; combo++; best = Math.max(best, combo); burst(e); key(e.button === 2 ? 'R' : 'L', true); fill();
   if (state['Hit marker']) { $('mark').className = 'on ' + state['Marker shape'].toLowerCase(); clearTimeout(markOff); markOff = setTimeout(() => { $('mark').className = ''; }, 140); }
 });
 addEventListener('pointerup', () => { key('L', false); key('R', false); });
@@ -328,7 +343,8 @@ function burst(e) {
   const kind = state['Hit effect']; if (kind === 'Off' || still) return;
   const b = stage.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * W, y = (e.clientY - b.top) / b.height * H, c = glow(state['Effect color']);
   if (kind === 'Shockwave') bits.push({ x, y, ring: 1, life: .5, c });
-  else for (let i = 0; i < 22; i++) { const a = Math.random() * 6.3, v = 20 + Math.random() * 60; bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, life: .7, c: kind === 'Petals' && i % 3 ? '#ffc0dc' : c, s: kind === 'Shatter' ? 3 + i % 3 : kind === 'Petals' ? 2 : 1, g: kind === 'Petals' ? 30 : 110 }); }
+  else if (kind === 'Slash' || kind === 'Zap') for (let i = 0; i < 40; i++) bits.push({ x: x + i - 20, y: y - (i - 20) * .7 + (kind === 'Zap' ? Math.sin(i * 2.1) * 4 : 0), vx: 0, vy: 0, life: .2 + i / 120, c, s: 2, g: 0 });
+  else for (let i = 0; i < 22; i++) { const a = Math.random() * 6.3, v = 20 + Math.random() * 60; bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, life: .7, c: kind === 'Petals' && i % 3 ? '#ffc0dc' : kind === 'Ice' ? '#bfeaff' : c, s: kind === 'Shatter' || kind === 'Ice' ? 3 + i % 3 : kind === 'Petals' ? 2 : 1, g: kind === 'Petals' ? 30 : 110 }); }
 }
 function paintBits(dt) {
   bits = bits.filter(b => (b.life -= dt) > 0);
@@ -383,6 +399,8 @@ const X = {
   Diamond: '<path d="M13 4l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h2v2h-2z"/>',
   Circle: '<circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h2v2h-2z"/>',
   Square: '<path d="M5 5h16v16H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h2v2h-2z"/>', X: '<path d="M5 5l16 16M21 5L5 21" stroke="currentColor" stroke-width="2"/>', T: '<path d="M3 12h7v2H3zM16 12h7v2h-7zM12 16h2v7h-2z"/>',
+  'PvP Plus': '<path d="M12 6h2v14h-2zM6 12h14v2H6z"/>', 'PvP Dot': '<path d="M12 12h2v2h-2z"/>', 'PvP Gap': '<path d="M12 5h2v5h-2zM12 16h2v5h-2zM5 12h5v2H5zM16 12h5v2h-5z"/>',
+  'PvP Arrow': '<path d="M13 12l7 8M13 12l-7 8" stroke="currentColor" stroke-width="2"/>', Mine: '<path d="M12 12h2v2h-2zM8 8h2v2H8zM16 8h2v2h-2zM8 16h2v2H8zM16 16h2v2h-2z"/>',
   Aizen: '<path d="M13 3l8 20h-4L13 12 9 23H5zM2 17l22-6-22 8z"/>',
 };
 function apply() {
@@ -397,7 +415,7 @@ function apply() {
   $('cross').innerHTML = `<svg viewBox="0 0 26 26" fill="currentColor">${X[state.Crosshair]}</svg>`;
   $('cross').style.scale = { Small: .7, Normal: 1, Big: 1.5 }[state['Crosshair size']];
   $('cross').classList.toggle('bar', state['Crosshair cooldown']);
-  hud.dataset.edge = state['HUD edge'];
+  hud.dataset.edge = state['HUD edge']; stage.dataset.frame = state['Screen frame']; stage.classList.toggle('scan', state.Scanlines);
   $('look').dataset.filter = state['Color filter']; $('look').dataset.edge = state.Vignette; $('look').dataset.bars = state['Movie bars'];
   view.style.filter = { 'Old film': 'grayscale(.75) sepia(.35) contrast(1.1)', Warm: 'sepia(.3) saturate(1.2)', Cool: 'saturate(.9) hue-rotate(12deg)', Night: 'brightness(.75) saturate(.8)' }[state['Color filter']] || '';
   hud.classList.toggle('rainbow', state['HUD color'] === 'Rainbow');
@@ -413,7 +431,7 @@ const size = new ResizeObserver(() => {
   drawRing(); layHud(); drawWorld();
 });
 
-pick('All'); wearOnly(setPieces('Storm')); openTab(0); rot = goal; apply(); size.observe(stage);
+pick('All'); wearOnly(setPieces('Phoenix')); openTab(0); rot = goal; apply(); size.observe(stage);
 document.fonts?.ready.then(layHud);
 if (!still) requestAnimationFrame(loop);
 }

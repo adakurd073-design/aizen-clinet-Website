@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Aizen Client - Minecraft Fabric mod with 3D cosmetics</title>
-<meta name="description" content="Aizen Client is a Fabric mod for Minecraft 1.21.4 to 26.4 with 45 3D cosmetics, effect auras, a movable HUD and a spinning 3D menu. Try the menu in your browser.">
+<meta name="description" content="Aizen Client is a Fabric mod for Minecraft 1.21.4 to 26.4 with 76 3D cosmetics, effect auras, a movable HUD and a spinning 3D menu. Try the menu in your browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0416">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aizen Client">
 <meta property="og:title" content="Aizen Client for Minecraft">
-<meta property="og:description" content="45 3D cosmetics, effect auras, a movable HUD and a spinning 3D menu. For Fabric, Minecraft 1.21.4 to 26.4.">
+<meta property="og:description" content="76 3D cosmetics, effect auras, a movable HUD and a spinning 3D menu. For Fabric, Minecraft 1.21.4 to 26.4.">
 <meta property="og:url" content="https://aizen-client.pages.dev/">
 <meta property="og:image" content="https://aizen-client.pages.dev/img/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Aizen Client", "url": "https://aizen-client.pages.dev/"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Aizen Client", "url": "https://aizen-client.pages.dev/", "image": "https://aizen-client.pages.dev/img/share.jpg", "screenshot": "https://aizen-client.pages.dev/img/gallery/lineup.webp", "applicationCategory": "GameApplication", "softwareVersion": "1.6.0", "softwareRequirements": "Minecraft 1.21.4 to 26.4 with Fabric Loader and Fabric API", "description": "A Fabric mod for Minecraft with 45 3D cosmetics, effect auras, a movable HUD and a 3D menu."}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Aizen Client", "url": "https://aizen-client.pages.dev/"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Aizen Client", "url": "https://aizen-client.pages.dev/", "image": "https://aizen-client.pages.dev/img/share.jpg", "screenshot": "https://aizen-client.pages.dev/img/gallery/lineup.webp", "applicationCategory": "GameApplication", "softwareVersion": "1.6.0", "softwareRequirements": "Minecraft 1.21.4 to 26.4 with Fabric Loader and Fabric API", "description": "A Fabric mod for Minecraft with 76 3D cosmetics, effect auras, a movable HUD and a 3D menu."}]</script>
 </head>
 <body>
 <div id="sponsor">
@@ -35,11 +35,11 @@
   <a class="wide" href="#try">Menu</a>
   <a class="wide" href="#wardrobe">Wardrobe</a>
   <a class="wide" href="#photos">Photos</a>
-  <a class="wide" href="#coming">What's new</a>
+  <a class="wide" href="#new">What's new</a>
   <a class="get" href="#install">Install</a>
 </nav>
 
-<header id="top" class="hero" data-set="bolt">
+<header id="top" class="hero" data-set="phoenix">
   <div class="beam" aria-hidden="true"></div>
   <div class="floor" aria-hidden="true"></div>
   <div class="words">
@@ -49,7 +49,7 @@
       <a class="btn" href="#install">Download 1.6.0</a>
       <a class="btn quiet" href="#try">Try the menu</a>
     </div>
-    <small>Pick your Minecraft version. Each file is 3.9 MB and needs Fabric API.</small>
+    <small>Pick your Minecraft version. Each file is 4.1 MB and needs Fabric API.</small>
   </div>
   <div class="figure">
     <div id="turn" role="slider" tabindex="0" aria-label="Turn the outfit" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
@@ -83,17 +83,17 @@
     </div>
     <div id="play"><button id="open">Open menu</button><button id="zoom">Hold to zoom</button></div>
   </div>
-  <p class="note">A browser copy of the menu, with a drawn world and sample HUD numbers. Some settings, like trails, only show in the game. In the game, press Right Shift.</p>
+  <p class="note">A browser copy of the menu, with a drawn world and sample HUD numbers. Some settings, like trails and sounds, only work in the game. In the game, press Right Shift.</p>
 </section>
 
 <section id="wardrobe">
   <div class="head">
-    <h2>45 cosmetics, one for each slot</h2>
-    <p>Put an outfit together. Tap a piece to wear it, or start from an idea. In the game you pick each piece in the Cosmetics tab, and only you can see them.</p>
+    <h2>76 cosmetics, one for each slot</h2>
+    <p>Put an outfit together. Tap a piece to wear it, or start from one of the ten player styles in the mod. In the game you pick each piece in the Cosmetics tab, and only you can see them.</p>
   </div>
   <div class="closet">
     <aside>
-      <h3>Ideas</h3>
+      <h3>Player styles</h3>
       <div id="outfits"></div>
     </aside>
     <div>
@@ -126,25 +126,31 @@
   <div><h2>On a weak phone</h2><p>Set Menu quality to Fast and turn off menu fog, dust and beams. Hide the scoreboard, boss bar or chat when the screen gets crowded.</p></div>
 </section>
 
-<section id="coming">
+<section id="new">
   <div class="head">
-    <h2>Coming in the next update</h2>
-    <p>A first look at some of it. These are not in the 1.6.0 download yet.</p>
+    <h2>What's new in this version</h2>
+    <p>All of this is in the 1.6.0 download now. Got the file before 26 December 2026? Download it again.</p>
   </div>
   <div id="soon">
     <figure><img src="img/gallery/next.webp" alt="Five players in new cosmetics: Sky Serpent, Crystal Wings, Phoenix Wings, Golden Clock and Eclipse Crown" width="1920" height="1080" loading="lazy"><figcaption><b>31 new cosmetics</b>That makes 76. Phoenix and crystal wings, a sky serpent, a koi pond, a top hat and more.</figcaption></figure>
-    <figure><img src="img/gallery/capes.webp" alt="Five capes: Galaxy, Sunset, Aurora, Lava and Raven" width="1280" height="720" loading="lazy"><figcaption><b>Design your own cape</b>Paint it square by square, or start from a ready-made one.</figcaption></figure>
+    <figure><img src="img/gallery/capes.webp" alt="Five capes: Galaxy, Sunset, Aurora, Lava and Raven" width="1280" height="720" loading="lazy"><figcaption><b>Design your own cape</b>Paint it square by square, or wear one of 21 others, with a Crawford SMP cape among them.</figcaption></figure>
     <figure><img src="img/gallery/mists.webp" alt="The same hills in four mists: BloodMoon, SakuraHaze, CrystalAir and EmeraldVeil" width="1280" height="720" loading="lazy"><figcaption><b>40 mist styles</b>Named fogs, each with a small preview before you pick.</figcaption></figure>
   </div>
   <div class="more">
     <p><b>Player styles.</b> One tap for a full look: cosmetics, trail and footsteps.</p>
+    <p><b>Fight styles.</b> Clean, Tournament or Flashy sets your whole Combat tab.</p>
     <p><b>Your own crosshair.</b> Draw it on a grid.</p>
+    <p><b>Your own colors.</b> Pick a color for each part of the HUD and menu.</p>
     <p><b>Sounds.</b> Menu clicks, a hit sound that climbs with your combo, and a kill chime.</p>
+    <p><b>Song box.</b> See the song you are playing, through a free ListenBrainz account.</p>
+    <p><b>More fight info.</b> Combo rank, damage dealt, kill streak, crit ready and more.</p>
+    <p><b>Zoom without a Z key.</b> Sneak twice to zoom, made for phones.</p>
+    <p><b>New effects.</b> Slash, ice and zap hits, lightning kills, flame and rainbow trails.</p>
   </div>
 </section>
 
-<section id="new">
-  <h2>New in 1.6: six effect auras</h2>
+<section id="auras">
+  <h2>Six effect auras</h2>
   <ul>
     <li><img src="img/pressure.webp" alt="" loading="lazy" width="360" height="360"><b>Spirit Pressure</b>A column of power with stones lifting off the ground</li>
     <li><img src="img/mirror.webp" alt="" loading="lazy" width="360" height="360"><b>Mirror Shatter</b>Glass shards that burst apart and come back</li>
@@ -153,14 +159,6 @@
     <li><img src="img/echo.webp" alt="" loading="lazy" width="360" height="360"><b>Illusion Echo</b>See-through copies of you drift away</li>
     <li><img src="img/black_bolt.webp" alt="" loading="lazy" width="360" height="360"><b>Black Lightning</b>Black lightning with colored edges</li>
   </ul>
-  <div class="more">
-    <p><b>Hits and kills.</b> Sparks, petals, shatter or a shockwave on what you hit, and a soul pillar, firework or dark burst when it dies.</p>
-    <p><b>Trails and footsteps.</b> Ribbons and sparks behind you, marks where you walk, rings where you jump.</p>
-    <p><b>Screen looks.</b> Color filters, vignette, movie bars and speed lines.</p>
-    <p><b>Sky and ground.</b> Aurora, shooting stars, wind and mist around your feet.</p>
-    <p><b>New things to wear.</b> Santa hat, clear glasses, butterfly wings, a little bat and a hex grid.</p>
-    <p><b>More versions.</b> One file each for Minecraft 1.21.4, 1.21.11 and 26.1 to 26.4.</p>
-  </div>
 </section>
 
 <section id="install">
@@ -182,12 +180,12 @@
   <h2>Security</h2>
   <div class="more">
     <p><b>No login.</b> This website has no login, and Aizen Client never asks for your password. If someone asks for it in our name, it is a scam.</p>
-    <p><b>1.6.0 stays offline.</b> The mod has no internet code of its own. It only saves its settings, in two files in your config folder.</p>
+    <p><b>Online only if you choose.</b> The mod goes online by itself only for the song box. It is off until you type your ListenBrainz name, and that name is all it sends. Friend cosmetics is off and does not work yet, so it sends nothing.</p>
     <p><b>No ads or tracking.</b> This website loads nothing from other companies, and it blocks outside scripts.</p>
   </div>
   <details>
     <summary>Check that your download is the original file</summary>
-    <p>Got the file from somewhere else? Compare its SHA-256 with the one for your version. If it is different, do not use it.</p>
+    <p>Got the file from somewhere else? Compare its SHA-256 with the one for your version. If it is different, do not use it. Files from before 26 December 2026 have other codes, so download again.</p>
     <dl id="sums"></dl>
   </details>
 </section>
