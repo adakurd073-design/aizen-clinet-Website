@@ -314,6 +314,9 @@ const FIGHTS = {
 };
 const FIGHT_BOXES = ['Combo Counter', 'Best Combo', 'Target Distance', 'Damage Taken', 'Crit Ready', 'Shield Up', 'Reach Display', 'Attack Cooldown', 'No Totem Alert', 'Target Info', 'PvP Items', 'Item Cooldowns', 'Weapon Durability', 'Hit Counter', 'Kill Counter', 'Time Since Hit', 'Armor Alert', 'Combo Rank', 'Damage Dealt', 'Kill Streak', 'Hits Taken', 'Fight Timer', 'Attack Charge'];
 
+// The AI helper. Its facts are in helper/worker.js; this address must also be in _headers.
+const HELPER = 'https://aizen-helper.kingoftire.workers.dev/';
+
 // Downloads, newest Minecraft first: Minecraft version, Java, Fabric Loader, SHA-256.
 // The file is download/aizen-client-<RELEASE>-mc<version>.jar
 const RELEASE = '1.7.0';

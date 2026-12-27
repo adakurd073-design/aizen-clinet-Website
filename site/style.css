@@ -189,3 +189,10 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:32px
 #stage[data-frame="Double line"] #look::before{border:6px double var(--h)}#stage[data-frame="Neon pulse"] #look::before{box-shadow:0 0 18px var(--h),inset 0 0 18px var(--h);animation:neon 1.6s infinite alternate}@keyframes neon{to{opacity:.35}}
 #stage.scan #look::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,#0003 2px 4px)}
 .hero[data-set=phoenix]{--a:#e0651a;--l:#ffe9d2}
+#ask{position:fixed;right:16px;bottom:16px;z-index:10;min-height:48px;padding:0 26px;background:var(--beam);color:#1a0833;font-weight:700;clip-path:var(--cut)}#ask:hover{background:#fff}#ask:focus-visible{outline-offset:-6px;outline-color:var(--vio)}#ask[hidden],#helper[hidden],#tips[hidden]{display:none}
+#helper{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;flex-direction:column;gap:12px;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 92px));padding:12px 16px 14px;background:var(--deep);border:2px solid var(--vio)}
+#helper .cap{display:flex;justify-content:space-between;align-items:center;font-size:20px}#shut{min-height:44px;padding:0 4px;font-size:16px;color:var(--soft)}#shut:hover{color:#fff}
+#talk{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:60px;overscroll-behavior:contain}#talk p{align-self:flex-start;max-width:90%;padding:8px 14px;background:var(--mid);font-size:16px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}#talk .mine{align-self:flex-end;background:var(--beam);color:#1a0833}
+#tips{display:flex;flex-direction:column;gap:6px}#tips button{min-height:44px;padding:4px 14px;text-align:left;font-size:16px;border:1px solid var(--mid)}#tips button:hover{background:var(--mid)}
+#say{display:flex;gap:8px}#say input{flex:1;min-height:46px;padding:0 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--vio);border-radius:0}#say input::placeholder{color:var(--soft)}#say button{padding:0 20px;background:var(--beam);color:#1a0833;font-weight:700}#helper small{line-height:1.35;font-size:13px}
+footer{padding-bottom:84px}

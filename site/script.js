@@ -88,6 +88,31 @@ for (const b of document.querySelectorAll('.ip')) b.onclick = async () => {
   setTimeout(() => word.textContent = 'Copy IP', 2000);
 };
 
+/* ---------- AI helper ---------- */
+const talk = [], sorry = { slow: 'That was a lot of questions. Wait a minute, then try again.', long: 'That is too long for me. Try a shorter question.' };
+let waiting = false;
+const bubble = (text, mine) => { const p = document.createElement('p'); p.textContent = text; if (mine) p.className = 'mine'; $('talk').append(p); $('talk').scrollTop = $('talk').scrollHeight; return p; };
+const showHelper = on => { $('helper').hidden = !on; $('ask').hidden = on; $('ask').setAttribute('aria-expanded', on); // On phones the keyboard would cover the tips, so it waits for a tap.
+  $(on ? matchMedia('(hover:hover)').matches ? 'words' : 'shut' : 'ask').focus({ preventScroll: true }); };
+const askHelper = async text => {
+  text = text.trim(); if (!text || waiting) return;
+  waiting = true; $('tips').hidden = true; $('words').value = ''; bubble(text, true);
+  const p = bubble('Thinking...'); talk.push({ role: 'user', content: text });
+  try {
+    // Plain text, so the browser asks no extra permission first
+    const r = await fetch(HELPER, { method: 'POST', body: JSON.stringify(talk.slice(-5)), signal: AbortSignal.timeout(30000) });
+    const { answer, error } = await r.json();
+    if (!answer) throw error;
+    p.textContent = answer; talk.push({ role: 'assistant', content: answer });
+  } catch (e) { talk.pop(); p.textContent = sorry[e] || 'I cannot answer right now. The Install part of this page has the steps.'; }
+  waiting = false; $('talk').scrollTop = $('talk').scrollHeight;
+};
+$('ask').onclick = () => showHelper(true);
+$('shut').onclick = () => showHelper(false);
+$('helper').onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') showHelper(false); };
+$('say').onsubmit = e => { e.preventDefault(); askHelper($('words').value); };
+$('tips').onclick = e => { if (e.target.tagName === 'BUTTON') askHelper(e.target.textContent); };
+
 /* ---------- Downloads ---------- */
 $('files').innerHTML = FILES.map(([v, java, loader]) => `<a href="download/aizen-client-${RELEASE}-mc${v}.jar" download><b>Minecraft ${v}</b><span>Java ${java}+, Fabric Loader ${loader}+</span></a>`).join('');
 $('sums').innerHTML = FILES.map(([v, , , sum]) => `<dt>${v}</dt><dd><code>${sum}</code></dd>`).join('');

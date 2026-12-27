@@ -182,7 +182,7 @@
   <div class="more">
     <p><b>No login.</b> This website has no login, and Aizen Client never asks for your password. If someone asks for it in our name, it is a scam.</p>
     <p><b>Online only if you choose.</b> Two things use the internet, and both start off. The song box sends your ListenBrainz name to ListenBrainz. Friend cosmetics sends your player ID, your outfit and the IDs of players near you to our server, which forgets them after about a minute.</p>
-    <p><b>No ads or tracking.</b> This website loads nothing from other companies, and it blocks outside scripts.</p>
+    <p><b>No ads or tracking.</b> This website blocks outside scripts. Only the AI helper sends anything: the questions you type, to Cloudflare, which also hosts this website.</p>
   </div>
   <details>
     <summary>Check that your download is the original file</summary>
@@ -207,6 +207,14 @@
   <p>Aizen Client is a fan-made mod. It is not an official Minecraft product and is not approved by or connected with Mojang or Microsoft.</p>
   <a href="#top">Back to top</a>
 </footer>
+<button id="ask" aria-expanded="false" aria-controls="helper">Ask the AI</button>
+<div id="helper" role="dialog" aria-label="AI helper" hidden>
+  <div class="cap"><b>AI helper</b><button id="shut">Close</button></div>
+  <div id="talk" aria-live="polite"><p>Hi! Ask me about Aizen Client.</p></div>
+  <div id="tips"><button>How do I install it?</button><button>Which file do I need?</button><button>How do friends see my cosmetics?</button></div>
+  <form id="say"><input id="words" maxlength="300" autocomplete="off" aria-label="Your question" placeholder="Your question"><button>Send</button></form>
+  <small>It is an AI and can be wrong. Questions are sent to Cloudflare's AI. Do not type passwords.</small>
+</div>
 <dialog id="big" aria-label="Photo">
   <img alt="">
   <div><button data-go="-1">Previous</button><p></p><button data-go="1">Next</button><button data-go="0">Close</button></div>
