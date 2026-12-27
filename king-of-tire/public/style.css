@@ -66,14 +66,11 @@ label{font-weight:600;font-size:15px;display:block}label input,label select,labe
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:28px}
 .ways .big{font-size:40px;margin-bottom:6px;padding-top:14px;border-top:5px solid var(--gold)}
 
-.visit{background:var(--blue);color:#fff;padding:0}.visit>.in{padding:clamp(40px,6vw,80px) max(5vw,16px);max-width:none}.visit>.in>div{max-width:1240px;margin:auto}
-.visit dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin:28px 0 0}
+.visit{color:#fff;background:linear-gradient(90deg,#06205a 25%,#06205ad0 45%,#06205a00 75%),#06205a url(rack.webp) right center/cover no-repeat;padding-block:clamp(48px,7vw,100px)}
+.sign{display:flex;align-items:center;gap:24px;margin-bottom:44px}.sign img{width:clamp(92px,12vw,160px);height:auto}
+.sign p{font:800 clamp(44px,6.6vw,92px)/.9 "Saira Condensed",sans-serif;white-space:nowrap}.sign i{font-style:normal;font-size:.5em;color:var(--gold)}
+.visit dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:20px 0 0;max-width:620px}
 .visit dt{font-size:15px;color:var(--gold)}.visit dd{margin:2px 0 0;font:700 28px/1.2 "Saira Condensed",sans-serif}
-.banner{background:linear-gradient(90deg,var(--gold) 50%,#14161a 50%)} /* same black as the picture */
-.banner span{display:block;position:relative;max-width:1800px;margin:auto;container-type:inline-size}
-.banner img{display:block;width:100%;height:auto;aspect-ratio:3}
-/* sits exactly on the black box drawn in the banner picture */
-.banner a{position:absolute;left:3.75%;top:74.4%;width:34.2%;height:16.8%;display:grid;place-items:center;color:#fff;text-decoration:none;white-space:nowrap;font:800 4.4cqw/1 "Saira Condensed","Arial Narrow",sans-serif}
 footer{background:var(--rub);color:#fff;padding:22px max(5vw,16px);font-size:15px}
 
 dialog{border:0;padding:0;color:inherit;margin:0 0 0 auto;width:min(480px,100%);max-width:none;height:100dvh;max-height:none;background:#fff}
@@ -105,6 +102,7 @@ form.sheet{padding:0}
 .find{grid-template-columns:repeat(3,minmax(0,1fr))}.find button{grid-column:1/-1}
 #kinds{gap:12px}#kinds b{font-size:25px}#kinds b,#kinds span{padding-inline:14px}#kinds span{font-size:15px}
 .hero h1{max-width:6.4em}
+.visit{background:linear-gradient(#06205a 58%,#06205a00 82%),#06205a url(rack.webp) 78% calc(100% + 60px)/auto 52% no-repeat;padding-bottom:230px}.sign{gap:14px;margin-bottom:34px}.visit dl{grid-template-columns:minmax(0,1fr);gap:16px}
 .model{grid-template-columns:112px minmax(0,1fr);gap:0 16px;padding-block:24px}.model>div{display:contents}.model img{grid-row:1/3}.model h3{align-self:end;font-size:28px}.model ul{grid-column:1/-1}
 .tire{grid-template-columns:minmax(0,1fr) 92px;gap:0 14px}.tire button{grid-area:1/2/3/3}.tire .price{font-size:20px}
 }

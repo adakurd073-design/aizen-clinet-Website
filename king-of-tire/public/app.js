@@ -105,8 +105,8 @@ $('kinds').innerHTML = Object.entries({ road: 'City and highway', at: 'Road and 
 showTires(); showCart(); showMethods();
 $('ways').innerHTML = Object.values(METHODS).map(m => `<div><div class="big">${m.name}</div><p>${m.note}</p></div>`).join('');
 $('fee').textContent = iqd(SHOP.deliveryFee);
-$('sPhone').textContent = $('bPhone').textContent = SHOP.phone; $('hPhone').textContent = `Call ${SHOP.phone}`;
-$('bPhone').href = $('hPhone').href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, '');
+$('sPhone').textContent = SHOP.phone; $('hPhone').textContent = `Call ${SHOP.phone}`;
+$('sPhone').href = $('hPhone').href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, '');
 for (const [id, v] of [['sAddr', SHOP.address], ['sHours', SHOP.hours]]) { $(id).textContent = v; $(id).parentElement.hidden = !v; }
 $('brands').textContent = SHOP.brands.join(', ');
 
