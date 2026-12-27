@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600&family=Saira+Condensed:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <title>King Of Tire</title>
 <meta name="description" content="Comforser, Rydanz and Delium tires by size: road, all-terrain, mud and winter. Pay with FIB, QiCard, Asia Pay or FastPay.">
@@ -13,65 +13,58 @@
 <body>
 <div class="note" id="note" hidden></div>
 <header class="top"><div class="in">
-  <a class="logo" href="#top"><img src="logo.svg" width="208" height="208" alt=""> <span>KING OF <i>TIRE</i></span></a>
-  <nav><a href="#tires">Tires</a><a href="#pay">Payment</a><a href="#visit">Visit us</a></nav>
+  <a class="logo" href="#top"><img src="logo.svg" alt="King Of Tire"></a>
+  <nav><a href="#tires">Tires</a><a href="#pay">Payment</a><a href="#visit">Visit</a></nav>
   <button id="cartBtn" type="button">Cart (0)</button>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="in">
-  <h1>New tires, fitting, balancing, repair</h1>
-  <a class="btn call" id="hPhone"></a>
-</div></section>
-
-<section class="finder"><div class="in">
-  <div><h2>Find your size</h2><p>It is on the side of your tire, like <b id="wheelSize"></b>.</p></div>
-  <form class="find" id="find">
-    <label>Width<select id="fW"></select></label>
-    <label>Height<select id="fH"></select></label>
-    <label>Rim<select id="fR"></select></label>
-    <button>Show tires</button>
-  </form>
-</div></section>
-
-<section class="band kinds"><div class="in">
-  <h2>What do you drive on?</h2>
-  <div id="kinds"></div>
-</div></section>
-
-<section class="band brand"><div class="in">
-  <img src="rydanz.webp" width="272" height="66" alt="Rydanz Tyre">
-  <h2>From doubt to quality assurance</h2>
-  <button type="button" id="seeRydanz">See Rydanz tires</button>
+  <div>
+    <h1>What size is your tire?</h1>
+    <form id="find">
+      <div class="size-pick">
+        <label><select id="fW"></select><span id="nW">Width</span></label><b id="sep">/</b>
+        <label><select id="fH"></select><span id="nH">Height</span></label><b>R</b>
+        <label><select id="fR"></select><span>Rim</span></label>
+      </div>
+      <p>Read it on the side of your tire. We sell, fit, balance and repair tires in Sarshaqam, Sulaimani.</p>
+      <div class="acts"><button>Show <span id="wheelSize"></span> tires</button><a class="btn quiet" id="hPhone"></a></div>
+    </form>
+  </div>
+  <img src="stack.webp" width="1200" height="1160" alt="Four tires in a stack with one leaning against them">
 </div></section>
 
 <section class="band" id="tires"><div class="in">
-  <h2 id="tiresH">All tires</h2>
-  <div class="chips" id="chips"></div>
+  <div class="head"><h2 id="tiresH">All tires</h2><div class="chips" id="chips"></div></div>
   <div id="grid"></div>
-  <p class="mute small">Pictures show the kind of tire. The tread and markings on the exact model can look different.</p>
+  <p class="mute small">Prices are in Iraqi dinars, for one tire. Pictures show the kind of tire; the exact tread can look different.</p>
+</div></section>
+
+<section class="brand"><div class="in">
+  <img src="rydanz.webp" width="272" height="66" loading="lazy" alt="Rydanz Tyre">
+  <h2>From doubt to quality assurance</h2>
+  <button class="quiet" type="button" id="seeRydanz">See Rydanz tires</button>
 </div></section>
 
 <section class="band care" id="care"><div class="in">
-  <a href="care-1400.webp"><img src="care-700.webp" srcset="care-700.webp 700w, care-1400.webp 1400w" sizes="(max-width:720px) 90vw, 440px" width="700" height="875" loading="lazy" lang="ckb" alt="تایەی کوالێتی ٦٠,٠٠٠ تا ١٢٠,٠٠٠ کم دەڕوات، بەپێی تایە، ڕێگا، گەرما، فشاری هەوا و لێخوڕین. نەخشی تایە گەیشتە ١.٦ ملم؟ بیگۆڕە. درز، ئاوسان یان برینت بینی؟ دەستبەجێ بیپشکنە."></a>
-  <div>
-    <h2>How long does a tire last?</h2>
-    <p class="km">60,000 to 120,000 km</p>
-    <p>That is for a quality tire. It depends on the tire, the road, the heat, the air pressure and how you drive.</p>
-    <h3>Tread down to 1.6 mm?</h3><p>Replace the tire.</p>
-    <h3>See a crack, bulge or cut?</h3><p>Have it checked right away.</p>
-    <p class="all">Kilometers, age and condition all matter.</p>
+  <h2>A quality tire lasts 60,000 to 120,000 km</h2>
+  <p class="ku" lang="ckb" dir="rtl">تایەی کوالێتی ٦٠,٠٠٠ تا ١٢٠,٠٠٠ کم دەڕوات</p>
+  <div class="facts">
+    <div><h3>It depends on use</h3><p>The tire, the road, the heat, the air pressure and how you drive.</p><p class="ku" lang="ckb" dir="rtl">بەپێی تایە، ڕێگا، گەرما، فشاری هەوا و لێخوڕین</p></div>
+    <div><h3>Tread down to 1.6 mm?</h3><p>Replace the tire.</p><p class="ku" lang="ckb" dir="rtl">نەخشی تایە گەیشتە ١.٦ ملم؟ بیگۆڕە.</p></div>
+    <div><h3>A crack, bulge or cut?</h3><p>Have it checked right away.</p><p class="ku" lang="ckb" dir="rtl">درز، ئاوسان یان برینت بینی؟ دەستبەجێ بیپشکنە.</p></div>
   </div>
 </div></section>
 
-<section class="band pay" id="pay"><div class="in">
+<section class="band" id="pay"><div class="in">
   <h2>Four ways to pay</h2>
+  <p id="payNote" hidden>Online payment is not open yet. Call us to order.</p>
   <div class="ways" id="ways"></div>
 </div></section>
 
 <section class="band visit" id="visit"><div class="in">
-  <div class="sign"><img src="logo.svg" width="208" height="208" loading="lazy" alt=""><p>KING OF <i>TIRE</i></p></div>
-  <h2>Visit the shop</h2>
+  <h2>New tires, fitting, balancing, repair</h2>
   <dl>
     <div><dt>Address</dt><dd id="sAddr"></dd></div>
     <div><dt>Open</dt><dd id="sHours"></dd></div>
@@ -80,11 +73,15 @@
   </dl>
 </div></section>
 </main>
-<footer><div class="in">King Of Tire. Prices are in Iraqi dinars, for one tire.</div></footer>
 
 <dialog id="cart" aria-labelledby="cartH"><div class="sheet">
   <div class="row"><h2 id="cartH">Your cart</h2><button class="quiet" type="button" id="close">Close</button></div>
   <div class="lines" id="lines"></div>
+  <div class="sheet" id="callBox" hidden>
+    <div class="row"><b>Total</b><span class="price" id="callTotal"></span></div>
+    <p>Online payment is not open yet. Call us and we will take your order. Delivery is <span id="callFee"></span>, or collect at the shop for free.</p>
+    <a class="btn" id="callBtn"></a>
+  </div>
   <form class="sheet" id="form" novalidate>
     <label>Name<input id="cName" autocomplete="name" maxlength="80"></label>
     <label>Mobile number<input id="cPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="07xx xxx xxxx"></label>

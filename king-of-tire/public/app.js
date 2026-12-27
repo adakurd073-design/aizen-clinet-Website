@@ -25,8 +25,25 @@ function fillFinder(from) {
     $(fields[i]).innerHTML = opts.map(o => `<option>${o}</option>`).join('');
     if (opts.includes(old)) $(fields[i]).value = old;
   }
+  fitNumbers();
+  const inch = picked().includes('x'); // 31x10.50R15 gives the height first, 205/55R16 the width
+  $('sep').textContent = inch ? 'x' : '/';
+  $('nW').textContent = inch ? 'Height' : 'Width';
+  $('nH').textContent = inch ? 'Width' : 'Height';
   $('wheelSize').textContent = picked();
 }
+// Each list is exactly as wide as its number, so the three read as one size.
+function fitNumbers() {
+  const box = document.querySelector('.size-pick'), ruler = document.createElement('i');
+  box.classList.toggle('long', $('fH').value.length > 3); // 31x10.50R15 needs smaller type
+  box.append(ruler);
+  for (const f of fields) {
+    ruler.textContent = $(f).value;
+    $(f).style.width = ruler.getBoundingClientRect().width / parseFloat(getComputedStyle(ruler).fontSize) + .05 + 'em';
+  }
+  ruler.remove();
+}
+document.fonts.ready.then(fitNumbers);
 const picked = () => TIRES.find(t => parts(t).every((p, i) => p === $(fields[i]).value)).size;
 
 function showTires() {
@@ -38,8 +55,8 @@ function showTires() {
   const models = new Map();
   for (const t of TIRES.filter(t => size ? t.size === size : brand ? t.name.startsWith(brand) : !type || t.type === type)) models.set(t.name, [...(models.get(t.name) ?? []), t]);
   $('grid').innerHTML = [...models].map(([name, list]) => `<article class="model">${picture(list[0])}
-    <div><h3>${esc(name)}</h3><p class="mute">${TYPES[list[0].type]}</p>
-    <ul>${list.map(t => `<li class="tire"><p class="size">${esc(t.size)} <span>${esc(t.load)}</span></p><span class="price">${iqd(t.price)}</span><button type="button" data-add="${esc(t.id)}" aria-label="Add ${esc(name)} ${esc(t.size)} to cart">Add</button></li>`).join('')}</ul></div></article>`).join('');
+    <div><h3>${esc(name)}</h3><p class="mute">${TYPES[list[0].type]}</p></div>
+    <ul>${list.map(t => `<li class="tire"><p class="size">${esc(t.size)} <span>${esc(t.load)}</span></p><span class="price">${iqd(t.price)}</span><button type="button" data-add="${esc(t.id)}" aria-label="Add ${esc(name)} ${esc(t.size)} to cart">Add</button></li>`).join('')}</ul></article>`).join('');
 }
 
 // ---- Cart ----
@@ -58,7 +75,10 @@ function showCart() {
   $('lines').innerHTML = items.map(i => `<div class="row"><div><b>${esc(i.name)}</b><div class="mute">${esc(i.size)}, ${iqd(i.price)} each</div></div>
     <div class="step"><button type="button" data-step="-1" data-id="${esc(i.id)}" aria-label="One less ${esc(i.name)} ${esc(i.size)}">&minus;</button><b>${i.qty}</b><button type="button" data-step="1" data-id="${esc(i.id)}" aria-label="One more ${esc(i.name)} ${esc(i.size)}">+</button></div></div>`).join('')
     || '<p>No tires yet. Add some from the list and they will show here.</p>';
-  $('form').hidden = !items.length;
+  const open = config?.methods?.length;
+  $('form').hidden = !items.length || !open;
+  $('callBox').hidden = !items.length || !!open;
+  $('callTotal').textContent = iqd(items.reduce((s, i) => s + i.price * i.qty, 0));
   const home = $('gHome').checked;
   $('addr').hidden = !home;
   $('total').textContent = iqd(items.reduce((s, i) => s + i.price * i.qty, 0) + (home ? SHOP.deliveryFee : 0));
@@ -100,20 +120,17 @@ const reset = () => { $('go').disabled = false; $('go').textContent = 'Pay now';
 
 // ---- Start ----
 fillFinder(0); $('fW').value = '205'; fillFinder(1); // start on a common car size
-$('kinds').innerHTML = Object.entries({ road: 'City and highway', at: 'Road and dirt', mud: 'Mud and rocks', winter: 'Snow and cold' }).map(([k, use]) =>
-  `<button type="button" data-kind="${k}"><img src="tire-${k}.webp" width="800" height="700" alt=""><b>${TYPES[k]}</b><span>${use}</span></button>`).join('');
 showTires(); showCart(); showMethods();
 $('ways').innerHTML = Object.values(METHODS).map(m => `<div><div class="big">${m.name}</div><p>${m.note}</p></div>`).join('');
-$('fee').textContent = iqd(SHOP.deliveryFee);
-$('sPhone').textContent = SHOP.phone; $('hPhone').textContent = `Call ${SHOP.phone}`;
-$('sPhone').href = $('hPhone').href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, '');
+$('fee').textContent = $('callFee').textContent = iqd(SHOP.deliveryFee);
+$('sPhone').textContent = SHOP.phone; $('hPhone').textContent = $('callBtn').textContent = `Call ${SHOP.phone}`;
+$('sPhone').href = $('hPhone').href = $('callBtn').href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, '');
 for (const [id, v] of [['sAddr', SHOP.address], ['sHours', SHOP.hours]]) { $(id).textContent = v; $(id).parentElement.hidden = !v; }
 $('brands').textContent = SHOP.brands.join(', ');
 
 fields.forEach((f, i) => $(f).addEventListener('change', () => fillFinder(i + 1)));
 $('find').addEventListener('submit', e => { e.preventDefault(); size = picked(); type = brand = ''; showTires(); $('tires').scrollIntoView(); });
 $('seeRydanz').addEventListener('click', () => { brand = 'Rydanz'; type = size = ''; showTires(); $('tires').scrollIntoView(); });
-$('kinds').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b) { type = b.dataset.kind; size = brand = ''; showTires(); $('tires').scrollIntoView(); } });
 $('chips').addEventListener('click', e => { const b = e.target.closest('[data-type]'); if (b) { type = b.dataset.type; size = brand = ''; showTires(); } });
 $('grid').addEventListener('click', e => {
   const b = e.target.closest('[data-add]');
@@ -130,6 +147,7 @@ $('form').addEventListener('submit', pay);
 addEventListener('pageshow', reset); // coming Back from a payment page
 
 try { config = await (await fetch('api/config')).json(); } catch {}
-showMethods();
+showMethods(); showCart();
+$('payNote').hidden = !!config?.methods?.length;
 const notes = [SHOP.sample && 'Sample tires, prices and shop details.', config?.demo && 'Test mode: no money is taken.'].filter(Boolean);
 if (notes.length) { $('note').textContent = notes.join(' '); $('note').hidden = false; }
