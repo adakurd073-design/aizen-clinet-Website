@@ -1,8 +1,8 @@
-:root{color-scheme:light;--rub:#14161a;--gold:#ffc20e;--err:#b5122b;--line:#dcdbd8;--mute:#5b5c60;--soft:#f4f3f0}
+:root{color-scheme:light;--rub:#07183f;--blue:linear-gradient(160deg,#0b4fae,#07183f 75%);--gold:#ffc20e;--err:#b5122b;--line:#c3d2ea;--mute:#48587a;--soft:#dce8fa}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:#fff;color:var(--rub);font:17px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:#edf3fd;color:var(--rub);font:17px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:25px}p{margin:0}
 a{color:inherit}
@@ -11,7 +11,7 @@ button,.btn{font:600 16px/1.2 Saira,system-ui,sans-serif;min-height:46px;padding
 button:hover,.btn:hover{background:var(--gold);color:var(--rub)}button:disabled{background:#c9c3c5;color:#4b4547;cursor:not-allowed}
 .quiet{background:#fff;color:var(--rub);box-shadow:inset 0 0 0 1.5px var(--rub)}.quiet:hover{background:var(--soft)}
 :focus-visible{outline:3px solid #1a6dff;outline-offset:2px}
-input,select,textarea{font:16px/1.3 Saira,system-ui,sans-serif;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #8d8588;border-radius:6px;background:#fff;color:var(--rub)}
+input,select,textarea{font:16px/1.3 Saira,system-ui,sans-serif;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #7486aa;border-radius:6px;background:#fff;color:var(--rub)}
 label{font-weight:600;font-size:15px;display:block}label input,label select,label textarea{margin-top:4px;font-weight:400}
 .err{color:var(--err);font-weight:600}.mute{color:var(--mute);font-size:15px}
 .note{background:var(--gold);padding:8px max(5vw,16px);font-size:15px;text-align:center;color:var(--rub)}
@@ -19,11 +19,11 @@ label{font-weight:600;font-size:15px;display:block}label input,label select,labe
 .top{position:sticky;top:0;z-index:5;background:var(--rub);color:#fff;padding:9px max(5vw,16px)}
 .top .in{display:flex;align-items:center;gap:22px}
 .logo{display:flex;align-items:center;gap:9px;font:800 23px/1 "Saira Condensed",sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
-.logo img{width:46px;height:46px;margin-block:-4px}.logo i{font-style:normal;color:var(--gold)}
+.logo img{filter:contrast(1.25);mix-blend-mode:lighten;width:46px;height:46px;margin-block:-4px}.logo i{font-style:normal;color:var(--gold)}
 .top nav a{margin-left:20px;text-decoration:none}.top nav a:hover{text-decoration:underline}
 #cartBtn{background:var(--gold);color:var(--rub)}#cartBtn:hover{background:#fff}
 
-.hero{background:#060606 url(hero.webp) 70% center/cover no-repeat;color:#fff;padding:0 max(5vw,16px)}
+.hero{background:#06205a url(hero.webp) 70% center/cover no-repeat;color:#fff;padding:0 max(5vw,16px)}
 .hero .in{min-height:min(620px,78svh);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:30px;padding-block:48px}
 .hero h1{font-size:clamp(48px,6.4vw,92px);line-height:.96;max-width:4.6em}
 .call{background:var(--gold);color:var(--rub);font-size:20px;min-height:58px;padding-inline:28px}.call:hover{background:#fff}
@@ -34,21 +34,21 @@ label{font-weight:600;font-size:15px;display:block}label input,label select,labe
 .find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
 .find select,.find button{height:50px}.find select{border-color:var(--rub)}.find button{padding-inline:30px}.find button:hover{background:#fff}
 
-.kinds{background:var(--rub);color:#fff}
+.kinds{background:var(--blue);color:#fff}
 #kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
 #kinds button{display:block;text-align:left;padding:0 0 20px;background:#fff;color:var(--rub);border-radius:10px;overflow:hidden;font-weight:400}
 #kinds button:hover{background:var(--gold)}
 #kinds img{display:block;width:100%;height:auto;aspect-ratio:8/7;transition:transform .3s}#kinds button:hover img{transform:rotate(-5deg)}
 #kinds b{display:block;font:800 30px/1.1 "Saira Condensed",sans-serif;padding-inline:20px}#kinds span{display:block;padding-inline:20px;line-height:1.4}
 
-.brand{padding-block:clamp(30px,4vw,48px);border-bottom:1px solid var(--line)}
+.brand{background:#fff;padding-block:clamp(30px,4vw,48px);border-bottom:1px solid var(--line)}
 .brand .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 5vw;align-items:center}
 .brand img{display:block;width:270px;max-width:100%;height:auto}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px;align-items:center}
-.chips button{background:var(--soft);color:var(--rub)}.chips button[aria-pressed=true]{background:var(--rub);color:#fff}
+.chips button{background:#fff;color:var(--rub)}.chips button[aria-pressed=true]{background:var(--rub);color:#fff}
 .model{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px 48px;padding-block:28px;border-bottom:1px solid var(--line);align-items:start}
-.model img{display:block;width:100%;height:auto;aspect-ratio:8/7;background:var(--soft);border-radius:10px}
+.model img{display:block;width:100%;height:auto;aspect-ratio:8/7;background:#fff;border-radius:10px}
 .model h3{font-size:32px}
 .model ul{list-style:none;margin:14px 0 0;padding:0}
 .tire{display:grid;grid-template-columns:minmax(0,1fr) auto 108px;gap:6px 24px;align-items:center;padding-block:7px;border-top:1px solid var(--line)}
@@ -66,10 +66,10 @@ label{font-weight:600;font-size:15px;display:block}label input,label select,labe
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:28px}
 .ways .big{font-size:40px;margin-bottom:6px;padding-top:14px;border-top:5px solid var(--gold)}
 
-.visit{background:var(--rub);color:#fff;padding:0}.visit>.in{padding:clamp(40px,6vw,80px) max(5vw,16px);max-width:none}.visit>.in>div{max-width:1240px;margin:auto}
+.visit{background:var(--blue);color:#fff;padding:0}.visit>.in{padding:clamp(40px,6vw,80px) max(5vw,16px);max-width:none}.visit>.in>div{max-width:1240px;margin:auto}
 .visit dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin:28px 0 0}
 .visit dt{font-size:15px;color:var(--gold)}.visit dd{margin:2px 0 0;font:700 28px/1.2 "Saira Condensed",sans-serif}
-.banner{background:linear-gradient(90deg,var(--gold) 50%,var(--rub) 50%)}
+.banner{background:linear-gradient(90deg,var(--gold) 50%,#14161a 50%)} /* same black as the picture */
 .banner span{display:block;position:relative;max-width:1800px;margin:auto;container-type:inline-size}
 .banner img{display:block;width:100%;height:auto;aspect-ratio:3}
 /* sits exactly on the black box drawn in the banner picture */
@@ -77,7 +77,7 @@ label{font-weight:600;font-size:15px;display:block}label input,label select,labe
 footer{background:var(--rub);color:#fff;padding:22px max(5vw,16px);font-size:15px}
 
 dialog{border:0;padding:0;color:inherit;margin:0 0 0 auto;width:min(480px,100%);max-width:none;height:100dvh;max-height:none;background:#fff}
-dialog::backdrop{background:#17161aa6}
+dialog::backdrop{background:#07183fa6}
 .sheet{padding:20px max(20px,env(safe-area-inset-right)) 32px 20px;display:grid;gap:18px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lines{display:grid;gap:14px}.lines .row{border-bottom:1px solid var(--line);padding-bottom:14px}
@@ -100,7 +100,7 @@ form.sheet{padding:0}
 }
 @media(max-width:720px){
 .top nav{display:none}.brand .in,.care .in{grid-template-columns:minmax(0,1fr)}.brand button{justify-self:start}
-.hero{background:linear-gradient(#060606 42%,#06060600 62%),#060606 url(hero.webp) 74% bottom/auto 62% no-repeat}
+.hero{background:linear-gradient(#1d6aba 42%,#1d6aba00 62%),#1d6aba url(hero.webp) 74% bottom/auto 62% no-repeat}
 .hero .in{justify-content:flex-start;min-height:620px;padding-block:36px;gap:22px}
 .find{grid-template-columns:repeat(3,minmax(0,1fr))}.find button{grid-column:1/-1}
 #kinds{gap:12px}#kinds b{font-size:25px}#kinds b,#kinds span{padding-inline:14px}#kinds span{font-size:15px}
