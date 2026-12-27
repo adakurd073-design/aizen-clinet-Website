@@ -28,8 +28,22 @@ const OUTFITS = {
   'Sea Dragon': ['wisps koi slime_pet serpent', 'Ribbon', 'Rings', 'Ice'],
 };
 
-// Outfits that have a turning picture: img/set-<key>.webp, 30 frames in 6 columns
-const TURNING = { phoenix: 'Phoenix', bolt: 'Storm', pressure: 'Pressure', oni: 'Oni', pilot: 'Pilot', wanderer: 'Wanderer', wizard: 'Wizard' };
+// Outfits on the turning figure: name and pieces. For browsers without a graphics card
+// each also has img/set-<key>.webp, 30 frames in 6 columns.
+const TURNING = {
+  phoenix: ['Phoenix', 'phoenix halo seal'], bolt: ['Storm', 'black_bolt fly_wings hexes bat_pet'], pressure: ['Pressure', 'pressure horns twin void'],
+  oni: ['Oni', 'oni flames blades waves'], pilot: ['Pilot', 'jetpack china shades dragon_pet waves'],
+  wanderer: ['Wanderer', 'straw twin sakura ghost_pet flowers'], wizard: ['Wizard', 'wizard cape runes crystals dragon_pet'],
+};
+
+// The Change colors screen: the same parts and colors as in the mod
+const PARTS = { accent: 'Main color', menu: 'Menu', label: 'HUD names', text: 'HUD numbers', back: 'HUD box', cross: 'Crosshair', marker: 'Hit marker', visual: 'Screen effects', fog: 'World fog' };
+const SWATCHES = [
+  ['White', '#ffffff'], ['Light gray', '#c0c4cc'], ['Gray', '#80838c'], ['Dark gray', '#41434a'], ['Black', '#101014'], ['Dark red', '#5a1420'], ['Red', '#c01828'], ['Light red', '#ff4b5c'],
+  ['Orange', '#ff8a3c'], ['Gold', '#ffc24a'], ['Yellow', '#ffe860'], ['Lime', '#a8f04a'], ['Mint', '#45e39a'], ['Green', '#1fa05a'], ['Dark green', '#14532d'], ['Teal', '#2ab8c0'],
+  ['Cyan', '#35f0e0'], ['Ice', '#9adcff'], ['Sky blue', '#5cc8ff'], ['Blue', '#2a7bff'], ['Royal blue', '#2a3ecc'], ['Navy', '#161d45'], ['Dark purple', '#4a1e8c'], ['Deep purple', '#6a2cc9'],
+  ['Purple', '#9b5cff'], ['Lavender', '#c7a8ff'], ['Magenta', '#f060e0'], ['Pink', '#ff7ac8'], ['Light pink', '#ffc0d8'], ['Brown', '#8a5a32'], ['Sand', '#f5dc92'], ['Rainbow', 'rainbow'],
+];
 
 const COLORS = { Purple: '#9b5cff', Crimson: '#ff3b5c', Ice: '#6fd6ff', Emerald: '#3ddc84', Gold: '#ffc94d', White: '#f4efff', Pink: '#ff86c8', Orange: '#ff8a3c', Cyan: '#4fe8f0', Lime: '#b4f04a', Lavender: '#c9a8ff' };
 const GLOWS = { Purple: '#a66bff', White: '#ffffff', Crimson: '#ff3b5c', Ice: '#8adcff', Gold: '#ffc94d', Emerald: '#3ddc84', Pink: '#ff86c8', Rainbow: '' };
@@ -64,7 +78,7 @@ const TABS = [
     ['Held Count', 'How many are in the stack you hold.', false],
     ['Air Left', 'Seconds of air left under water.', false],
     ['XP To Next Level', 'How far you are to the next level.', false],
-    ['Change colors', 'Pick your own color for each part.', '>', 'game'],
+    ['Change colors', 'Pick your own color for each part.', '>', 'colors'],
     ['Edit HUD Positions', 'Drag every box to where you want it.', 'Open', 'done'],
   ]],
   ['Z', 'Aizen Sosuke', "Effect auras in Aizen's style. One at a time.", [
@@ -115,7 +129,7 @@ const TABS = [
     ['No lightning flash', 'Stops the sky from flashing in storms.', false],
   ]],
   ['S', 'Style', 'Colors and look of the client.', [
-    ['Change colors', 'Pick your own color for each part.', '>', 'game'],
+    ['Change colors', 'Pick your own color for each part.', '>', 'colors'],
     ['HUD color', 'The accent color of your HUD.', 'Purple', [...Object.keys(COLORS), 'Rainbow']],
     ['HUD size', 'How big the HUD is.', 'Normal', SIZE],
     ['HUD background', 'How dark the boxes behind the text are.', 'Normal', ['Off', 'Light', 'Normal', 'Dark']],

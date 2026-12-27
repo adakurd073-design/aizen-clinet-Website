@@ -77,6 +77,12 @@
       <div id="panel">
         <div class="cap"><b id="tab"></b><span id="count"></span></div>
         <div id="rows"></div>
+        <div id="paint" hidden>
+          <div id="parts" role="group" aria-label="Part to change"></div>
+          <div id="swatches" role="group" aria-label="Color"></div>
+          <div id="sample" aria-hidden="true"><p>Ping <b>24</b> ms</p><i></i><s></s></div>
+          <div class="two"><button id="normal">Normal color</button><button id="back">Back</button></div>
+        </div>
         <p id="about" aria-live="polite"></p>
       </div>
       <div class="foot"><button id="next">Next Tab</button><button id="done">Done</button></div>
@@ -219,6 +225,7 @@
   <img alt="">
   <div><button data-go="-1">Previous</button><p></p><button data-go="1">Next</button><button data-go="0">Close</button></div>
 </dialog>
+<link rel="modulepreload" href="figure.js">
 <script src="data.js"></script>
 <script src="script.js"></script>
 </body>

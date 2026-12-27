@@ -5,32 +5,63 @@ const mod = (a, n) => ((a % n) + n) % n;
 const press = (box, test) => { for (const b of box.querySelectorAll('button')) b.setAttribute('aria-pressed', !!test(b)); };
 
 /* ---------- Turning outfit ---------- */
-const FRAMES = 30, turn = $('turn');
-let at = 28, held = false, lastX = 0, rest = 0, wanted = '';
+// Drawn live by figure.js. Without a graphics card it shows a sheet of 30 pictures instead.
+const FRAMES = 30, turn = $('turn'), AUTO = 4;
+let at = 28, held = false, lastX = 0, lastMove = 0, speed = still ? 0 : AUTO, clock = 1.5, wanted = '', live = null, sheets = false, topSeen = true;
+const face = () => .35 + at * Math.PI * 2 / FRAMES;
 const showFrame = () => {
   const f = mod(Math.round(at), FRAMES);
-  turn.style.backgroundPosition = `${f % 6 * 20}% ${Math.floor(f / 6) * 25}%`;
   turn.setAttribute('aria-valuenow', f * 12);
+  if (sheets) turn.style.backgroundPosition = `${f % 6 * 20}% ${Math.floor(f / 6) * 25}%`;
+  else if (live && still) live.draw(face(), clock);
 };
 const wearSet = id => {
   wanted = id;
   press($('sets'), b => b.dataset.id === id);
-  const img = new Image();
-  // Swap only once the new picture is here, so the figure never blinks out.
-  img.onload = () => { if (wanted === id) { turn.style.backgroundImage = `url(${img.src})`; $('top').dataset.set = id; } };
-  img.src = `img/set-${id}.webp`;
+  // Swap only once the new outfit is loaded, so the figure never blinks out.
+  if (sheets) {
+    const img = new Image();
+    img.onload = () => { if (wanted === id) { turn.style.backgroundImage = `url(${img.src})`; $('top').dataset.set = id; } };
+    img.src = `img/set-${id}.webp`;
+  } else live?.wear(TURNING[id][1]);
 };
-$('sets').innerHTML = Object.entries(TURNING).map(([id, n]) => `<button data-id="${id}">${n}</button>`).join('');
+function useSheets() { if (sheets) return; sheets = true; live?.stop(); live = null; wearSet(wanted); showFrame(); }
+$('sets').innerHTML = Object.entries(TURNING).map(([id, [n]]) => `<button data-id="${id}">${n}</button>`).join('');
 $('sets').onclick = e => e.target.dataset.id && wearSet(e.target.dataset.id);
-turn.onpointerdown = e => { held = true; lastX = e.clientX; turn.setPointerCapture(e.pointerId); };
-turn.onpointermove = e => { if (held) { at -= (e.clientX - lastX) / 14; lastX = e.clientX; showFrame(); } };
-turn.onpointerup = turn.onpointercancel = () => { held = false; rest = performance.now(); };
+turn.onpointerdown = e => { held = true; speed = 0; lastX = e.clientX; lastMove = e.timeStamp; turn.setPointerCapture(e.pointerId); };
+turn.onpointermove = e => {
+  if (!held) return;
+  const d = (lastX - e.clientX) / 14, dt = Math.max(1, e.timeStamp - lastMove);
+  at += d; speed = speed * .6 + d / dt * 400; lastX = e.clientX; lastMove = e.timeStamp; showFrame();
+};
+turn.onpointerup = turn.onpointercancel = e => { held = false; speed = still || e.timeStamp - lastMove > 80 ? 0 : Math.max(-60, Math.min(60, speed)); };
 turn.onkeydown = e => {
   const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-  if (d) { at += d; rest = performance.now(); showFrame(); e.preventDefault(); }
+  if (d) { at += d; speed = 0; showFrame(); e.preventDefault(); }
 };
-if (!still) setInterval(() => { if (!held && !document.hidden && scrollY < innerHeight && performance.now() - rest > 1500) { at++; showFrame(); } }, 100);
-wearSet(Object.keys(TURNING)[0]); showFrame();
+new IntersectionObserver(e => { topSeen = e[0].isIntersecting; }).observe(turn);
+let turned = 0, slow = 0, drawn = 0;
+const turnLoop = now => {
+  requestAnimationFrame(turnLoop);
+  const gap = now - turned; turned = now;
+  if (!topSeen || gap > 500 || !(live || sheets)) { slow = drawn = 0; return; }
+  const dt = Math.min(gap, 100) / 1000;
+  clock += dt;
+  if (!held) { speed += ((sheets ? 10 : AUTO) - speed) * Math.min(1, dt * 1.5); at += speed * dt; }
+  showFrame();
+  if (!live) return;
+  live.draw(face(), clock);
+  // Too slow for a second: draw fewer dots, and in the end go back to the pictures.
+  slow += gap; if (++drawn < 60) return;
+  const mean = slow / drawn; slow = drawn = 0;
+  if (mean > 21 && live.sharp > .75) live.sharp = Math.max(.75, live.sharp * .75); else if (mean > 60) useSheets();
+};
+if (!still) requestAnimationFrame(turnLoop);
+wanted = Object.keys(TURNING)[0]; press($('sets'), b => b.dataset.id === wanted);
+import('./figure.js').then(m => {
+  live = m.start(turn, still, () => { $('top').dataset.set = wanted; }, useSheets); if (!live) return useSheets();
+  turn.append(live.canvas); live.canvas.addEventListener('webglcontextlost', useSheets); wearSet(wanted); showFrame(); live.draw(face(), clock);
+}).catch(useSheets);
 
 /* ---------- Wardrobe (shared with the menu) ---------- */
 const slotOf = {}, nameOf = {};
@@ -137,11 +168,13 @@ const rowsOf = list => {
   ];
   return list.map(s => s.aura ? wearRow(s.aura, s.about) : makeRow(s));
 };
+const mine = {};
 const makeRow = ([name, about, v, choices]) => ({
     name, about, get: () => state[name], sw: typeof v === 'boolean',
     act: () => {
       if (choices === 'done') return setOpen(false);
       if (choices === 'copy') return navigator.clipboard?.writeText('128 71 -342').then(() => { $('about').textContent = 'Copied: 128 71 -342'; }, () => {});
+      if (choices === 'colors') return showPaint(true);
       if (choices === 'game') { $('about').textContent = `${about} This screen opens in the game.`; return; }
       if (choices === 'look' || choices === 'fight') {
         const all = choices === 'look' ? OUTFITS : FIGHTS, names = Object.keys(all), next = names[(names.indexOf(state[name]) + 1) % names.length];
@@ -156,10 +189,41 @@ const makeRow = ([name, about, v, choices]) => ({
         }
         drawValues(); return apply();
       }
+      // A color picked here wins over the one from Change colors
+      delete mine[{ 'HUD color': 'accent', 'Menu color': 'menu', 'Crosshair color': 'cross', 'Fog color': 'fog' }[name]];
       state[name] = choices ? choices[(choices.indexOf(state[name]) + 1) % choices.length] : !state[name];
       drawValues(); apply();
     },
 });
+
+/* ---------- Change colors ---------- */
+let part = 'accent';
+const rainbow = () => `hsl(${Math.round(performance.now() / 6000 * 360) % 360} 90% 70%)`;
+const colorOf = (key, normal) => mine[key] === 'rainbow' ? rainbow() : mine[key] || normal;
+$('parts').innerHTML = Object.entries(PARTS).map(([k, n]) => `<button data-part="${k}">${n}</button>`).join('');
+$('swatches').innerHTML = SWATCHES.map(([n]) => `<button aria-label="${n}" title="${n}"></button>`).join('');
+[...$('swatches').children].forEach((b, i) => { if (SWATCHES[i][1] !== 'rainbow') b.style.background = SWATCHES[i][1]; });
+const drawPaint = () => {
+  press($('parts'), b => b.dataset.part === part);
+  [...$('swatches').children].forEach((b, i) => b.setAttribute('aria-pressed', mine[part] === SWATCHES[i][1]));
+  $('about').textContent = `Changing: ${PARTS[part]}${mine[part] ? '' : ' (normal)'}`;
+};
+function showPaint(on) {
+  const inside = $('panel').contains(document.activeElement);
+  $('paint').hidden = !on; $('rows').hidden = on;
+  $('tab').textContent = on ? 'Change colors' : TABS[tab][1]; $('count').textContent = on ? '' : `${rows.length} settings`;
+  if (on) drawPaint(); else $('about').textContent = TABS[tab][2];
+  if (inside) (on ? $('parts') : $('rows')).querySelector('button')?.focus({ preventScroll: true });
+}
+$('parts').onclick = e => { if (e.target.dataset.part) { part = e.target.dataset.part; drawPaint(); } };
+$('swatches').onclick = e => { const i = [...$('swatches').children].indexOf(e.target); if (i >= 0) { mine[part] = SWATCHES[i][1]; drawPaint(); apply(); } };
+$('normal').onclick = () => { delete mine[part]; drawPaint(); apply(); };
+$('back').onclick = () => showPaint(false);
+let foggy = 0;
+if (!still) setInterval(() => {
+  if (!onScreen || document.hidden || !Object.values(mine).includes('rainbow')) return;
+  tint(); if (mine.fog === 'rainbow' && playing() && ++foggy % 5 === 0) drawWorld();
+}, 100);
 
 /* ---------- Ring of diamonds ---------- */
 const ring = $('ring'), N = TABS.length, STEP = Math.PI * 2 / N;
@@ -191,7 +255,7 @@ function openTab(i) {
   // Turn the short way round.
   goal = rot + mod(tab * STEP - rot + Math.PI, Math.PI * 2) - Math.PI; go();
   const [, name, about, list] = TABS[tab];
-  rows = rowsOf(list);
+  rows = rowsOf(list); showPaint(false);
   $('tab').textContent = name; $('count').textContent = `${rows.length} settings`; $('about').textContent = about;
   $('rows').innerHTML = rows.map((r, n) => `<button data-n="${n}"${r.sw ? ' role="switch"' : ''}><span>${r.name}</span>${r.sw ? '<i></i>' : '<em></em>'}</button>`).join('');
   $('rows').scrollTop = 0; press(ring, b => +b.dataset.i === tab); drawValues();
@@ -306,7 +370,8 @@ function drawWorld() {
   const sky = SKIES[cyc.includes(time) ? time : 'Morning'], wet = /Rain|Thunder/.test(state.Weather);
   const grey = [62, 66, 82], dull = c => wet ? blend(c, blend(grey, [0, 0, 0], sky[4] ? .6 : 0), .6) : c;
   const top = dull(rgb(sky[0])), low = dull(rgb(sky[1])), light = state.Fullbright ? 1 : sky[2] * (wet ? .75 : 1);
-  const fogC = FOGS[state['Fog color']] ? blend(rgb(FOGS[state['Fog color']]), [0, 0, 0], sky[4] ? .35 : 0) : low;
+  const fogPick = mine.fog === 'rainbow' ? `#${[0, 4, 2].map(o => Math.round(110 + 145 * Math.max(0, Math.min(1, Math.abs((performance.now() / 1000 + o) % 6 - 3) - 1))).toString(16).padStart(2, '0')).join('')}` : mine.fog || FOGS[state['Fog color']];
+  const fogC = fogPick ? blend(rgb(fogPick), [0, 0, 0], sky[4] ? .35 : 0) : low;
   const end = +state['Custom end'], start = Math.min(+state['Custom start'], end - 1);
   const [a, b] = { Normal: [60, 320], Clear: [900, 1000], Light: [10, 230], Thick: [0, 90], 'Very thick': [0, 38], Custom: [start, end] }[state['World fog']];
   const clearDay = state['Night fog only'] && !sky[4];
@@ -411,11 +476,12 @@ let last = 0, count = 0, mark = 0;
 const loop = now => {
   requestAnimationFrame(loop);
   count++; if (now - mark > 1000) { fps = Math.round(count * 1000 / (now - mark)); count = 0; mark = now; if (state['Sky time'] === 'Fast cycle' && playing()) { cycle += 1 / 3; drawWorld(); } }
-  if (now - last < 40 || document.hidden || !playing() || !onScreen) return;
+  if (document.hidden || !playing() || !onScreen) return;
   paint(Math.min(.1, (now - last) / 1000)); last = now;
 };
 let onScreen = false;
-new IntersectionObserver(e => { onScreen = e[0].isIntersecting; }).observe(stage);
+// On small screens the AI button would cover the menu
+new IntersectionObserver(e => { onScreen = e[0].isIntersecting; $('ask').classList.toggle('away', e[0].intersectionRatio > .4); }, { threshold: [0, .4, .5] }).observe(stage);
 
 /* ---------- Settings that change the preview ---------- */
 const X = {
@@ -428,22 +494,27 @@ const X = {
   'PvP Arrow': '<path d="M13 12l7 8M13 12l-7 8" stroke="currentColor" stroke-width="2"/>', Mine: '<path d="M12 12h2v2h-2zM8 8h2v2H8zM16 8h2v2h-2zM8 16h2v2H8zM16 16h2v2h-2z"/>',
   Aizen: '<path d="M13 3l8 20h-4L13 12 9 23H5zM2 17l22-6-22 8z"/>',
 };
+function tint() {
+  const h = colorOf('accent', COLORS[state['HUD color']] || '#ff86c8'), dark = { Off: 0, Light: 38, Normal: 66, Dark: 91 }[state['HUD background']];
+  for (const [k, v] of Object.entries({
+    c: colorOf('menu', COLORS[state['Menu color']]), h, v: colorOf('visual', h),
+    name: colorOf('label', 'inherit'), num: colorOf('text', `color-mix(in srgb,${h} 60%,#fff)`),
+    b: `color-mix(in srgb,${colorOf('back', '#0b0416')} ${dark}%,transparent)`,
+    x: colorOf('cross', state['Crosshair color'] ? h : '#fff'), mk: colorOf('marker', '#fff'), f: colorOf('fog', '#8fb4dc'),
+  })) stage.style.setProperty('--' + k, v);
+}
 function apply() {
-  const s = stage.style, on = (sel, v) => { $('menu').querySelector(sel).style.display = v ? '' : 'none'; };
-  s.setProperty('--c', COLORS[state['Menu color']]);
-  const h = COLORS[state['HUD color']] || '#ff86c8';
-  s.setProperty('--h', h);
+  const on = (sel, v) => { $('menu').querySelector(sel).style.display = v ? '' : 'none'; };
+  const s = stage.style; tint();
   s.setProperty('--s', { Small: .82, Normal: 1, Big: 1.25 }[state['HUD size']]);
-  s.setProperty('--b', { Off: 'transparent', Light: '#0b041660', Normal: '#0b0416a8', Dark: '#0b0416e8' }[state['HUD background']]);
   s.setProperty('--t', state['Text shadow'] ? '1px 2px #0b0416' : 'none');
-  s.setProperty('--x', state['Crosshair color'] ? h : '#fff');
   $('cross').innerHTML = `<svg viewBox="0 0 26 26" fill="currentColor">${X[state.Crosshair]}</svg>`;
   $('cross').style.scale = { Small: .7, Normal: 1, Big: 1.5 }[state['Crosshair size']];
   $('cross').classList.toggle('bar', state['Crosshair cooldown']);
   hud.dataset.edge = state['HUD edge']; stage.dataset.frame = state['Screen frame']; stage.classList.toggle('scan', state.Scanlines);
   $('look').dataset.filter = state['Color filter']; $('look').dataset.edge = state.Vignette; $('look').dataset.bars = state['Movie bars'];
   view.style.filter = { 'Old film': 'grayscale(.75) sepia(.35) contrast(1.1)', Warm: 'sepia(.3) saturate(1.2)', Cool: 'saturate(.9) hue-rotate(12deg)', Night: 'brightness(.75) saturate(.8)' }[state['Color filter']] || '';
-  hud.classList.toggle('rainbow', state['HUD color'] === 'Rainbow');
+  hud.classList.toggle('rainbow', state['HUD color'] === 'Rainbow' && !mine.accent && !mine.text);
   on('.lights', state['Light beams']); on('.mist', state['Menu fog'] !== 'Off'); $('core').style.display = state['Menu logo'] ? '' : 'none';
   $('menu').querySelector('.mist').style.opacity = state['Menu fog'] === 'Thick' ? 1 : .55;
   for (const d of dust) d.style.display = state['Menu dust'] ? '' : 'none';
