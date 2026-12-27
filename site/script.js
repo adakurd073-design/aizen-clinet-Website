@@ -5,7 +5,7 @@ const mod = (a, n) => ((a % n) + n) % n;
 const press = (box, test) => { for (const b of box.querySelectorAll('button')) b.setAttribute('aria-pressed', !!test(b)); };
 
 /* ---------- Turning outfit ---------- */
-// Drawn live by figure.js. Without a graphics card it shows a sheet of 30 pictures instead.
+// Drawn live by figure.js. Browsers without WebGL, or too slow for it, get a sheet of 30 pictures.
 const FRAMES = 30, turn = $('turn'), AUTO = 4;
 let at = 28, held = false, lastX = 0, lastMove = 0, speed = still ? 0 : AUTO, clock = 1.5, wanted = '', live = null, sheets = false, topSeen = true;
 const face = () => .35 + at * Math.PI * 2 / FRAMES;

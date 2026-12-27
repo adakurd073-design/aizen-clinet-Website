@@ -28,7 +28,7 @@ const OUTFITS = {
   'Sea Dragon': ['wisps koi slime_pet serpent', 'Ribbon', 'Rings', 'Ice'],
 };
 
-// Outfits on the turning figure: name and pieces. For browsers without a graphics card
+// Outfits on the turning figure: name and pieces. For browsers that cannot draw 3D
 // each also has img/set-<key>.webp, 30 frames in 6 columns.
 const TURNING = {
   phoenix: ['Phoenix', 'phoenix halo seal'], bolt: ['Storm', 'black_bolt fly_wings hexes bat_pet'], pressure: ['Pressure', 'pressure horns twin void'],

@@ -13,8 +13,7 @@ const HIGH = 1.12, FAR = 7.2, TILT = .24, LENS = 2.1, GLOW = 2;
 // still: no motion wanted, so draw again only when something changes. shown(ids) runs when an outfit appears.
 export function start(box, still, shown, failed) {
   const canvas = document.createElement('canvas');
-  // No graphics card means slow drawing: the caller then keeps the pictures.
-  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true });
   if (!gl) return null;
   const program = gl.createProgram();
   for (const [type, text] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
