@@ -19,7 +19,7 @@ label{font-weight:600;font-size:15px;display:block}label input,label select,labe
 .top{position:sticky;top:0;z-index:5;background:var(--rub);color:#fff;padding:9px max(5vw,16px)}
 .top .in{display:flex;align-items:center;gap:22px}
 .logo{display:flex;align-items:center;gap:9px;font:800 23px/1 "Saira Condensed",sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
-.logo img{width:auto;height:48px;margin-block:-4px}.logo i{font-style:normal;color:var(--ice)}
+.logo img{width:auto;height:48px;margin-block:-4px}.logo span,.sign p{transform:skewX(-9deg)}.logo i{font-style:normal;color:var(--ice)}
 .top nav a{margin-left:20px;text-decoration:none}.top nav a:hover{text-decoration:underline}
 #cartBtn{background:#fff;color:var(--rub)}#cartBtn:hover{background:var(--ice)}
 
@@ -67,8 +67,8 @@ label{font-weight:600;font-size:15px;display:block}label input,label select,labe
 .ways .big{font-size:40px;margin-bottom:6px;color:var(--act)}.ways>div{background:#fff;border-radius:24px;padding:24px}
 
 .visit{color:#fff;background:linear-gradient(90deg,#06205a 25%,#06205ad0 45%,#06205a00 75%),#06205a url(rack.webp) right center/cover no-repeat;padding-block:clamp(48px,7vw,100px)}
-.sign{display:flex;align-items:center;gap:24px;margin-bottom:44px}.sign img{width:clamp(92px,12vw,160px);height:auto}
-.sign p{font:800 clamp(44px,6.6vw,92px)/.9 "Saira Condensed",sans-serif;white-space:nowrap}.sign i{font-style:normal;font-size:.5em;color:var(--ice)}
+.sign{display:flex;align-items:center;gap:24px;margin-bottom:44px}.sign img{width:clamp(84px,12vw,160px);height:auto}
+.sign p{font:800 clamp(42px,6.6vw,92px)/.9 "Saira Condensed",sans-serif;white-space:nowrap}.sign i{font-style:normal;color:var(--ice)}
 .visit dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:20px 0 0;max-width:620px}
 .visit dt{font-size:15px;color:var(--ice)}.visit dd{margin:2px 0 0;font:700 28px/1.2 "Saira Condensed",sans-serif}
 footer{background:var(--rub);color:#fff;padding:22px max(5vw,16px);font-size:15px}
