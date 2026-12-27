@@ -19,18 +19,24 @@
 </div></header>
 
 <main id="top">
-<h1 class="banner"><span>
-  <img src="banner-2400.webp" srcset="banner-1200.webp 1200w, banner-2400.webp 2400w" sizes="100vw" width="2400" height="800" alt="King Of Tire. New tires, fitting, balancing, repair">
-  <a id="bPhone"></a>
-</span></h1>
-<section class="band finder"><div class="in">
-  <div><h2>Find your size</h2><p>It is printed on the side of your tire, like <b id="wheelSize"></b>.</p></div>
+<section class="hero"><div class="in">
+  <h1>New tires, fitting, balancing, repair</h1>
+  <a class="btn call" id="hPhone"></a>
+</div></section>
+
+<section class="finder"><div class="in">
+  <div><h2>Find your size</h2><p>It is on the side of your tire, like <b id="wheelSize"></b>.</p></div>
   <form class="find" id="find">
     <label>Width<select id="fW"></select></label>
     <label>Height<select id="fH"></select></label>
     <label>Rim<select id="fR"></select></label>
     <button>Show tires</button>
   </form>
+</div></section>
+
+<section class="band kinds"><div class="in">
+  <h2>What do you drive on?</h2>
+  <div id="kinds"></div>
 </div></section>
 
 <section class="band brand"><div class="in">
@@ -42,7 +48,7 @@
 <section class="band" id="tires"><div class="in">
   <h2 id="tiresH">All tires</h2>
   <div class="chips" id="chips"></div>
-  <div class="grid" id="grid"></div>
+  <div id="grid"></div>
   <p class="mute small">Pictures show the kind of tire. The tread and markings on the exact model can look different.</p>
 </div></section>
 
@@ -71,8 +77,11 @@
     <div><dt>Address</dt><dd id="sAddr"></dd></div>
     <div><dt>Open</dt><dd id="sHours"></dd></div>
   </dl></div>
-  <img src="logo.webp" width="800" height="800" loading="lazy" alt="King Of Tire logo">
-</div></section>
+</div>
+<p class="banner"><span>
+  <img src="banner-2400.webp" srcset="banner-1200.webp 1200w, banner-2400.webp 2400w" sizes="100vw" width="2400" height="800" loading="lazy" alt="King Of Tire. New tires, fitting, balancing, repair">
+  <a id="bPhone"></a>
+</span></p></section>
 </main>
 <footer><div class="in">King Of Tire. Prices are in Iraqi dinars, for one tire.</div></footer>
 

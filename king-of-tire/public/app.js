@@ -34,9 +34,12 @@ function showTires() {
     `<button type="button" data-type="${k}" aria-pressed="${!size && !brand && k === type}">${v}</button>`).join('') +
     (size || brand ? `<button type="button" data-type="" aria-pressed="true">${esc(size || brand)}: clear</button>` : '');
   $('tiresH').textContent = size ? `Tires in ${size}` : brand ? `${brand} tires` : type ? `${TYPES[type]} tires` : 'All tires';
-  $('grid').innerHTML = TIRES.filter(t => size ? t.size === size : brand ? t.name.startsWith(brand) : !type || t.type === type).map(t => `<article class="tire">${picture(t)}
-    <h3>${esc(t.name)}</h3><p class="size">${esc(t.size)} ${esc(t.load)}</p><p class="mute">${TYPES[t.type]}</p>
-    <div class="buy"><span class="price">${iqd(t.price)}</span><button type="button" data-add="${esc(t.id)}" aria-label="Add ${esc(t.name)} ${esc(t.size)} to cart">Add</button></div></article>`).join('');
+  // One block per model, with a line for each size.
+  const models = new Map();
+  for (const t of TIRES.filter(t => size ? t.size === size : brand ? t.name.startsWith(brand) : !type || t.type === type)) models.set(t.name, [...(models.get(t.name) ?? []), t]);
+  $('grid').innerHTML = [...models].map(([name, list]) => `<article class="model">${picture(list[0])}
+    <div><h3>${esc(name)}</h3><p class="mute">${TYPES[list[0].type]}</p>
+    <ul>${list.map(t => `<li class="tire"><p class="size">${esc(t.size)} <span>${esc(t.load)}</span></p><span class="price">${iqd(t.price)}</span><button type="button" data-add="${esc(t.id)}" aria-label="Add ${esc(name)} ${esc(t.size)} to cart">Add</button></li>`).join('')}</ul></div></article>`).join('');
 }
 
 // ---- Cart ----
@@ -97,16 +100,20 @@ const reset = () => { $('go').disabled = false; $('go').textContent = 'Pay now';
 
 // ---- Start ----
 fillFinder(0); $('fW').value = '205'; fillFinder(1); // start on a common car size
+$('kinds').innerHTML = Object.entries({ road: 'City and highway', at: 'Road and dirt', mud: 'Mud and rocks', winter: 'Snow and cold' }).map(([k, use]) =>
+  `<button type="button" data-kind="${k}"><img src="tire-${k}.webp" width="800" height="700" alt=""><b>${TYPES[k]}</b><span>${use}</span></button>`).join('');
 showTires(); showCart(); showMethods();
 $('ways').innerHTML = Object.values(METHODS).map(m => `<div><div class="big">${m.name}</div><p>${m.note}</p></div>`).join('');
 $('fee').textContent = iqd(SHOP.deliveryFee);
-$('sPhone').textContent = $('bPhone').textContent = SHOP.phone; $('bPhone').href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, ''); 
+$('sPhone').textContent = $('bPhone').textContent = SHOP.phone; $('hPhone').textContent = `Call ${SHOP.phone}`;
+$('bPhone').href = $('hPhone').href = 'tel:' + SHOP.phone.replace(/[^\d+]/g, '');
 for (const [id, v] of [['sAddr', SHOP.address], ['sHours', SHOP.hours]]) { $(id).textContent = v; $(id).parentElement.hidden = !v; }
 $('brands').textContent = SHOP.brands.join(', ');
 
 fields.forEach((f, i) => $(f).addEventListener('change', () => fillFinder(i + 1)));
 $('find').addEventListener('submit', e => { e.preventDefault(); size = picked(); type = brand = ''; showTires(); $('tires').scrollIntoView(); });
 $('seeRydanz').addEventListener('click', () => { brand = 'Rydanz'; type = size = ''; showTires(); $('tires').scrollIntoView(); });
+$('kinds').addEventListener('click', e => { const b = e.target.closest('[data-kind]'); if (b) { type = b.dataset.kind; size = brand = ''; showTires(); $('tires').scrollIntoView(); } });
 $('chips').addEventListener('click', e => { const b = e.target.closest('[data-type]'); if (b) { type = b.dataset.type; size = brand = ''; showTires(); } });
 $('grid').addEventListener('click', e => {
   const b = e.target.closest('[data-add]');
