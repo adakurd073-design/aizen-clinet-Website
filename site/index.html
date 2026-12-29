@@ -5,7 +5,7 @@
 <title>Aizen Client - Minecraft Fabric mod with 140 3D cosmetics</title>
 <meta name="description" content="Aizen Client is a free Fabric mod for Minecraft with 140 real 3D cosmetics, a HUD you can move anywhere, new skies, songs and one spinning menu. Try it in your browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f0b18">
+<meta name="theme-color" content="#0d0817">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/home-icon.png">
 <link rel="canonical" href="https://aizen-client.pages.dev/">
@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Aizen Client logo beside a player with an oni mask and dragon wings">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Aizen Client", "url": "https://aizen-client.pages.dev/"}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Aizen Client", "url": "https://aizen-client.pages.dev/", "image": "https://aizen-client.pages.dev/img/share-180.jpg", "screenshot": "https://aizen-client.pages.dev/img/gallery/skull.webp", "applicationCategory": "GameApplication", "softwareVersion": "1.8.0", "softwareRequirements": "Minecraft 1.21.11 with Fabric Loader and Fabric API. Version 1.7.0 also runs on Minecraft 1.21.4 and 26.1 to 26.4.", "description": "A free Fabric mod for Minecraft with 140 3D cosmetics, a movable HUD, new skies, songs and a spinning 3D menu."}]</script>
 </head>
@@ -42,34 +42,41 @@
     <a class="get" href="#install">Install</a>
   </nav>
   <div class="hero">
-    <svg class="rays" data-x=".68" data-y=".34" data-n="150" data-in=".3" aria-hidden="true"></svg>
-    <h1>Aizen<br>Client</h1>
-    <div id="lead"><img src="img/art/hero.webp" srcset="img/art/hero-small.webp 920w, img/art/hero.webp 1840w" sizes="(max-width:800px) 122vw, 65vw" alt="A player with an oni mask, horns, purple dragon wings and dark flames" width="1840" height="1200" fetchpriority="high"></div>
-    <p class="box">A free Fabric mod with 140 real 3D cosmetics, a HUD you can move anywhere, and one spinning menu for all of it.</p>
-    <div class="act"><a class="btn main" href="#install">Download 1.8.0</a><a class="btn" href="#try">Try the menu</a></div>
+    <div class="night" aria-hidden="true"><i></i><i></i></div>
+    <div class="hi">
+      <h1>Aizen<br>Client</h1>
+      <p>A free Fabric mod with 140 real 3D cosmetics, a HUD you can move anywhere, and one spinning menu for all of it.</p>
+      <div class="act"><a class="btn main" href="#install">Download 1.8.0</a><a class="btn" href="#try">Try the menu</a></div>
+    </div>
+    <div id="orbit" role="group" aria-label="Open a part of the menu">
+      <div id="lead"><img src="img/art/hero.webp" srcset="img/art/hero-small.webp 920w, img/art/hero.webp 1840w" sizes="(max-width:800px) 130vw, 62vw" alt="A player with an oni mask, horns, purple dragon wings and dark flames" width="1840" height="1200" fetchpriority="high"></div>
+    </div>
   </div>
 </header>
 
 <main>
 <section id="panels" aria-label="What is in the mod">
   <div class="p p1">
-    <svg class="dots" data-c="#6a2cff" data-dir="right" data-s="17" aria-hidden="true"></svg>
     <img class="fig" src="img/art/power.webp" alt="" width="1100" height="1200" loading="lazy">
-    <span class="sfx" aria-hidden="true">ゴゴゴ</span>
-    <div class="box"><h2>Auras that shake the ground</h2><p>Falling stars, soul chains, black lightning. Wear one with wings, a hat, a mask, a pet and more.</p></div>
+    <div><h2>Auras that shake the ground</h2><p>Falling stars, soul chains, black lightning. Wear one with wings, a hat, a mask, a pet and more.</p></div>
   </div>
   <div class="p p2">
-    <img src="img/art/hud.webp" alt="The HUD in a sunset world: keys, armor, coordinates and a combo" width="1232" height="1120" loading="lazy">
-    <div class="box"><h2>Your HUD, your way</h2><p>Combo, armor, coordinates, FPS. Drag each box where you want it.</p></div>
-  </div>
-  <div class="p p3">
-    <img src="img/art/ring.webp" alt="The menu: seven round buttons on a ring around the Aizen logo" width="1200" height="880" loading="lazy">
-    <div class="box"><h2>One spinning menu</h2><p>Press Right Shift. Turn the ring, or search every setting.</p></div>
+    <img src="img/art/hud.webp" alt="The HUD in a sunset world: keys, armor, coordinates and a combo" width="992" height="1024" loading="lazy">
+    <div><h2>Your HUD, your way</h2><p>Combo, armor, coordinates, FPS. Drag each box where you want it.</p></div>
   </div>
   <div class="p p4">
-    <svg class="dots" data-c="#6a2cff" data-dir="down" data-s="16" aria-hidden="true"></svg>
     <img class="a" src="img/art/fa.webp" alt="" width="700" height="701" loading="lazy"><img class="b" src="img/art/fb.webp" alt="" width="700" height="714" loading="lazy">
-    <div class="box"><h2>Seen by your friends</h2><p>Players near you who also use Aizen Client see your outfit, and you see theirs.</p></div>
+    <div><h2>Seen by your friends</h2><p>Players near you who also use Aizen Client see your outfit, and you see theirs.</p></div>
+  </div>
+  <div class="p p3">
+    <div class="skies">
+      <button data-sky="Violet Nebula"><img src="img/sky/violet.webp" alt="" width="400" height="250" loading="lazy"><span>Violet Nebula</span></button>
+      <button data-sky="Blood Moon"><img src="img/sky/blood.webp" alt="" width="400" height="250" loading="lazy"><span>Blood Moon</span></button>
+      <button data-sky="Ringed Planet"><img src="img/sky/planet.webp" alt="" width="400" height="250" loading="lazy"><span>Ringed Planet</span></button>
+      <button data-sky="Emerald Night"><img src="img/sky/emerald.webp" alt="" width="400" height="250" loading="lazy"><span>Emerald Night</span></button>
+      <button data-sky="Dream Sunset"><img src="img/sky/sunset.webp" alt="" width="400" height="250" loading="lazy"><span>Dream Sunset</span></button>
+    </div>
+    <div><h2>15 new skies</h2><p>Tap one to stand under it. Add crows, a whale or a dragon.</p></div>
   </div>
 </section>
 
@@ -125,7 +132,6 @@
   </div>
   <div class="closet">
     <div id="model">
-      <svg class="rays" data-x=".5" data-y=".46" data-n="110" data-in=".4" aria-hidden="true"></svg>
       <div id="turn" role="slider" tabindex="0" aria-label="Turn the figure" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></div>
       <ul id="worn" aria-label="What you are wearing"></ul>
       <p class="act"><button class="btn" id="any">Surprise me</button><button class="btn" id="off">Take all off</button></p>
@@ -147,7 +153,6 @@
     <p>Mech wings, a skull mask, a unicorn horn, a rubber duck. All of them are free.</p>
   </div>
   <div class="line">
-    <div class="strip"><svg class="dots" data-c="#6a2cff" data-dir="down" data-s="15" aria-hidden="true"></svg></div>
     <img src="img/art/n1.webp" alt="Viking helmet and Seraph Wings" width="900" height="939" loading="lazy">
     <img src="img/art/n4.webp" alt="Cowboy hat and spider legs" width="900" height="849" loading="lazy">
     <img src="img/art/n3.webp" alt="Skull mask and Magma Wings" width="900" height="1023" loading="lazy">
@@ -155,7 +160,7 @@
     <img src="img/art/n2.webp" alt="Star crown, pixel shades and Neon Wings" width="900" height="819" loading="lazy">
   </div>
   <dl>
-    <div><dt>15 new skies</dt><dd>Violet Nebula, Blood Moon, Deep Ocean and more. Add crows, a whale or a dragon.</dd></div>
+    <div><dt>A spinning menu</dt><dd>Press Right Shift, then turn the ring or search every setting.</dd></div>
     <div><dt>Your own skin</dt><dd>Wear a skin from a PNG file. Aizen players near you see it too.</dd></div>
     <div><dt>Write on your cape</dt><dd>Words, colors and small pictures. Or wear one of 37 other capes.</dd></div>
     <div><dt>3D lyrics</dt><dd>The words of your song float in the world around you.</dd></div>
@@ -178,7 +183,6 @@
 </section>
 
 <section id="songs">
-  <svg class="dots" data-c="#d9ccff" data-dir="corner" data-s="18" aria-hidden="true"></svg>
   <div>
     <h2>Six songs made for Aizen</h2>
     <p>They play in the game, and the words can float around you. Listen here first.</p>
@@ -207,10 +211,10 @@
     <a href="img/gallery/capes.webp"><img src="img/gallery/capes.webp" alt="" width="1600" height="1000" loading="lazy"><span>Five of the new capes</span></a>
     <a href="img/gallery/heads.webp"><img src="img/gallery/heads.webp" alt="" width="1600" height="1000" loading="lazy"><span>Hats and masks</span></a>
   </div>
+  <p class="note">The players and cosmetics are the mod's own 3D models. The worlds behind them are drawn for this website.</p>
 </section>
 
 <section id="install">
-  <svg class="rays" data-x=".78" data-y=".62" data-n="90" data-in=".42" data-c="#5417e6" aria-hidden="true"></svg>
   <div>
     <h2>Download</h2>
     <p>Tap the Minecraft version you play. 1.8.0 is for Minecraft 1.21.11. The other five still have 1.7.0, with 76 cosmetics.</p>
@@ -241,7 +245,6 @@
 
 <section id="join">
   <div class="aizen">
-    <svg class="dots" data-c="#7d47ff" data-dir="right" data-s="16" aria-hidden="true"></svg>
     <img src="img/logo.webp" alt="" width="150" height="150" loading="lazy">
     <div><h2>Join our Discord</h2><p>Get help, hear about updates and show your outfit.</p><a class="btn" href="https://discord.gg/XD4eh2hUd">Aizen Client Discord</a></div>
   </div>

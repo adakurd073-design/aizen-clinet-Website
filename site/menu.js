@@ -213,6 +213,17 @@ ring.addEventListener('pointerover', e => { const b = e.target.closest('button')
 ring.addEventListener('pointerleave', () => hintNow());
 ring.addEventListener('focusin', e => { const b = e.target.closest('button'); if (b?.matches(':focus-visible')) { turnTo(+b.dataset.i); hintNow(+b.dataset.i); } });
 
+// The ring around the player on the first screen opens the same parts, and the sky pictures change the world
+const jump = () => stage.scrollIntoView({ block: 'center' });
+$('orbit').append(...groups.map((g, i) => {
+  const b = document.createElement('button'), s = icon(document.createElement('i'), g.sign), t = document.createElement('span'), a = i * STEP;
+  s.className = 'ico'; t.textContent = g.name; b.append(s, t);
+  b.style.setProperty('--x', -Math.sin(a)); b.style.setProperty('--y', Math.cos(a));
+  b.onclick = () => { setOpen(true); then = null; spinning = false; rot = goal = i * STEP; drawRing(); openGroup(i); jump(); };
+  return b;
+}));
+for (const b of document.querySelectorAll('[data-sky]')) b.onclick = () => { set('Sky scene', b.dataset.sky); setOpen(false); jump(); };
+
 // Orbit lines, moving sparks and floating lights
 const mist = $('dust'), d2 = mist.getContext('2d');
 const drawDust = t => {

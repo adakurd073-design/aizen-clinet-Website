@@ -1,36 +1,10 @@
-// The page: ink art, live figures, wardrobe, songs, photos, helper and downloads. The menu is in menu.js.
+// The page: live figures, wardrobe, songs, photos, helper and downloads. The menu is in menu.js.
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mod = (a, n) => ((a % n) + n) % n;
 const press = (box, test) => { for (const b of box.querySelectorAll('button')) b.setAttribute('aria-pressed', !!test(b)); };
 const soon = (run, ms, id) => () => { clearTimeout(id); id = setTimeout(run, ms); };
 
-/* ---------- Speed lines and dots ---------- */
-const chance = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(77);
-const rays = s => {
-  const { clientWidth: w, clientHeight: h, dataset: d } = s, phone = innerWidth <= 800 && s.closest('.hero');
-  const x = w * (phone ? .5 : d.x), y = h * (phone ? .36 : d.y), far = Math.hypot(w, h), N = +d.n; let p = '';
-  for (let i = 0; i < N; i++) {
-    const a = (i + chance() * .9) / N * 6.2832, t = .0035 + chance() * .012, r = Math.min(w, h) * d.in * (1 + chance() * .75) * (phone ? 1.15 : 1);
-    p += `M${x + Math.cos(a) * r} ${y + Math.sin(a) * r}L${x + Math.cos(a - t) * far} ${y + Math.sin(a - t) * far}L${x + Math.cos(a + t) * far} ${y + Math.sin(a + t) * far}z`;
-  }
-  return p;
-};
-const dots = s => {
-  const { clientWidth: w, clientHeight: h, dataset: d } = s, g = +d.s; let p = '';
-  for (let j = 0; j * g / 2 < h + g; j++) for (let i = 0; i * g < w + g; i++) {
-    const x = i * g + (j % 2 ? g / 2 : 0), y = j * g / 2, u = x / w, v = y / h;
-    const k = { right: 1 - Math.hypot((u - .62) * 1.5, (v - .45) * 1.15) * 1.25, down: (v - .25) * 1.05, corner: Math.max(0, (u - .72) * 1.5 - v * 1.4) * 1.6 + Math.max(0, (v - .72) * 1.5 - u * .8) }[d.dir];
-    const r = Math.max(0, Math.min(1, k)) * g * .4;
-    if (r > .7) p += `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
-  }
-  return p;
-};
-const ink = s => { s.setAttribute('viewBox', `0 0 ${s.clientWidth} ${s.clientHeight}`); s.innerHTML = `<path fill="${s.dataset.c || '#0f0b18'}" d="${(s.classList.contains('rays') ? rays : dots)(s)}"/>`; };
-// Drawn just before they scroll into view, and again when their size changes
-const inkSize = new ResizeObserver(list => { for (const e of list) ink(e.target); });
-const inkSeen = new IntersectionObserver(list => { for (const e of list) if (e.isIntersecting) { inkSeen.unobserve(e.target); inkSize.observe(e.target); } }, { rootMargin: '600px' });
-for (const s of document.querySelectorAll('.rays,.dots')) inkSeen.observe(s);
 // The Kurdish sun has 21 rays
 $('sun').setAttribute('viewBox', '-100 -100 200 200');
 $('sun').innerHTML = `<path d="${Array.from({ length: 21 }, (_, i) => { const a = i / 21 * Math.PI * 2 - Math.PI / 2, p = (r, d) => `${(Math.cos(a + d) * r).toFixed(2)} ${(Math.sin(a + d) * r).toFixed(2)}`; return `M${p(40, -.13)}L${p(100, 0)}L${p(40, .13)}z`; }).join('')}"/><circle r="37"/>`;
@@ -161,7 +135,7 @@ const say = n => {
 const follow = () => {
   const t = player.currentTime || 0, w = SONGS[song].words;
   let n = -1; while (n + 1 < w.length && w[n + 1][0] <= t) n++;
-  say(n); if (!seeking) seek.value = t; $('clock').textContent = clock(seeking ? +seek.value : t);
+  say(n); if (!seeking) seek.value = t; seek.style.setProperty('--v', seek.value / seek.max); $('clock').textContent = clock(seeking ? +seek.value : t);
   if (!player.paused) requestAnimationFrame(follow);
 };
 const load = i => { song = i; line = -2; player.src = `music/${SONGS[i].id}.m4a`; seek.value = 0; seek.max = 100; press($('list'), b => +b.dataset.i === i); follow(); };
@@ -235,7 +209,7 @@ $('helper').onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') show
 $('say').onsubmit = e => { e.preventDefault(); askHelper($('words').value); };
 // On small screens the button would cover these
 const under = new Set(), cover = new IntersectionObserver(list => { for (const e of list) under[e.isIntersecting ? 'add' : 'delete'](e.target); $('ask').classList.toggle('away', under.size > 0); }, { rootMargin: '-60% 0px 0px' });
-for (const q of ['.hero .act', '#stage', '#deck', '#model .act', 'footer']) cover.observe(document.querySelector(q));
+for (const q of ['.hero .act', '#orbit', '#stage', '#deck', '#model .act', 'footer']) cover.observe(document.querySelector(q));
 $('tips').onclick = e => { if (e.target.tagName === 'BUTTON') askHelper(e.target.textContent); };
 
 /* ---------- Downloads ---------- */
