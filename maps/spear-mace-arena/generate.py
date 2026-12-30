@@ -53,8 +53,9 @@ def floor_h(x, z):                       # hills, levelled around each launch pa
     return round(rolling(px, pz)*(1-w) + rolling(x, z)*w)
 MURAL_Z = (177, 69, -39, -147); EAST_SHIFT = 18    # centres of the wall pictures along the long sides
 def mural_cap(x, z, d):                  # slope is carved low in front of a picture so nothing hides it
-    if d > 20: return 999
+    if d > 26: return 999
     if abs(x) > HX and any(abs(z - c - (EAST_SHIFT if x > 0 else 0)) <= 33 for c in MURAL_Z): return 17
+    if d > 20: return 999
     if z > HZ and abs(x) <= 109: return 17
     if z < -HZ and abs(x) <= 74: return 15
     return 999
@@ -213,13 +214,13 @@ def mural(side, centre, art, back, w, h, base=20):
             frame = i < 0 or j < 0 or i >= w or j >= h
             b = ("sea_lantern" if (i+j) % 6 == 0 else "polished_blackstone_bricks") if frame else (art[v][u] if 0 <= u < aw and 0 <= v < ah else None) or back
             o, y = i - w//2, FLOOR+base+j
-            for k in range(-15, 4):      # clear decoration in front, then the picture, then a stone back
+            for k in range(-15, 7):      # clear decoration in front, then the picture, then a stone back
                 if side in "EW": x, z = (HX+20+k)*(1 if side == "E" else -1), centre + (o if side == "E" else -o)
                 else: x, z = centre + (-o if side == "S" else o), (HZ+20+k)*(1 if side == "S" else -1)
-                if k < 0:
+                if k < 0 or k > 3 or b is None:             # b is None: open background, nothing behind the picture
                     if y > FLOOR + H.get((x, z), 0): B.pop((x, y, z), None)
-                else: put(x, y, z, b if k == 0 else "polished_blackstone_bricks")
-items = dict(spear=(ART["netherite_spear"], "white_concrete"), mace=(ART["mace"], "white_concrete"),
+                else: put(x, y, z, b if k == 0 or back is None else "polished_blackstone_bricks")
+items = dict(spear=(ART["netherite_spear"], None), mace=(ART["mace"], None),
              crawford=(ART["crawford"], "black_concrete"), aizen=(ART["aizen"], "black_concrete"))
 for side, off, order in (("W", 0, ("spear", "crawford", "mace", "aizen")), ("E", EAST_SHIFT, ("mace", "aizen", "spear", "crawford"))):
     for z, n in zip(MURAL_Z, order): mural(side, z+off, *items[n], 60, 50)
