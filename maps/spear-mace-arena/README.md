@@ -4,7 +4,7 @@ A canyon free-for-all map for 50 players. Floor: 321 x 561 blocks, almost flat, 
 
 ![Arena](preview-arena.jpg)
 
-Murals on the walls: spear, mace, Crawford, Aizen Client, and "SPEAR + MACE ARENA" at both ends (block grids in `murals.json`).
+Free-standing 3D murals along the walls: spear, mace, Crawford, Aizen Client, and "SPEAR + MACE ARENA" at both ends (block grids in `murals.json`).
 
 ## Install
 **Singleplayer / LAN:** unzip `spear-mace-arena-1.21.11.zip` into `.minecraft/saves/`.

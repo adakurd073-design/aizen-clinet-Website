@@ -55,7 +55,6 @@ MURAL_Z = (177, 69, -39, -147); EAST_SHIFT = 18    # centres of the wall picture
 def mural_cap(x, z, d):                  # slope is carved low in front of a picture so nothing hides it
     if d > 26: return 999
     if abs(x) > HX and any(abs(z - c - (EAST_SHIFT if x > 0 else 0)) <= 33 for c in MURAL_Z): return 17
-    if d > 20: return 999
     if z > HZ and abs(x) <= 109: return 17
     if z < -HZ and abs(x) <= 74: return 15
     return 999
@@ -181,12 +180,13 @@ RED, GOLD, GREEN = ["red_wool", "red_terracotta", "nether_wart_block"], ["orange
 spots, tries = [], 0
 while len(spots) < 260 and tries < 14000:
     tries += 1; x, z = random.randint(-HX-34, HX+34), random.randint(-HZ-34, HZ+34); d = outside(x, z)
+    if mural_cap(x, z, 0) < 999: continue                           # keep the slopes behind the pictures bare
     if not 9 < d < 34 or any(math.hypot(x-a, z-b) < 8 for a, b in spots): continue
     y = FLOOR + H[(x, z)]
     if any((x+a, y+k, z+b) in B and B[(x+a, y+k, z+b)] != "barrier" for a in (-1, 0, 1) for b in (-1, 0, 1) for k in (5, 9)): continue
     spots.append((x, z)); r = len(spots) % 8
     flag(x, y, z, random.choice(["blue_wool", "red_wool"])) if r == 0 else tree(x, y, z, RED if r < 4 else GOLD if r < 6 else GREEN)
-# ------------------------------------------------------------------ murals: flat pictures standing just behind the barrier
+# ------------------------------------------------------------------ murals: free-standing 3D pictures just behind the barrier
 ART = json.loads((Path(__file__).parent/"murals.json").read_text())
 FONT = {"S": "01111 10000 10000 01110 00001 00001 11110", "P": "11110 10001 10001 11110 10000 10000 10000",
         "E": "11111 10000 10000 11110 10000 10000 11111", "A": "01110 10001 10001 11111 10001 10001 10001",
@@ -206,26 +206,24 @@ def words(lines, k):                     # lines of [(text, block), ...] -> pixe
         if n: out += [[None]*w]*2
         for r in g: pad = (w-len(r))//2; out.append([None]*pad + r + [None]*(w-pad-len(r)))
     return [[c for c in r for _ in range(k)] for r in out for _ in range(k)]
-def mural(side, centre, art, back, w, h, base=20):
+def mural(side, centre, art, w, h, base=20):
     """side: E/W = long walls, S = far end, N = lobby end. Drawn to read correctly from inside."""
     for i in range(-2, w+2):
         for j in range(-2, h+2):
             aw, ah = len(art[0]), len(art); u, v = i-(w-aw)//2, (h-1-j)-(h-ah)//2
-            frame = i < 0 or j < 0 or i >= w or j >= h
-            b = ("sea_lantern" if (i+j) % 6 == 0 else "polished_blackstone_bricks") if frame else (art[v][u] if 0 <= u < aw and 0 <= v < ah else None) or back
+            b = art[v][u] if 0 <= u < aw and 0 <= v < ah else None
             o, y = i - w//2, FLOOR+base+j
-            for k in range(-15, 7):      # clear decoration in front, then the picture, then a stone back
+            for k in range(-15, 7):      # clear decoration around it; the picture is 4 blocks thick
                 if side in "EW": x, z = (HX+20+k)*(1 if side == "E" else -1), centre + (o if side == "E" else -o)
                 else: x, z = centre + (-o if side == "S" else o), (HZ+20+k)*(1 if side == "S" else -1)
-                if k < 0 or k > 3 or b is None:             # b is None: open background, nothing behind the picture
+                if k < 0 or k > 3 or b is None:             # open background, nothing behind the picture
                     if y > FLOOR + H.get((x, z), 0): B.pop((x, y, z), None)
-                else: put(x, y, z, b if k == 0 or back is None else "polished_blackstone_bricks")
-items = dict(spear=(ART["netherite_spear"], None), mace=(ART["mace"], None),
-             crawford=(ART["crawford"], "black_concrete"), aizen=(ART["aizen"], "black_concrete"))
+                else: put(x, y, z, b)
+items = dict(spear=ART["netherite_spear"], mace=ART["mace"], crawford=ART["crawford"], aizen=ART["aizen"])
 for side, off, order in (("W", 0, ("spear", "crawford", "mace", "aizen")), ("E", EAST_SHIFT, ("mace", "aizen", "spear", "crawford"))):
-    for z, n in zip(MURAL_Z, order): mural(side, z+off, *items[n], 60, 50)
+    for z, n in zip(MURAL_Z, order): mural(side, z+off, items[n], 60, 50)
 TITLE = [[("SPEAR ", "yellow_concrete"), ("+ ", "red_concrete"), ("MACE", "white_concrete")], [("ARENA", "magenta_concrete")]]
-mural("S", 0, words(TITLE, 3), "black_concrete", 212, 54); mural("N", 0, words(TITLE, 2), "black_concrete", 142, 34, 18)
+mural("S", 0, words(TITLE, 3), 212, 54); mural("N", 0, words(TITLE, 2), 142, 34, 18)
 
 # keep the cage solid where decoration was drawn through it, and keep the floor itself clear
 for (x, z), h in H.items():
