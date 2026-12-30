@@ -26,7 +26,7 @@ def launch_pad(cx, y, cz, r=1):
 
 # ------------------------------------------------------------------ arena
 # ------------------------------------------------------------------ canyon arena, centred on (0, 0)
-HX, HZ = 75, 130                         # half size of the flat floor: 151 x 261 blocks
+HX, HZ = 110, 190                        # half size of the floor: 221 x 381 blocks
 DEPTH = 56                               # how far the mountains reach out from the floor
 CAGE_D, CAGE_TOP = 16, 150               # invisible wall this far up the slopes, and its ceiling
 
@@ -41,8 +41,17 @@ def noise(x, z, size, seed):             # smooth value noise, -1..1
     return (L(ix, iz)*(1-fx) + L(ix+1, iz)*fx)*(1-fz) + (L(ix, iz+1)*(1-fx) + L(ix+1, iz+1)*fx)*fz
 
 def outside(x, z): return math.hypot(max(abs(x)-HX, 0), max(abs(z)-HZ, 0))
+PAD_XZ = [(sx*62, z) for sx in (-1, 1) for z in range(-168, 169, 42)] + [(0, z) for z in range(-147, 148, 42)]
+def rolling(x, z):                       # gentle hills, fading to level at the edges
+    fade = min(1, (HX-abs(x))/14, (HZ-abs(z))/14)
+    return (noise(x, z, 38, 21)*4.2 + noise(x, z, 17, 22)*1.1) * max(0, fade)
+def floor_h(x, z):                       # hills, levelled around each launch pad
+    px, pz = min(PAD_XZ, key=lambda q: max(abs(x-q[0]), abs(z-q[1])))
+    w = min(1, max(0, (max(abs(x-px), abs(z-pz)) - 3)/7))
+    return round(rolling(px, pz)*(1-w) + rolling(x, z)*w)
 def height(x, z):                        # terrain height above the floor
     d = outside(x, z)
+    if d <= 0: return floor_h(x, z)
     if d <= 3: return 0
     if d > DEPTH: return None
     h = (d-3)**1.12*.95 + noise(x, z, 14, 1)*min(d*.35, 7) + noise(x, z, 5, 2)*min(d*.15, 2)
@@ -67,8 +76,8 @@ for x in range(-HX-DEPTH, HX+DEPTH+1):
 for (x, z), h in H.items():
     d = outside(x, z)
     if d <= 3:
-        for y in range(1, 4): put(x, FLOOR-y, z, "stone")
-        put(x, FLOOR, z, ground(x, z, 0) if d == 0 else pick(("stone_bricks", 6), ("cracked_stone_bricks", 1), ("andesite", 1)))
+        for y in range(1, 5): put(x, FLOOR+h-y, z, "stone")
+        put(x, FLOOR+h, z, ground(x, z, 0) if d == 0 else pick(("stone_bricks", 6), ("cracked_stone_bricks", 1), ("andesite", 1)))
     else:
         low = min(H.get((x+a, z+b), h-6) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
         for y in range(min(low, h) - 2, h+1): put(x, FLOOR+y, z, rock(x, FLOOR+y, z))
@@ -105,11 +114,11 @@ def spire(cx, cz, r, tall, lean=(0, 0), crown=False):
         for i in range(8): put(ox+round((R-1)*math.cos(i*math.pi/4)), y+1, oz+round((R-1)*math.sin(i*math.pi/4)), "ochre_froglight")
 
 spire(0, HZ+27, 21, 125, (0, 6), True)                              # the great tower at the far end
-spire(-40, HZ+24, 13, 82, (-5, 5)); spire(42, HZ+26, 14, 92, (7, 4)); spire(-20, HZ+36, 9, 58); spire(24, HZ+38, 9, 66)
+spire(-78, HZ+26, 12, 70, (-4, 4)); spire(80, HZ+27, 13, 76, (4, 4)); spire(-40, HZ+24, 13, 82, (-5, 5)); spire(42, HZ+26, 14, 92, (7, 4)); spire(-20, HZ+36, 9, 58); spire(24, HZ+38, 9, 66)
 for sx in (-1, 1):
-    for z, dd, r, tall, lean in ((95, 27, 17, 96, -9), (48, 30, 12, 70, 6), (4, 26, 16, 104, -8), (-42, 31, 12, 66, 7), (-92, 27, 15, 88, -6)):
+    for z, dd, r, tall, lean in ((160, 27, 17, 96, -9), (108, 31, 12, 68, 6), (58, 26, 17, 108, -8), (4, 31, 13, 72, 7), (-52, 26, 16, 100, -7), (-104, 31, 12, 66, 6), (-156, 27, 15, 88, -6)):
         spire(sx*(HX+dd), z + sx*9, r, tall + sx*5, (sx*lean, sx*3))
-    spire(sx*55, -HZ-28, 11, 52, (sx*5, -3))
+    spire(sx*70, -HZ-28, 11, 52, (sx*5, -3))
 
 def beam(p, q, sag, r, block, moss):                                # huge mossy trunk arching over the canyon
     n = int(math.dist(p, q)*1.3)
@@ -120,12 +129,11 @@ def beam(p, q, sag, r, block, moss):                                # huge mossy
                 for z in range(-r, r+1):
                     if x*x+y*y+z*z <= r*r+.5: B.setdefault((round(c[0])+x, round(c[1])+y, round(c[2])+z), moss if y == r else block)
         if random.random() < .22: strand(round(c[0]), round(c[1])-r-1, round(c[2])+random.randint(-1, 1), random.randint(4, 18))
-beam((-HX-26, 118, 104), (HX+26, 126, 62), 14, 2, "spruce_wood", "moss_block")
-beam((-HX-26, 126, -14), (HX+26, 114, -34), 12, 2, "spruce_wood", "moss_block")
+for z0, z1, y0, y1 in ((152, 118, 118, 126), (52, 20, 126, 116), (-60, -96, 116, 124)):
+    beam((-HX-26, y0, z0), (HX+26, y1, z1), 14, 2, "spruce_wood", "moss_block")
 
 # launch pads, flush with the floor so spear charges stay clean
-PAD_XZ = [(sx*38, z) for sx in (-1, 1) for z in range(-108, 109, 36)] + [(0, z) for z in (-90, -30, 30, 90)]
-for x, z in PAD_XZ: launch_pad(x, FLOOR, z)
+for x, z in PAD_XZ: launch_pad(x, FLOOR+H[(x, z)], z)
 
 # scaffolds with cloth awnings along both long sides: ladder up, dive off
 def scaffold(sx, z0, h, cloth):
@@ -138,13 +146,13 @@ def scaffold(sx, z0, h, cloth):
                 put(X(k), FLOOR+h+4+k//2, z, cloth if (z-z0) % 4 < 2 else "white_wool" if k % 9 else cloth)
     for k in (0, 8):
         for z in (z0-6, z0+6):
-            for y in range(1, h+4+k//2): put(X(k), FLOOR+y, z, "oak_log")
+            for y in range(-3, h+4+k//2): put(X(k), FLOOR+y, z, "oak_log")
     for k in range(0, 9):                                           # diagonal brace
         if k < h: put(X(k), FLOOR+h-1-k if h-1-k > 0 else FLOOR+h-1, z0-6, "oak_log"); put(X(k), FLOOR+h-1-k if h-1-k > 0 else FLOOR+h-1, z0+6, "oak_log")
     put(X(4), FLOOR+h, z0, "ochre_froglight")
-    for y in range(1, h+1):
+    for y in range(min(1, H[(X(0), z0)]+1), h+1):
         put(X(1), FLOOR+y, z0, "oak_log" if y < h else "spruce_planks"); put(X(0), FLOOR+y, z0, f"ladder[facing={'west' if sx > 0 else 'east'}]")
-for i, z in enumerate((-100, -62, -20, 24, 68, 108)):
+for i, z in enumerate((-160, -118, -76, -34, 8, 50, 92, 134, 170)):
     scaffold(1, z, 7 + i % 3*2, "red_wool" if i % 2 else "blue_wool"); scaffold(-1, z+4, 9 + (i+1) % 3*2, "blue_wool" if i % 2 else "red_wool")
 
 def tree(x, y, z, cols):                                            # autumn trees on the slopes
@@ -160,7 +168,7 @@ def flag(x, y, z, col):
             if b >= a//3 and b < 5 - a//4: leaf(x, y+12-b, z+a, col)
 RED, GOLD, GREEN = ["red_wool", "red_terracotta", "nether_wart_block"], ["orange_terracotta", "orange_wool", "yellow_terracotta"], ["oak_leaves[persistent=true]", "azalea_leaves[persistent=true]"]
 spots, tries = [], 0
-while len(spots) < 95 and tries < 5000:
+while len(spots) < 170 and tries < 9000:
     tries += 1; x, z = random.randint(-HX-34, HX+34), random.randint(-HZ-34, HZ+34); d = outside(x, z)
     if not 9 < d < 34 or any(math.hypot(x-a, z-b) < 8 for a, b in spots): continue
     y = FLOOR + H[(x, z)]
@@ -196,15 +204,15 @@ def flat_pad(cx, y, cz, block):
             m = max(abs(x), abs(z))
             put(cx+x, y, cz+z, block if m <= 1 else "polished_deepslate")
 
-LOB = (0, 122, -178); island(*LOB, 20)
-PRA = (0, 122, -240); island(*PRA, 17)
+LOB = (0, 122, -238); island(*LOB, 20)
+PRA = (0, 122, -300); island(*PRA, 17)
 # pads: name -> (x, z, block, label, colour, sub-label)
 PADS = {
- "ffa":     (0,    -164, "gold_block",      "FREE FOR ALL", "yellow", "Canyon arena, up to 50 players"),
- "classic": (-9,   -168, "netherite_block", "CLASSIC KIT", "gold",   "Lunge spear + 2 maces + wind charges"),
- "sky":     (-14,  -176, "purpur_block",    "SKYLANCER KIT", "light_purple", "Elytra + rockets + spear + mace"),
- "raw":     (9,    -168, "iron_block",      "RAW KIT", "white",      "Diamond gear, no totems"),
- "practice":(14,   -176, "emerald_block",   "PRACTICE", "green",     "Damage-meter dummies"),
+ "ffa":     (0,    -224, "gold_block",      "FREE FOR ALL", "yellow", "Canyon arena, up to 50 players"),
+ "classic": (-9,   -228, "netherite_block", "CLASSIC KIT", "gold",   "Lunge spear + 2 maces + wind charges"),
+ "sky":     (-14,  -236, "purpur_block",    "SKYLANCER KIT", "light_purple", "Elytra + rockets + spear + mace"),
+ "raw":     (9,    -228, "iron_block",      "RAW KIT", "white",      "Diamond gear, no totems"),
+ "practice":(14,   -236, "emerald_block",   "PRACTICE", "green",     "Damage-meter dummies"),
 }
 for x, z, b, *_ in PADS.values(): flat_pad(x, LOB[1], z, b)
 flat_pad(0, PRA[1], PRA[2]+14, "redstone_block")
@@ -319,7 +327,7 @@ def text(x, y, z, lines, scale=1.0):
     ents.append(f"summon text_display {x} {y} {z} {{Tags:['sm.text'],billboard:'vertical',see_through:0b,line_width:260,text:{comp},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{scale}f,{scale}f,{scale}f]}}}}")
 for x, z, b, label, col, sub in PADS.values():
     text(x+.5, ly+2.7, z+.5, [{"text": label, "color": col, "bold": True}, {"text": "\n"+sub, "color": "gray"}], 1.1)
-text(.5, ly+5.5, -158.5, [{"text": "SPEAR & MACE ARENA", "color": "gold", "bold": True}], 2.6)
+text(.5, ly+5.5, -218.5, [{"text": "SPEAR & MACE ARENA", "color": "gold", "bold": True}], 2.6)
 text(.5, PRA[1]+2.7, PRA[2]+14.5, [{"text": "BACK TO LOBBY", "color": "red", "bold": True}])
 for x in (-6.5, 7.5): text(x, PRA[1]+2.4, PRA[2]+6.5, [{"text": "LAUNCH PAD", "color": "aqua", "bold": True}, {"text": "\nsneak to stay down", "color": "gray"}], .8)
 for x, z, name, mat in DUMMIES:
@@ -409,13 +417,18 @@ for n, _, name, col in KITS:
     title @s actionbar [{{text:"Kit selected: ",color:"gray"}},{{text:"{name}",color:"{col}",bold:true}}]
     playsound item.armor.equip_netherite player @s ~ ~ ~ 1 1""")
 spots = []
-for x in (-60, -48, -26, -14, 14, 26, 48, 60):
+for x in (-95, -78, -46, -30, -14, 14, 30, 46, 78, 95):
     for iz in range(10):
-        z = round(-117 + iz*26)
+        z = -171 + iz*38
         z += next(o for o in (0, 4, -4, 7, -7) if all(max(abs(x-a), abs(z+o-b)) > 3 for a, b in PAD_XZ))
-        assert all((x+a, FLOOR+k, z+b) not in B for a in (-1, 0, 1) for b in (-1, 0, 1) for k in (1, 2)), (x, z)
-        spots.append(f"execute if score #r sm.v matches {len(spots)} run tp @s {x}.5 {FLOOR+1} {z}.5 {math.degrees(math.atan2(x, -z)):.1f} 0")
-fn("player/ffa_spawn", "scoreboard players remove #tries sm.v 1\nexecute store result score #r sm.v run random value 0..79\n" + "\n".join(spots) + """
+        y = FLOOR + H[(x, z)] + 1
+        assert all((x, y+k, z) not in B for k in (0, 1, 2)), (x, z)
+        spots.append(f"execute if score #r sm.v matches {len(spots)} run tp @s {x}.5 {y} {z}.5 {math.degrees(math.atan2(x, -z)):.1f} 0")
+steps = max(abs(h - H[(x+a, z+b)]) for (x, z), h in H.items() if outside(x, z) == 0 for a, b in ((1, 0), (0, 1)))
+flat = [h for (x, z), h in H.items() if outside(x, z) == 0]
+print(f"floor heights {min(flat)}..{max(flat)}, biggest step {steps}")
+(out/"terrain.json").write_text(json.dumps({"pads": [[x, FLOOR+H[(x, z)]+1, z] for x, z in PAD_XZ], "h10_0": FLOOR+H[(10, 0)]+1}))
+fn("player/ffa_spawn", "scoreboard players remove #tries sm.v 1\nexecute store result score #r sm.v run random value 0..99\n" + "\n".join(spots) + """
 execute if score #tries sm.v matches 1.. at @s if entity @a[tag=sm.ffa,tag=!sm.self,distance=..11] run function sm:player/ffa_spawn""")
 fn("player/ffa", "function sm:player/clear_tags\ntag @s add sm.ffa\nfunction sm:kit/give\neffect give @s resistance 2 4 true\nscoreboard players set #tries sm.v 30\ntag @s add sm.self\nfunction sm:player/ffa_spawn\ntag @s remove sm.self" + """
 title @s times 5 20 5

@@ -1,6 +1,6 @@
 # Spear & Mace Arena (Minecraft Java 1.21.11+)
 
-A canyon free-for-all map for 50 players. Floor: 151 x 261 blocks.
+A canyon free-for-all map for 50 players. Floor: 221 x 381 blocks with gentle hills, sealed in by invisible barriers.
 
 ![Arena](preview-arena.jpg)
 
@@ -8,7 +8,7 @@ A canyon free-for-all map for 50 players. Floor: 151 x 261 blocks.
 **Singleplayer / LAN:** unzip `spear-mace-arena-1.21.11.zip` into `.minecraft/saves/`.
 
 **Server:** stop it, unzip next to the server jar, then in `server.properties` set
-`level-name=Spear Mace Arena`, `max-players=50` (the default is 20), `gamemode=adventure`, `spawn-protection=0`.
+`level-name=Spear Mace Arena`, `max-players=50` (the default is 20), `gamemode=adventure`, `spawn-protection=0`, and `view-distance=12` or more to see across the canyon.
 
 ## Play
 - Stand on a coloured pad in the lobby: pick a kit, then **FREE FOR ALL** (gold) or **PRACTICE** (green, dummies show your damage).
