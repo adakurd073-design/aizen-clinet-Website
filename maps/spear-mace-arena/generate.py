@@ -42,9 +42,9 @@ def noise(x, z, size, seed):             # smooth value noise, -1..1
 
 def outside(x, z): return math.hypot(max(abs(x)-HX, 0), max(abs(z)-HZ, 0))
 PAD_XZ = [(sx*62, z) for sx in (-1, 1) for z in range(-168, 169, 42)] + [(0, z) for z in range(-147, 148, 42)]
-def rolling(x, z):                       # gentle hills, fading to level at the edges
+def rolling(x, z):                       # almost flat: a few broad one-block steps, level at the edges
     fade = min(1, (HX-abs(x))/14, (HZ-abs(z))/14)
-    return (noise(x, z, 38, 21)*4.2 + noise(x, z, 17, 22)*1.1) * max(0, fade)
+    return max(-1, min(1, noise(x, z, 55, 21)*1.15 + noise(x, z, 14, 22)*.12)) * max(0, fade)
 def floor_h(x, z):                       # hills, levelled around each launch pad
     px, pz = min(PAD_XZ, key=lambda q: max(abs(x-q[0]), abs(z-q[1])))
     w = min(1, max(0, (max(abs(x-px), abs(z-pz)) - 3)/7))
@@ -59,10 +59,10 @@ def height(x, z):                        # terrain height above the floor
     return max(1, round(h)) if d < 48 else round(h)
 def ground(x, z, d):
     c1, c2 = noise(x, z, 17, 3) + noise(x, z, 6, 4)*.35, noise(x+400, z, 26, 5) + noise(x, z, 5, 6)*.3
-    if abs(c1) < .035 or abs(c2) < .03: return "gray_terracotta"    # cracks
+    if abs(c2) < .012: return "gray_terracotta"                     # a few thin dark cracks
     if d: return "packed_mud"
-    if c1 > .38 or c2 < -.5: return "light_gray_terracotta"
-    return "brown_terracotta" if c2 > .62 else "packed_mud"
+    if abs(c1) < .07 or c1 > .5 or c2 < -.6: return "light_gray_terracotta"   # mauve veins and patches
+    return "packed_mud"
 def rock(x, y, z):
     n = noise(x, z + y*.6, 9, 7) + noise(x+y, z, 4, 8)*.4
     if y < FLOOR + 16 and noise(x, z, 12, 9) > .25: return "coarse_dirt" if n > .3 else "packed_mud" if n > -.2 else "dripstone_block"
