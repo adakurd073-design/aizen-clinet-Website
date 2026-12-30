@@ -51,6 +51,13 @@ def floor_h(x, z):                       # hills, levelled around each launch pa
     px, pz = NEAR_PAD[(x, z)]
     w = min(1, max(0, (max(abs(x-px), abs(z-pz)) - 3)/7))
     return round(rolling(px, pz)*(1-w) + rolling(x, z)*w)
+MURAL_Z = (177, 69, -39, -147); EAST_SHIFT = 18    # centres of the wall pictures along the long sides
+def mural_cap(x, z, d):                  # slope is carved low in front of a picture so nothing hides it
+    if d > 20: return 999
+    if abs(x) > HX and any(abs(z - c - (EAST_SHIFT if x > 0 else 0)) <= 33 for c in MURAL_Z): return 17
+    if z > HZ and abs(x) <= 109: return 17
+    if z < -HZ and abs(x) <= 74: return 15
+    return 999
 def height(x, z):                        # terrain height above the floor
     d = outside(x, z)
     if d <= 0: return floor_h(x, z)
@@ -58,7 +65,7 @@ def height(x, z):                        # terrain height above the floor
     if d > DEPTH: return None
     h = (d-3)**1.12*.95 + noise(x, z, 14, 1)*min(d*.35, 7) + noise(x, z, 5, 2)*min(d*.15, 2)
     if d > 40: h -= (d-40)**1.45
-    return max(1, round(h)) if d < 48 else round(h)
+    return max(1, min(round(h), mural_cap(x, z, d))) if d < 48 else round(h)
 def ground(x, z, d):
     c1, c2 = noise(x, z, 17, 3) + noise(x, z, 6, 4)*.35, noise(x+400, z, 26, 5) + noise(x, z, 5, 6)*.3
     if abs(c2) < .012: return "gray_terracotta"                     # a few thin dark cracks
@@ -118,10 +125,10 @@ def spire(cx, cz, r, tall, lean=(0, 0), crown=False):
 spire(0, HZ+27, 21, 125, (0, 6), True)                              # the great tower at the far end
 spire(-126, HZ+27, 15, 88, (-5, 4)); spire(128, HZ+26, 14, 84, (5, 4)); spire(-78, HZ+26, 12, 70, (-4, 4)); spire(80, HZ+27, 13, 76, (4, 4)); spire(-40, HZ+24, 13, 82, (-5, 5)); spire(42, HZ+26, 14, 92, (7, 4)); spire(-20, HZ+36, 9, 58); spire(24, HZ+38, 9, 66)
 for sx in (-1, 1):
-    for z, dd, r, tall, lean in ((240, 27, 17, 96, -9), (186, 31, 12, 68, 6), (132, 26, 17, 108, -8), (78, 31, 13, 72, 7), (24, 26, 16, 100, -7),
-                                 (-30, 31, 12, 66, 6), (-84, 27, 17, 104, -8), (-138, 31, 13, 70, 7), (-192, 26, 16, 98, -7), (-240, 31, 12, 66, 5)):
+    for z, dd, r, tall, lean in ((240, 27, 17, 96, -9), (132, 26, 17, 108, -8), (24, 26, 16, 100, -7),
+                                 (-84, 27, 17, 104, -8), (-192, 26, 16, 98, -7), (-240, 31, 12, 66, 5)):
         spire(sx*(HX+dd), z + sx*9, r, tall + sx*5, (sx*lean, sx*3))
-    spire(sx*125, -HZ-28, 13, 64, (sx*5, -3)); spire(sx*70, -HZ-28, 11, 52, (sx*5, -3))
+    spire(sx*125, -HZ-28, 13, 64, (sx*5, -3))
 
 def beam(p, q, sag, r, block, moss):                                # huge mossy trunk arching over the canyon
     n = int(math.dist(p, q)*1.3)
@@ -132,7 +139,7 @@ def beam(p, q, sag, r, block, moss):                                # huge mossy
                 for z in range(-r, r+1):
                     if x*x+y*y+z*z <= r*r+.5: B.setdefault((round(c[0])+x, round(c[1])+y, round(c[2])+z), moss if y == r else block)
         if random.random() < .22: strand(round(c[0]), round(c[1])-r-1, round(c[2])+random.randint(-1, 1), random.randint(4, 18))
-for z0, z1, y0, y1 in ((231, 195, 118, 126), (123, 87, 126, 118), (15, -21, 116, 122), (-93, -129, 124, 116), (-201, -231, 118, 122)):
+for z0, z1, y0, y1 in ((231, 249, 118, 126), (123, 141, 126, 118), (15, 33, 116, 122), (-93, -75, 124, 116), (-201, -183, 118, 122)):
     beam((-HX-26, y0, z0), (HX+26, y1, z1), 14, 2, "spruce_wood", "moss_block")
 
 # launch pads, flush with the floor so spear charges stay clean
@@ -178,6 +185,47 @@ while len(spots) < 260 and tries < 14000:
     if any((x+a, y+k, z+b) in B and B[(x+a, y+k, z+b)] != "barrier" for a in (-1, 0, 1) for b in (-1, 0, 1) for k in (5, 9)): continue
     spots.append((x, z)); r = len(spots) % 8
     flag(x, y, z, random.choice(["blue_wool", "red_wool"])) if r == 0 else tree(x, y, z, RED if r < 4 else GOLD if r < 6 else GREEN)
+# ------------------------------------------------------------------ murals: flat pictures standing just behind the barrier
+ART = json.loads((Path(__file__).parent/"murals.json").read_text())
+FONT = {"S": "01111 10000 10000 01110 00001 00001 11110", "P": "11110 10001 10001 11110 10000 10000 10000",
+        "E": "11111 10000 10000 11110 10000 10000 11111", "A": "01110 10001 10001 11111 10001 10001 10001",
+        "R": "11110 10001 10001 11110 10100 10010 10001", "+": "00000 00100 00100 11111 00100 00100 00000",
+        "M": "10001 11011 10101 10101 10001 10001 10001", "C": "01111 10000 10000 10000 10000 10000 01111",
+        "N": "10001 11001 10101 10011 10001 10001 10001", " ": "000 000 000 000 000 000 000"}
+def words(lines, k):                     # lines of [(text, block), ...] -> pixel grid, k blocks per font pixel
+    grids = []
+    for line in lines:
+        rows = [[] for _ in range(7)]
+        for txt, b in line:
+            for ch in txt:
+                for r, bits in enumerate(FONT[ch].split()): rows[r] += [b if c == "1" else None for c in bits] + [None]
+        grids.append([r[:-1] for r in rows])
+    w = max(len(g[0]) for g in grids); out = []
+    for n, g in enumerate(grids):
+        if n: out += [[None]*w]*2
+        for r in g: pad = (w-len(r))//2; out.append([None]*pad + r + [None]*(w-pad-len(r)))
+    return [[c for c in r for _ in range(k)] for r in out for _ in range(k)]
+def mural(side, centre, art, back, w, h, base=20):
+    """side: E/W = long walls, S = far end, N = lobby end. Drawn to read correctly from inside."""
+    for i in range(-2, w+2):
+        for j in range(-2, h+2):
+            aw, ah = len(art[0]), len(art); u, v = i-(w-aw)//2, (h-1-j)-(h-ah)//2
+            frame = i < 0 or j < 0 or i >= w or j >= h
+            b = ("sea_lantern" if (i+j) % 6 == 0 else "polished_blackstone_bricks") if frame else (art[v][u] if 0 <= u < aw and 0 <= v < ah else None) or back
+            o, y = i - w//2, FLOOR+base+j
+            for k in range(-15, 4):      # clear decoration in front, then the picture, then a stone back
+                if side in "EW": x, z = (HX+20+k)*(1 if side == "E" else -1), centre + (o if side == "E" else -o)
+                else: x, z = centre + (-o if side == "S" else o), (HZ+20+k)*(1 if side == "S" else -1)
+                if k < 0:
+                    if y > FLOOR + H.get((x, z), 0): B.pop((x, y, z), None)
+                else: put(x, y, z, b if k == 0 else "polished_blackstone_bricks")
+items = dict(spear=(ART["netherite_spear"], "white_concrete"), mace=(ART["mace"], "white_concrete"),
+             crawford=(ART["crawford"], "black_concrete"), aizen=(ART["aizen"], "black_concrete"))
+for side, off, order in (("W", 0, ("spear", "crawford", "mace", "aizen")), ("E", EAST_SHIFT, ("mace", "aizen", "spear", "crawford"))):
+    for z, n in zip(MURAL_Z, order): mural(side, z+off, *items[n], 60, 50)
+TITLE = [[("SPEAR ", "yellow_concrete"), ("+ ", "red_concrete"), ("MACE", "white_concrete")], [("ARENA", "magenta_concrete")]]
+mural("S", 0, words(TITLE, 3), "black_concrete", 212, 54); mural("N", 0, words(TITLE, 2), "black_concrete", 142, 34, 18)
+
 # keep the cage solid where decoration was drawn through it, and keep the floor itself clear
 for (x, z), h in H.items():
     if CAGE_D < outside(x, z) <= CAGE_D + 1.5:
