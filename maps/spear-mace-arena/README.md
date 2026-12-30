@@ -1,6 +1,6 @@
 # Spear & Mace Arena (Minecraft Java 1.21.11+)
 
-A canyon free-for-all map for 50 players. Floor: 221 x 381 blocks, almost flat, sealed in by invisible barriers.
+A canyon free-for-all map for 50 players. Floor: 321 x 561 blocks, almost flat, sealed in by invisible barriers.
 
 ![Arena](preview-arena.jpg)
 

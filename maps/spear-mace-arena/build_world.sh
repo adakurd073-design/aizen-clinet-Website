@@ -22,9 +22,9 @@ max-players=60
 pause-when-empty-seconds=0
 P
 { until grep -q 'Done (' run.log 2>/dev/null; do sleep .5; done
-  for r in "-167 -320 168 -177" "-167 -176 168 -33" "-167 -32 168 111" "-167 112 168 255"; do echo "forceload add $r"; done; sleep 9
+  for z in -416 -272 -128 16 160 304; do r="-224 $z 223 $((z+143))"; echo "forceload add $r"; done; sleep 14
   cat build_calls.txt; echo "function sm:setup"; sleep 1
   echo "forceload remove all"; echo 'datapack disable "file/sm_build"'; echo "save-all flush"; echo stop
-} | java -Xmx3G -jar "$jar" nogui > run.log 2>&1
+} | java -Xmx5G -jar "$jar" nogui > run.log 2>&1
 rm -rf "Spear Mace Arena/datapacks/sm_build" "Spear Mace Arena/session.lock"
 if grep -qE "Too many chunks|not loaded|Failed to load function|unexpected error" run.log; then echo "BUILD FAILED, see $W/run.log" >&2; exit 1; fi
