@@ -2,15 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aizen-client.pages.dev/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <image:image><image:loc>https://aizen-client.pages.dev/img/art/hero.webp</image:loc></image:image>
-    <image:image><image:loc>https://aizen-client.pages.dev/img/art/newroz.webp</image:loc></image:image>
-    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/skull.webp</image:loc></image:image>
-    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/ice.webp</image:loc></image:image>
-    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/moon.webp</image:loc></image:image>
-    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/mech.webp</image:loc></image:image>
-    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/bones.webp</image:loc></image:image>
-    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/capes.webp</image:loc></image:image>
+    <lastmod>2026-12-31</lastmod>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/lineup.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/storm.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/pressure.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/oni.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/winter.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/auras.webp</image:loc></image:image>
     <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/heads.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/next.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/capes.webp</image:loc></image:image>
+    <image:image><image:loc>https://aizen-client.pages.dev/img/gallery/mists.webp</image:loc></image:image>
   </url>
 </urlset>

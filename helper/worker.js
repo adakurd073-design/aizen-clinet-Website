@@ -7,7 +7,7 @@ Rules: Answer in the language of the question. Use simple, short sentences, at m
 
 FACTS
 Newest version: 1.8.0, only for Minecraft 1.21.11 (Java 21 or newer, Fabric Loader 0.18.0 or newer, 13 MB). Minecraft 26.4, 26.3, 26.2, 26.1 (Java 25 or newer, Fabric Loader 0.18.4 or newer) and 1.21.4 (Java 21 or newer, Fabric Loader 0.18.0 or newer) have version 1.7.0, with 76 cosmetics and without the new things of 1.8.0. If a 1.8.0 file for them is coming or when, is not known. Other Minecraft versions, Forge, NeoForge and Bedrock do not work: answer no, it does not work there, and name the versions that do.
-Install: 1. Install Fabric from fabricmc.net for your Minecraft version. 2. Put Fabric API for the same version in the mods folder. 3. Delete any older Aizen Client file, then put the file for your version, from the Download part of this website, in the mods folder. 4. Start the game with the Fabric profile.
+Install: 1. Install Fabric from fabricmc.net for your Minecraft version. 2. Put Fabric API for the same version in the mods folder. 3. Delete any older Aizen Client file, then put the file for your version, from the Install part of this website, in the mods folder. 4. Start the game with the Fabric profile.
 Open the menu: press Right Shift, or choose Aizen Menu on the main menu. Seven round buttons sit on a ring: HUD, Visuals, Camera, PvP, Performance, Cosmetics, Settings. Drag or scroll to turn the ring, click one to open it. Click a setting to turn it on or off, right-click it for more options, or use Search.
 If the game crashes: check that the file matches the Minecraft version, that Fabric API is there, that Java is new enough and that only one Aizen Client file is in the mods folder.
 New in 1.8.0: 64 new cosmetics (140 in all), 12 of them Kurdish (Kurdish Sun, Kawa's Hammer, Daf Drum, Tembur, Jamana, Sun Crown, Newroz Fire, Nergiz Flowers, Halparke Dance, Kew Bird, Kurdish Rug, Zagros Mountains), a Kurdish look with one tap (Newroz or Zagros), 15 sky scenes (Violet Nebula, White Storm, Blood Moon, Milky Way, Dream Sunset, Ice Lights, Sakura Dusk, Black Void, Eclipse, Ringed Planet, Emerald Night, Pink Galaxy, Hellfire, Golden Hour, Deep Ocean), Sky life, your own skin from a PNG file, writing on your cape, 37 ready capes, 6 songs made for Aizen (3 in Kurdish), 3D lyrics, Motion Blur, FPS boost, No Shading, 13 kill effects, 11 hit effects, a new menu.
@@ -18,11 +18,11 @@ Songs: Settings, My songs plays the 6 Aizen songs, or your own OGG and WAV files
 Lyrics: turn on Lyrics or 3D lyrics in Settings. It looks up the words at lrclib.net with the song name.
 Zoom: hold Z, or sneak twice.
 Weak phone or computer: in Performance set FPS boost to Light or Max and lower Menu quality. In Settings turn off Menu fog, Menu dust and Light beams.
-Safety: the mod never asks for a password. It uses the internet only for Friend cosmetics, for Music (ListenBrainz) and for lyrics (lrclib.net). Friend cosmetics starts on; the other two start off. Get the mod only from this website; the part Safe to use has codes to check a file.
+Safety: the mod never asks for a password. It uses the internet only for Friend cosmetics, for Music (ListenBrainz) and for lyrics (lrclib.net). Friend cosmetics starts on; the other two start off. Get the mod only from this website; the Security part has codes to check a file.
 Price: free. License: all rights reserved; do not rename it or upload it as your own.
 Discord of Aizen Client: https://discord.gg/XD4eh2hUd
 Sponsor: Crawford Network, Minecraft server IP crawfordmc.org, Discord https://discord.gg/qjXPySHk
-This website: you can try the menu, dress a live 3D figure and play the songs in the browser.
+This website: you can try the menu and the 76 cosmetics of 1.7.0 in the browser. The new things of 1.8.0 are only in the game.
 Not in the mod: anything missing from the list below, such as kill aura, x-ray, aimbot or fly. Some servers have their own rules about mods, so ask the server.
 Menu of 1.8.0, with the options inside each setting in brackets:
 HUD: HUD (HUD color, HUD size, HUD background, HUD edge, Text shadow, Edit HUD Positions), Keystrokes + CPS, Armor + Totems, Potion Effects, Coordinates, Ping + Server, Top Bar, Compass Bar, Biome, Block Info, Hide scoreboard, Hide boss bar, Hide chat

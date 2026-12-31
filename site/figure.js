@@ -1,4 +1,4 @@
-// Draws a player with cosmetics live with WebGL. shapes.js builds the shapes in the background,
+// Draws the turning outfit live with WebGL. shapes.js builds the shapes in the background,
 // so turning stays smooth even when an outfit has many pieces.
 
 const VS = `#version 300 es
@@ -8,11 +8,10 @@ const FS = `#version 300 es
 precision mediump float;
 in vec2 t; in vec4 k; uniform sampler2D s; uniform float cut; out vec4 o;
 void main() { vec4 x = texture(s, t); if (x.a < cut) discard; x *= k; if (x.a < .002) discard; o = vec4(x.rgb * x.a, x.a); }`;
-const GLOW = 2;
+const HIGH = 1.12, FAR = 7.2, TILT = .24, LENS = 2.1, GLOW = 2;
 
-// camera: [height it looks at, distance, tilt, zoom]. still: no motion wanted, so draw again only when something changes.
-// shown(ids) runs when an outfit appears.
-export function start(box, [HIGH, FAR, TILT, LENS], still, shown, failed) {
+// still: no motion wanted, so draw again only when something changes. shown(ids) runs when an outfit appears.
+export function start(box, still, shown, failed) {
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true });
   if (!gl) return null;
@@ -106,15 +105,12 @@ export function start(box, [HIGH, FAR, TILT, LENS], still, shown, failed) {
     if (now !== ids) { now = ids; shown(ids); }
     if (still) paint();
   };
-  const watch = new ResizeObserver(resize); watch.observe(box); resize();
+  resize(); new ResizeObserver(resize).observe(box);
   return {
     canvas,
     draw(turn, t) { yaw = turn; time = t; ask(); paint(); },
     wear(ids) { wanted = ids; ask(); },
-    // Carry on in another box
-    move(to) { if (to === box) return; watch.disconnect(); box = to; box.append(canvas); watch.observe(box); resize(); },
-    get ids() { return now; },
-    stop() { worker.terminate(); watch.disconnect(); canvas.remove(); },
+    stop() { worker.terminate(); canvas.remove(); },
     get sharp() { return sharp; }, set sharp(v) { sharp = v; resize(); },
   };
 }
